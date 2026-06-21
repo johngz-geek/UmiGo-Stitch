@@ -26,8 +26,10 @@ import 'features/discover/presentation/pages/voice_call_icebreaker_page.dart';
 import 'features/discover/presentation/pages/voice_call_summary_page.dart';
 import 'features/discover/presentation/pages/voice_match_radar_page.dart';
 import 'features/discover/presentation/pages/voice_match_success_page.dart';
+import 'features/message/domain/entities/conversation_entity.dart';
 import 'features/message/presentation/bloc/message_bloc.dart';
 import 'features/message/presentation/pages/message_main_page.dart';
+import 'features/message/presentation/pages/private_chat_page.dart';
 import 'features/shell/presentation/bloc/shell_bloc.dart';
 import 'features/shell/presentation/pages/shell_page.dart';
 import 'features/shell/presentation/widgets/tab_placeholder.dart';
@@ -156,6 +158,13 @@ class App extends StatelessWidget {
       GoRoute(
         path: '/discover/quick-chat/end',
         builder: (_, __) => const QuickChatEndPage(),
+      ),
+      GoRoute(
+        path: '/message/chat',
+        builder: (context, state) {
+          final conv = state.extra as ConversationEntity;
+          return PrivateChatPage(conversation: conv);
+        },
       ),
     ],
   );

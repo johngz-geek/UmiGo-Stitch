@@ -1,0 +1,37 @@
+import 'package:flutter/material.dart';
+import '../../domain/entities/message_entity.dart';
+
+class ChatBubble extends StatelessWidget {
+  final MessageEntity message;
+  final bool isMe;
+
+  const ChatBubble({super.key, required this.message, required this.isMe});
+
+  @override
+  Widget build(BuildContext context) {
+    return Align(
+      alignment: isMe ? Alignment.centerRight : Alignment.centerLeft,
+      child: Container(
+        margin: const EdgeInsets.symmetric(vertical: 4, horizontal: 12),
+        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+        decoration: BoxDecoration(
+          color: isMe ? const Color(0xFF8B5CF6).withValues(alpha: 0.25) : const Color(0xFF2A2A35),
+          borderRadius: BorderRadius.only(
+            topLeft: const Radius.circular(18),
+            topRight: const Radius.circular(18),
+            bottomLeft: Radius.circular(isMe ? 18 : 4),
+            bottomRight: Radius.circular(isMe ? 4 : 18),
+          ),
+          border: Border.all(
+            color: isMe ? const Color(0xFF8B5CF6).withValues(alpha: 0.3) : Colors.white.withValues(alpha: 0.05),
+          ),
+        ),
+        constraints: BoxConstraints(maxWidth: MediaQuery.of(context).size.width * 0.75),
+        child: Text(
+          message.content,
+          style: const TextStyle(color: Colors.white, fontSize: 14, height: 1.4),
+        ),
+      ),
+    );
+  }
+}
