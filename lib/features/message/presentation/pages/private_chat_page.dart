@@ -7,6 +7,7 @@ import '../bloc/message_bloc.dart';
 import '../bloc/message_event.dart';
 import '../bloc/message_state.dart';
 import '../widgets/chat_bubble.dart';
+import '../widgets/gift_shop_panel.dart';
 
 class PrivateChatPage extends StatefulWidget {
   final ConversationEntity conversation;
@@ -132,7 +133,15 @@ class _PrivateChatPageState extends State<PrivateChatPage> {
                   ),
                   IconButton(
                     icon: const Icon(Icons.redeem, color: Color(0xFF8B5CF6)),
-                    onPressed: () {},
+                    onPressed: () {
+                      showModalBottomSheet(
+                        context: context,
+                        backgroundColor: Colors.transparent,
+                        builder: (_) => GiftShopPanel(
+                          conversationId: widget.conversation.id,
+                        ),
+                      );
+                    },
                   ),
                   GestureDetector(
                     onTap: _send,
