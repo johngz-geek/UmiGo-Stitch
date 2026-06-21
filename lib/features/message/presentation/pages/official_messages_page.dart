@@ -23,7 +23,7 @@ class OfficialMessagesPage extends StatelessWidget {
     _OfficialEvent(
       id: 'evt_1',
       title: 'Fiesta de Verano UmiGo',
-      date: 'Sab, 28 Jun · 20:00',
+      date: 'Sáb, 28 Jun · 20:00',
       isNew: true,
     ),
     _OfficialEvent(

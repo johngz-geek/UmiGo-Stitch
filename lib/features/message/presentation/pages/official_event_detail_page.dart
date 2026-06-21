@@ -152,11 +152,11 @@ class OfficialEventDetailPage extends StatelessWidget {
                           ),
                           const SizedBox(height: 12),
                           Text(
-                            'Unete a la fiesta de verano mas grande de UmiGo. '
-                            'Habra musica en vivo, juegos, premios y la oportunidad '
+                            'Únete a la fiesta de verano más grande de UmiGo. '
+                            'Habrá música en vivo, juegos, premios y la oportunidad '
                             'de conocer a otros usuarios en persona. '
                             'No olvides traer tu mejor actitud y muchas ganas de divertirte. '
-                            'Habra zona exclusiva para miembros nivel Oro y superior.',
+                            'Habrá zona exclusiva para miembros nivel Oro y superior.',
                             style: TextStyle(
                               color: Colors.white.withValues(alpha: 0.6),
                               fontSize: 14,

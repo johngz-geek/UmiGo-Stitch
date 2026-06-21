@@ -34,3 +34,40 @@
 ## Next Module
 
 M3 — Discover (23 screens: map, voice match, quick chat, game match)
+
+---
+
+## M4a — Message Module
+
+**Plan:** docs/superpowers/plans/2026-06-22-message-module-m4a.md
+**Started:** 2026-06-22
+**Base commit:** bd5ce1c
+
+| Task | Description | Status | Commits | Review |
+|------|-------------|--------|---------|--------|
+| 1 | Domain and Data Layer Scaffold | pending | | |
+| 2 | Message Bloc, Event, and State | pending | | |
+| 3 | Message Main Page and Conversation List Item | pending | | |
+| 4 | Private Chat Page and Chat Bubble | pending | | |
+| 5 | Global Chat Page | pending | | |
+| 6 | Family Chat Page and Family Voice Lounge | pending | | |
+| 7 | Official Messages and Event Detail | pending | | |
+| 8 | Private Chat First Contact Page | pending | | |
+| 9 | Final Integration | pending | | |
+
+Task 1: complete (commits bd5ce1c..c2135f1, review clean)
+
+Task 2: complete (commits c2135f1..6bf997a, review clean)
+
+Task 3: complete (commits 6bf997a..4c55571, review clean with minor fix)
+- Reviewer noted tabChanged(int) vs MessageTab enum concern — false positive: event IS defined as int in message_event.dart, bloc maps to MessageTab.values[index]
+- Reviewer noted const MessageEvent concern — false positive: all freezed factories are const
+- Fixed: unread badge now uses minWidth/minHeight constraints + borderRadius instead of BoxShape.circle to prevent clipping multi-digit counts
+
+Task 4: complete (commits 4c55571..4e46e44, review clean)
+
+Task 5: complete (commits 4e46e44..ec2a92f, review clean)
+
+Task 6: complete (commits ec2a92f..8cedc36, review clean with minor fix)
+- Fixed dead ternary: `isInactive ? Icons.mic_off : Icons.mic_off` simplified to `Icons.mic_off`
+- Minor findings deferred: Spanish accent "En linea" → "En línea", hardcoded 'currentUser' string, no-op buttons
