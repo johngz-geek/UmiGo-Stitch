@@ -29,6 +29,7 @@ import 'features/discover/presentation/pages/voice_match_success_page.dart';
 import 'features/message/domain/entities/conversation_entity.dart';
 import 'features/message/presentation/bloc/message_bloc.dart';
 import 'features/message/presentation/pages/message_main_page.dart';
+import 'features/message/presentation/pages/global_chat_page.dart';
 import 'features/message/presentation/pages/private_chat_page.dart';
 import 'features/shell/presentation/bloc/shell_bloc.dart';
 import 'features/shell/presentation/pages/shell_page.dart';
@@ -165,6 +166,10 @@ class App extends StatelessWidget {
           final conv = state.extra as ConversationEntity;
           return PrivateChatPage(conversation: conv);
         },
+      ),
+      GoRoute(
+        path: '/message/global-chat',
+        builder: (_, __) => const GlobalChatPage(),
       ),
     ],
   );

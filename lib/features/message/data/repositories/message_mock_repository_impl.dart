@@ -67,6 +67,44 @@ class MessageMockRepositoryImpl implements MessageRepository {
         timestamp: DateTime.now().subtract(const Duration(minutes: 4)),
       ),
     ],
+    'global': [
+      MessageEntity(
+        id: 'gm1',
+        conversationId: 'global',
+        senderId: 'user_ana',
+        senderName: 'Ana Perez',
+        content: 'Alguien quiere jugar?',
+        type: MessageType.text,
+        timestamp: DateTime.now().subtract(const Duration(minutes: 12)),
+      ),
+      MessageEntity(
+        id: 'gm2',
+        conversationId: 'global',
+        senderId: 'user_luis',
+        senderName: 'Luis Torres',
+        content: 'Yo me apunto en 10 min',
+        type: MessageType.text,
+        timestamp: DateTime.now().subtract(const Duration(minutes: 10)),
+      ),
+      MessageEntity(
+        id: 'gm3',
+        conversationId: 'global',
+        senderId: 'user_sofia',
+        senderName: 'Sofia Lopez',
+        content: 'Hay evento nuevo este finde?',
+        type: MessageType.text,
+        timestamp: DateTime.now().subtract(const Duration(minutes: 6)),
+      ),
+      MessageEntity(
+        id: 'gm4',
+        conversationId: 'global',
+        senderId: 'user_marco',
+        senderName: 'Marco Diaz',
+        content: 'Si! En el centro comercial',
+        type: MessageType.text,
+        timestamp: DateTime.now().subtract(const Duration(minutes: 4)),
+      ),
+    ],
   };
 
   @override
