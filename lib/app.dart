@@ -35,6 +35,7 @@ import 'features/message/presentation/pages/global_chat_page.dart';
 import 'features/message/presentation/pages/official_event_detail_page.dart';
 import 'features/message/presentation/pages/official_messages_page.dart';
 import 'features/message/presentation/pages/private_chat_first_contact_page.dart';
+import 'features/message/presentation/pages/one_on_one_voice_call_page.dart';
 import 'features/message/presentation/pages/private_chat_page.dart';
 import 'features/shell/presentation/bloc/shell_bloc.dart';
 import 'features/shell/presentation/pages/shell_page.dart';
@@ -198,6 +199,13 @@ class App extends StatelessWidget {
       GoRoute(
         path: '/message/official/event',
         builder: (_, __) => const OfficialEventDetailPage(),
+      ),
+      GoRoute(
+        path: '/message/private-call',
+        builder: (context, state) {
+          final conv = state.extra as ConversationEntity;
+          return OneOnOneVoiceCallPage(conversation: conv);
+        },
       ),
     ],
   );

@@ -145,6 +145,10 @@ class _PrivateChatPageState extends State<PrivateChatPage> {
           ],
         ),
         actions: [
+          IconButton(
+            icon: const Icon(Icons.phone, color: Colors.white),
+            onPressed: () => context.push('/message/private-call', extra: widget.conversation),
+          ),
           IconButton(icon: const Icon(Icons.more_vert, color: Colors.white), onPressed: () {}),
         ],
       ),
