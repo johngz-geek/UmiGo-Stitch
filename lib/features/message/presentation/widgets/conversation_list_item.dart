@@ -55,10 +55,15 @@ class ConversationListItem extends StatelessWidget {
         children: [
           if (conversation.unreadCount > 0)
             Container(
-              padding: const EdgeInsets.all(6),
-              decoration: const BoxDecoration(color: Color(0xFF8B5CF6), shape: BoxShape.circle),
+              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+              constraints: const BoxConstraints(minWidth: 24, minHeight: 24),
+              decoration: BoxDecoration(
+                color: const Color(0xFF8B5CF6),
+                borderRadius: BorderRadius.circular(12),
+              ),
               child: Text(
                 '${conversation.unreadCount}',
+                textAlign: TextAlign.center,
                 style: const TextStyle(color: Colors.white, fontSize: 11, fontWeight: FontWeight.w700),
               ),
             ),
