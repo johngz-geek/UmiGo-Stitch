@@ -8,6 +8,7 @@ import '../bloc/message_event.dart';
 import '../bloc/message_state.dart';
 import '../widgets/chat_bubble.dart';
 import '../widgets/gift_shop_panel.dart';
+import '../widgets/voice_recorder_button.dart';
 
 class PrivateChatPage extends StatefulWidget {
   final ConversationEntity conversation;
@@ -43,6 +44,10 @@ class _PrivateChatPageState extends State<PrivateChatPage> {
       ),
     );
     _controller.clear();
+  }
+
+  void _showImagePicker(BuildContext context) {
+    // Implemented in Task 5
   }
 
   @override
@@ -113,6 +118,10 @@ class _PrivateChatPageState extends State<PrivateChatPage> {
                     icon: Icon(Icons.sentiment_satisfied, color: Colors.white.withValues(alpha: 0.5)),
                     onPressed: () {},
                   ),
+                  IconButton(
+                    icon: Icon(Icons.image, color: Colors.white.withValues(alpha: 0.5)),
+                    onPressed: () => _showImagePicker(context),
+                  ),
                   Expanded(
                     child: TextField(
                       controller: _controller,
@@ -143,6 +152,8 @@ class _PrivateChatPageState extends State<PrivateChatPage> {
                       );
                     },
                   ),
+                  VoiceRecorderButton(conversationId: widget.conversation.id),
+                  const SizedBox(width: 4),
                   GestureDetector(
                     onTap: _send,
                     child: Container(
