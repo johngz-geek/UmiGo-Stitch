@@ -6,4 +6,5 @@ part 'shell_event.freezed.dart';
 @freezed
 class ShellEvent with _$ShellEvent {
   const factory ShellEvent.tabChanged(int index) = _TabChanged;
+  const factory ShellEvent.unreadCountChanged(int count) = _UnreadCountChanged;
 }

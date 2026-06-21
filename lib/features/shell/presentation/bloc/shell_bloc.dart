@@ -8,6 +8,7 @@ class ShellBloc extends Bloc<ShellEvent, ShellState> {
     on<ShellEvent>((event, emit) {
       event.map(
         tabChanged: (e) => emit(state.copyWith(currentIndex: e.index)),
+        unreadCountChanged: (e) => emit(state.copyWith(unreadMessageCount: e.count)),
       );
     });
   }

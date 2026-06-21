@@ -71,3 +71,8 @@ Task 5: complete (commits 4e46e44..ec2a92f, review clean)
 Task 6: complete (commits ec2a92f..8cedc36, review clean with minor fix)
 - Fixed dead ternary: `isInactive ? Icons.mic_off : Icons.mic_off` simplified to `Icons.mic_off`
 - Minor findings deferred: Spanish accent "En linea" → "En línea", hardcoded 'currentUser' string, no-op buttons
+
+Task 7: complete (commits 8cedc36..adc9b9d, review clean with copy fixes)
+- Fixed missing Spanish accents: "Sab" → "Sáb", "Unete" → "Únete", "Habra" → "Habrá", "musica" → "música"
+
+Task 8: complete (commits adc9b9d..4f614c7, review clean)

@@ -68,8 +68,11 @@ class App extends StatelessWidget {
       ),
       ShellRoute(
         builder: (context, state, child) {
-          return BlocProvider(
-            create: (_) => getIt<ShellBloc>(),
+          return MultiBlocProvider(
+            providers: [
+              BlocProvider(create: (_) => getIt<ShellBloc>()),
+              BlocProvider(create: (_) => getIt<MessageBloc>()),
+            ],
             child: ShellPage(child: child),
           );
         },
@@ -85,10 +88,7 @@ class App extends StatelessWidget {
           GoRoute(path: '/live', builder: (_, __) => const TabPlaceholder(title: 'Live', icon: Icons.mic)),
           GoRoute(
             path: '/message',
-            builder: (_, __) => BlocProvider(
-              create: (_) => getIt<MessageBloc>(),
-              child: const MessageMainPage(),
-            ),
+            builder: (_, __) => const MessageMainPage(),
           ),
           GoRoute(path: '/profile', builder: (_, __) => const TabPlaceholder(title: 'Profile', icon: Icons.person)),
         ],
