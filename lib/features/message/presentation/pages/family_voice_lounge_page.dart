@@ -341,7 +341,7 @@ class FamilyVoiceLoungePage extends StatelessWidget {
                   ),
                 ),
                 child: Icon(
-                  isInactive ? Icons.mic_off : Icons.mic_off,
+                  Icons.mic_off,
                   color: Colors.white.withValues(alpha: 0.7),
                   size: 14,
                 ),
