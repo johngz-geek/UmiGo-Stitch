@@ -1,7 +1,7 @@
 import 'package:equatable/equatable.dart';
 
 enum MessageType { text, voice, image, gift, icebreaker }
-enum MessageStatus { sending, sent, delivered, read }
+enum MessageStatus { sending, sent, delivered, read, failed }
 
 class MessageEntity extends Equatable {
   final String id;
