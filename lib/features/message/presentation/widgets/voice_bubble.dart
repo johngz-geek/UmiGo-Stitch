@@ -23,30 +23,32 @@ class _VoiceBubbleState extends State<VoiceBubble> {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      margin: const EdgeInsets.symmetric(vertical: 4, horizontal: 12),
-      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
-      decoration: BoxDecoration(
-        color: widget.isMe
-            ? const Color(0xFF8B5CF6).withValues(alpha: 0.25)
-            : const Color(0xFF2A2A35),
-        borderRadius: BorderRadius.only(
-          topLeft: const Radius.circular(18),
-          topRight: const Radius.circular(18),
-          bottomLeft: Radius.circular(widget.isMe ? 18 : 4),
-          bottomRight: Radius.circular(widget.isMe ? 4 : 18),
-        ),
-        border: Border.all(
+    return Align(
+      alignment: widget.isMe ? Alignment.centerRight : Alignment.centerLeft,
+      child: Container(
+        margin: const EdgeInsets.symmetric(vertical: 4, horizontal: 12),
+        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+        decoration: BoxDecoration(
           color: widget.isMe
-              ? const Color(0xFF8B5CF6).withValues(alpha: 0.3)
-              : Colors.white.withValues(alpha: 0.05),
+              ? const Color(0xFF8B5CF6).withValues(alpha: 0.25)
+              : const Color(0xFF2A2A35),
+          borderRadius: BorderRadius.only(
+            topLeft: const Radius.circular(18),
+            topRight: const Radius.circular(18),
+            bottomLeft: Radius.circular(widget.isMe ? 18 : 4),
+            bottomRight: Radius.circular(widget.isMe ? 4 : 18),
+          ),
+          border: Border.all(
+            color: widget.isMe
+                ? const Color(0xFF8B5CF6).withValues(alpha: 0.3)
+                : Colors.white.withValues(alpha: 0.05),
+          ),
         ),
-      ),
-      constraints: BoxConstraints(
-        maxWidth: MediaQuery.of(context).size.width * 0.65,
-        minWidth: 140,
-      ),
-      child: Row(
+        constraints: BoxConstraints(
+          maxWidth: MediaQuery.of(context).size.width * 0.65,
+          minWidth: 140,
+        ),
+        child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
           GestureDetector(
@@ -90,6 +92,7 @@ class _VoiceBubbleState extends State<VoiceBubble> {
           ),
         ],
       ),
-    );
+    ),
+  );
   }
 }
