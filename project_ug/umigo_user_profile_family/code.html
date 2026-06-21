@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>UmiGo My Families List</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet"/>
+<script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#8B5CF6", // Vibrant Purple
+                        secondary: "#F97316", // Vibrant Orange
+                        "background-light": "#F9FAFB",
+                        "background-dark": "#0F172A", // Deep Charcoal/Slate
+                        "card-dark": "#1E293B", // Lighter Charcoal
+                    },
+                    fontFamily: {
+                        display: ["Plus Jakarta Sans", "sans-serif"],
+                    },
+                    borderRadius: {
+                        DEFAULT: "1rem",
+                        '3xl': '1.5rem', // 24px
+                    },
+                },
+            },
+        };
+    </script>
+<style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+        .gradient-text {
+            background: linear-gradient(135deg, #8B5CF6 0%, #F97316 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .gradient-border-mask {
+            position: relative;
+            background: #1E293B;
+            background-clip: padding-box;
+            border: 2px solid transparent;
+            border-radius: 1.5rem;
+        }
+        .gradient-border-mask::before {
+            content: "";
+            position: absolute;
+            top: 0; right: 0; bottom: 0; left: 0;
+            z-index: -1;
+            margin: -2px;
+            border-radius: inherit;
+            background: linear-gradient(135deg, #8B5CF6, #F97316);
+        }
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+        .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }.voice-bar {
+            width: 3px;
+            background-color: #4ADE80;
+            border-radius: 2px;
+            animation: bounce 1.2s infinite ease-in-out;
+        }
+        .voice-bar:nth-child(1) { height: 10px; animation-delay: 0s; }
+        .voice-bar:nth-child(2) { height: 16px; animation-delay: 0.2s; }
+        .voice-bar:nth-child(3) { height: 8px; animation-delay: 0.4s; }
+        @keyframes bounce {
+            0%, 100% { transform: scaleY(1); }
+            50% { transform: scaleY(1.5); }
+        }
+    </style>
+<style>
+        body {
+            min-height: max(884px, 100dvh);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-slate-100 dark:bg-slate-900 text-slate-900 dark:text-slate-100 min-h-screen flex justify-center items-center font-display">
+<div class="relative w-full max-w-[400px] h-[844px] bg-background-dark shadow-2xl overflow-hidden border border-slate-800 rounded-[3rem] flex flex-col">
+<div class="px-8 pt-4 pb-1 flex justify-between items-center w-full z-10 text-white">
+<span class="text-sm font-semibold">9:41</span>
+<div class="flex gap-1.5 items-center">
+<span class="material-icons-round text-[18px]">signal_cellular_alt</span>
+<span class="material-icons-round text-[18px]">wifi</span>
+<span class="material-icons-round text-[18px]">battery_full</span>
+</div>
+</div>
+<header class="px-6 py-4 flex items-center justify-between z-20 bg-background-dark/95 backdrop-blur-sm sticky top-0">
+<button class="w-10 h-10 rounded-full bg-card-dark flex items-center justify-center hover:bg-slate-700 transition-colors text-white">
+<span class="material-icons-round">arrow_back</span>
+</button>
+<h1 class="text-xl font-bold text-white">My Families</h1>
+<button class="w-10 h-10 rounded-full bg-card-dark flex items-center justify-center hover:bg-slate-700 transition-colors text-white">
+<span class="material-icons-round">search</span>
+</button>
+</header>
+<div class="flex-1 overflow-y-auto hide-scrollbar px-5 pb-24">
+<div class="flex items-center gap-6 mb-6 mt-2 px-1">
+<button class="relative pb-2 text-white font-bold text-lg">
+        Joined Families
+        <div class="absolute bottom-0 left-0 w-full h-1 bg-gradient-to-r from-primary to-secondary rounded-full"></div>
+</button>
+<button class="text-slate-500 font-semibold text-lg hover:text-slate-300 transition-colors pb-2">
+        Recommend
+    </button>
+<button class="text-slate-500 font-semibold text-lg hover:text-slate-300 transition-colors pb-2">
+        Ranking
+    </button>
+</div>
+<div class="flex justify-between items-end mb-4 px-1">
+<span class="text-xs text-slate-500 ml-auto">4 Total</span>
+</div>
+<div class="space-y-4">
+<div class="bg-card-dark p-4 rounded-3xl flex items-center gap-4 relative overflow-hidden group cursor-pointer hover:bg-slate-700/50 transition-colors">
+<div class="relative shrink-0">
+<img alt="Family Avatar" class="w-16 h-16 rounded-2xl object-cover border border-slate-700" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBAhg0RRUnewxluYNksPjJ4hXDDoPVTYydj2UuRRO64r1HyrTcp_zoiZxXdYrnvvVmaAe0juVDx5bNJu7lNRv6ytyOr9nsOw3honmEuOizAljP9k9xh7PcsltPZRzLPpkVR66kBhz8YZo6ynXLsGoo4wuwmYQGxt9KrupmPt0juz3T-PtJTxa0WxDExFjejRQo22hvjazjEOHlCroEHInicgXJOsavssPEWKyXuKjUa2w2ANhuCX8LBMcXn6ZKxaB_k8PlcknEUTuc"/>
+<div class="absolute -bottom-1 -right-1 bg-background-dark p-0.5 rounded-lg">
+<div class="bg-gradient-to-r from-primary to-secondary text-[10px] font-bold text-white px-1.5 py-0.5 rounded-md leading-none">
+                            Lv.12
+                        </div>
+</div>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex justify-between items-start">
+<h3 class="font-bold text-lg text-white truncate mb-1">Squad CDMX 🔥</h3>
+</div>
+<div class="flex items-center gap-3">
+<div class="flex items-center gap-1 text-slate-400">
+<span class="material-icons-round text-[14px]">group</span>
+<span class="text-xs font-medium">342</span>
+</div>
+<div class="w-1 h-1 rounded-full bg-slate-600"></div>
+<div class="flex items-center gap-1.5">
+<div class="flex items-end gap-[2px] h-3">
+<div class="voice-bar"></div>
+<div class="voice-bar"></div>
+<div class="voice-bar"></div>
+</div>
+<span class="text-xs font-bold text-green-400">Live Voice</span>
+</div>
+</div>
+</div>
+<span class="material-icons-round text-slate-600">chevron_right</span>
+</div>
+<div class="bg-card-dark p-4 rounded-3xl flex items-center gap-4 relative overflow-hidden group cursor-pointer hover:bg-slate-700/50 transition-colors">
+<div class="relative shrink-0">
+<img alt="Family Avatar" class="w-16 h-16 rounded-2xl object-cover border border-slate-700" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAp1cM53db7qPPKJmR9FplGDoWpz3dVaUQFWF20nRZxGGa3t6WUxcpq9ze-8UMW7UezZYbAiYxHO5j3u3cQZ89gBjPF4uVLqrFoIgz0zRK_wBxVU6VQR6OZLhJOAmPxksRxNRCKL_ekTvqQW3kwXMr0I7VG1tFRBdLaJiQsWQiy-JaB1OYXrKdGH9KFo_zdZSVud4BqYEbFx2-m-YDySWwkIs34aqMpoxnpfgQOhZu_T6Rwivxsyp80EAAgIcQ1LkXA7i7D2uR4Us4"/>
+<div class="absolute -bottom-1 -right-1 bg-background-dark p-0.5 rounded-lg">
+<div class="bg-slate-700 text-[10px] font-bold text-slate-300 px-1.5 py-0.5 rounded-md leading-none">
+                            Lv.8
+                        </div>
+</div>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex justify-between items-start">
+<h3 class="font-bold text-lg text-white truncate mb-1">Los Primos 🎸</h3>
+</div>
+<div class="flex items-center gap-3">
+<div class="flex items-center gap-1 text-slate-400">
+<span class="material-icons-round text-[14px]">group</span>
+<span class="text-xs font-medium">14</span>
+</div>
+<div class="w-1 h-1 rounded-full bg-slate-600"></div>
+<div class="flex items-center gap-1.5">
+<div class="flex items-end gap-[2px] h-3">
+<div class="voice-bar"></div>
+<div class="voice-bar"></div>
+<div class="voice-bar"></div>
+</div>
+<span class="text-xs font-bold text-green-400">Live Voice</span>
+</div>
+</div>
+</div>
+<span class="material-icons-round text-slate-600">chevron_right</span>
+</div>
+<div class="bg-card-dark p-4 rounded-3xl flex items-center gap-4 relative overflow-hidden group cursor-pointer hover:bg-slate-700/50 transition-colors">
+<div class="relative shrink-0">
+<img alt="Family Avatar" class="w-16 h-16 rounded-2xl object-cover border border-slate-700" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAVGIMOeOENzP96Da-pVdd_YHJkqG5xNwKHgNKKcO-tpg-YEDT_rQDYkEkW8N2EpV6h78o2XlgC11TLjJ0INWE_iJJql1ERIei24U9EABkZpo6ijptivJJCSFI-R_mKyWIW2BfFuqMVKdSN_IebQopuXhvdm9mTGED4uk-9iDTakwPSlvP_yv2C3CuwVgEYUZyV1cvJx32dIBsDO9X9Y522TrfH7eK-Wf3fqDUwcN_kO4BGmOCGKheR5RdBMoYbsxaO-VPSb_NAr_8"/>
+<div class="absolute -bottom-1 -right-1 bg-background-dark p-0.5 rounded-lg">
+<div class="bg-slate-700 text-[10px] font-bold text-slate-300 px-1.5 py-0.5 rounded-md leading-none">
+                            Lv.24
+                        </div>
+</div>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex justify-between items-start">
+<h3 class="font-bold text-lg text-white truncate mb-1">K-Pop Stans 🫰</h3>
+</div>
+<div class="flex items-center gap-3">
+<div class="flex items-center gap-1 text-slate-400">
+<span class="material-icons-round text-[14px]">group</span>
+<span class="text-xs font-medium">1,204</span>
+</div>
+<div class="w-1 h-1 rounded-full bg-slate-600"></div>
+<span class="text-xs text-slate-500">Last active 2m ago</span>
+</div>
+</div>
+<span class="material-icons-round text-slate-600">chevron_right</span>
+</div>
+<div class="bg-card-dark p-4 rounded-3xl flex items-center gap-4 relative overflow-hidden group cursor-pointer hover:bg-slate-700/50 transition-colors">
+<div class="relative shrink-0">
+<img alt="Family Avatar" class="w-16 h-16 rounded-2xl object-cover border border-slate-700" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAp1cM53db7qPPKJmR9FplGDoWpz3dVaUQFWF20nRZxGGa3t6WUxcpq9ze-8UMW7UezZYbAiYxHO5j3u3cQZ89gBjPF4uVLqrFoIgz0zRK_wBxVU6VQR6OZLhJOAmPxksRxNRCKL_ekTvqQW3kwXMr0I7VG1tFRBdLaJiQsWQiy-JaB1OYXrKdGH9KFo_zdZSVud4BqYEbFx2-m-YDySWwkIs34aqMpoxnpfgQOhZu_T6Rwivxsyp80EAAgIcQ1LkXA7i7D2uR4Us4"/>
+<div class="absolute -bottom-1 -right-1 bg-background-dark p-0.5 rounded-lg">
+<div class="bg-slate-700 text-[10px] font-bold text-slate-300 px-1.5 py-0.5 rounded-md leading-none">
+                            Lv.5
+                        </div>
+</div>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex justify-between items-start">
+<h3 class="font-bold text-lg text-white truncate mb-1">English Practice 🇺🇸</h3>
+</div>
+<div class="flex items-center gap-3">
+<div class="flex items-center gap-1 text-slate-400">
+<span class="material-icons-round text-[14px]">group</span>
+<span class="text-xs font-medium">89</span>
+</div>
+<div class="w-1 h-1 rounded-full bg-slate-600"></div>
+<span class="text-xs text-slate-500">Last active 1h ago</span>
+</div>
+</div>
+<span class="material-icons-round text-slate-600">chevron_right</span>
+</div>
+</div>
+<div class="h-24"></div>
+</div>
+<div class="absolute bottom-8 left-5 right-5 z-40 flex gap-4 h-16">
+<button class="flex-1 bg-card-dark rounded-full flex items-center justify-center gap-2 border border-slate-700 shadow-xl active:scale-95 transition-transform">
+<span class="material-icons-round text-primary text-xl">flash_on</span>
+<span class="text-white font-bold text-base">Quick Join</span>
+</button>
+<button class="flex-1 bg-gradient-to-r from-primary to-secondary rounded-full flex items-center justify-center gap-2 shadow-xl shadow-primary/25 active:scale-95 transition-transform">
+<span class="material-icons-round text-white text-xl">add</span>
+<span class="text-white font-bold text-base">Create Family</span>
+</button>
+</div>
+<div class="absolute bottom-2 left-1/2 -translate-x-1/2 w-32 h-1.5 bg-slate-700 rounded-full z-50"></div>
+</div>
+</body></html>

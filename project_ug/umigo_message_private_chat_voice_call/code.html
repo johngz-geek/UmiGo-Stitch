@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>UmiGo Voice Call</title>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#fa38b9",
+                        "background-light": "#f7f7f7",
+                        "background-dark": "#09090b",
+                    },
+                    fontFamily: {
+                        "display": ["Plus Jakarta Sans", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.5rem", "lg": "1rem", "xl": "1.5rem", "full": "9999px"},
+                    animation: {
+                        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'ping-slow': 'ping 2s cubic-bezier(0, 0, 0.2, 1) infinite',
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        /* Custom styles for specific effects not easily done with Tailwind classes only */
+        .glass-btn {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .audio-wave-1 {
+            animation: ping-slow 2s cubic-bezier(0, 0, 0.2, 1) infinite;
+        }
+        .audio-wave-2 {
+            animation: ping-slow 2s cubic-bezier(0, 0, 0.2, 1) infinite;
+            animation-delay: 0.5s;
+        }
+        .bg-gradient-mesh {
+            background-color: hsla(270, 50%, 40%, 1);
+            background-image: 
+                radial-gradient(at 0% 0%, hsla(253,16%,7%,1) 0, transparent 50%), 
+                radial-gradient(at 50% 0%, hsla(225,39%,30%,1) 0, transparent 50%), 
+                radial-gradient(at 100% 0%, hsla(339,49%,30%,1) 0, transparent 50%);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display overflow-hidden select-none h-screen w-full relative text-white">
+<!-- Background Layer -->
+<div class="absolute inset-0 z-0">
+<!-- The actual image would be dynamic, using a placeholder here representing the blurred match profile -->
+<div class="absolute inset-0 bg-cover bg-center blur-2xl opacity-60 scale-110" data-alt="Blurred background portrait of a woman" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDyhfZ4rTwU0JwGaG-biUHokp0StwM8T0GT0TDeq5Jo6a6XpxIX3-yom7B78KOO6x7JqhydGJxQ4pJHqdzNfBF2JRuAxifmXWZxqcfLXQNp3QvTmT338360iAvuGqBMcgXyLCSvHAz_K58bcTfLsc5dPn2QRQNyKnojyQ2sNTvtorFh7xhM_lDwSi2RB1WVCkBpVgYQLT345oaI1Ymjo681lEpCi1Cjoo8Sq0erKyV1aZDQzrOzggcKldy_B3vxqRU6qtBXPIXICCk')"></div>
+<!-- Dark Scrim for legibility -->
+<div class="absolute inset-0 bg-[#0A0A0C]/80 mix-blend-multiply"></div>
+<div class="absolute inset-0 bg-gradient-to-b from-[#0A0A0C]/50 via-transparent to-[#0A0A0C]/90"></div>
+</div>
+<!-- Main Content Container -->
+<div class="relative z-10 flex flex-col h-full w-full max-w-md mx-auto">
+<!-- Top Bar -->
+<div class="flex items-center justify-between px-6 pt-12 pb-4">
+<!-- Connection Quality -->
+<div class="flex items-center gap-2 px-3 py-1.5 rounded-full bg-black/20 backdrop-blur-sm border border-white/5">
+<span class="material-symbols-outlined text-green-400 text-[18px]">
+                    signal_cellular_alt
+                </span>
+<span class="text-xs font-medium text-white/80 uppercase tracking-wider">Good</span>
+</div>
+<!-- Timer -->
+<div class="flex flex-col items-center">
+<span class="text-xl font-bold tracking-tight text-white tabular-nums">04:12</span>
+</div>
+<!-- Report/Safety -->
+<button class="flex items-center justify-center w-10 h-10 rounded-full bg-black/20 backdrop-blur-sm text-white/70 hover:text-white transition-colors border border-white/5">
+<span class="material-symbols-outlined text-[20px]">
+                    shield
+                </span>
+</button>
+</div>
+<!-- Main Visual Area: Split View -->
+<div class="flex-1 flex flex-col items-center justify-center relative w-full px-6 gap-8">
+<!-- User Avatar (Top, slightly smaller/distant feel) -->
+<div class="relative group">
+<!-- Ripples -->
+<div class="absolute inset-0 rounded-full bg-gradient-to-r from-purple-600 to-orange-500 opacity-20 blur-xl scale-150 animate-pulse"></div>
+<div class="relative w-24 h-24 rounded-full p-1 bg-gradient-to-br from-purple-500/50 to-orange-500/50">
+<div class="w-full h-full rounded-full overflow-hidden border-2 border-white/10 relative">
+<img alt="User profile picture" class="w-full h-full object-cover" data-alt="Portrait of a smiling man" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCuKw49X6N8XlNHXtOyI-JqH8jrEDwimZEcFLLyNHlewQnilLQETPcu0HkP6hO4hbznYeMz6ra01VuU0-IBGccVcSIh3b1UUeCRtCo9Wt89ZfekE4qmaGtW4t7XBdZRTnbRNtLp7u-vZqPLM9xSmSFCAPUZAjJu7CTiuhijeY6elUTv83JsiCuyXPBKxxFeMTao5atpEqUw1P4qltBgK6QgdOW8jidb6a0c0jqMfGMlG1EgDmNjxWiYYkuTq8GRg0vDfsx4tlVTKBE"/>
+<div class="absolute inset-0 bg-black/20"></div>
+</div>
+<!-- Mic muted indicator if needed -->
+<!-- <div class="absolute -bottom-1 -right-1 bg-red-500 rounded-full p-1 border-2 border-[#0A0A0C]">
+                         <span class="material-symbols-outlined text-white text-[12px]">mic_off</span>
+                    </div> -->
+</div>
+<p class="text-center mt-3 text-white/60 text-xs font-semibold tracking-widest uppercase">You</p>
+</div>
+<!-- Connection Line / Visualizer (Abstract) -->
+<div class="h-16 w-px bg-gradient-to-b from-white/0 via-white/20 to-white/0 my-2"></div>
+<!-- Match Avatar (Center, larger, focus) -->
+<div class="relative">
+<!-- Dynamic pulsing waves -->
+<div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-48 h-48 bg-primary/20 rounded-full blur-2xl animate-pulse"></div>
+<div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-40 h-40 border border-primary/30 rounded-full audio-wave-1 opacity-0"></div>
+<div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-40 h-40 border border-orange-500/30 rounded-full audio-wave-2 opacity-0"></div>
+<div class="relative w-40 h-40 rounded-full p-1.5 bg-gradient-to-tr from-[#8A2BE2] via-primary to-[#FF8C00] shadow-[0_0_30px_rgba(250,56,185,0.4)]">
+<div class="w-full h-full rounded-full overflow-hidden border-4 border-[#0A0A0C] relative z-10">
+<img alt="Match profile picture" class="w-full h-full object-cover" data-alt="Portrait of a smiling woman" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC5SuxkLxHG7SruR2nQL5auR-uVIK_GqZ1TODWjZv-j4zMrfJo_3gRfs8rlu1d_Gqt8C7wIqHuA6Kro2NLUKUHcLILqPSDZXAdPPUv82Q59KUhXUyFMa5MVPLnJTt8unhWipVBGqpnzu68W8zA7662_9l3NCDcRWANOcEY9B3ODnXCvQSXGEAL9O4lq08tOX17f4yw9dkSddCuKNA29fIXs4Q7rqOe1KGXWw-v-uwtbPJQCLNv5UZe0A12QqC_xERmPuppXutGYMaI"/>
+</div>
+</div>
+<div class="text-center mt-6 flex flex-col items-center gap-1">
+<h2 class="text-2xl font-bold text-white tracking-tight drop-shadow-md">Sarah, 24</h2>
+<div class="flex items-center gap-1 text-primary text-sm font-medium bg-primary/10 px-3 py-1 rounded-full border border-primary/20">
+<span class="material-symbols-outlined text-[14px] animate-bounce">favorite</span>
+<span>Level 5 Match</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Bottom Interaction Area -->
+<div class="flex flex-col w-full pb-8 pt-4 bg-gradient-to-t from-[#0A0A0C] via-[#0A0A0C]/90 to-transparent">
+<!-- Floating Emoji Reactions -->
+<div class="relative h-16 w-full mb-2 overflow-hidden mask-linear-fade">
+<!-- These would be animated via JS in a real app, positioned statically here for layout -->
+<div class="absolute bottom-0 right-10 opacity-60 translate-y-[-40px] text-4xl">❤️</div>
+<div class="absolute bottom-4 left-20 opacity-40 translate-y-[-80px] text-2xl">🔥</div>
+</div>
+<!-- Reaction Bar -->
+<div class="flex items-center justify-center gap-4 mb-6 px-4">
+<button class="w-12 h-12 rounded-full glass-btn flex items-center justify-center text-2xl hover:scale-110 hover:bg-white/20 transition-all active:scale-95 shadow-lg shadow-black/20">
+                    ❤️
+                </button>
+<button class="w-12 h-12 rounded-full glass-btn flex items-center justify-center text-2xl hover:scale-110 hover:bg-white/20 transition-all active:scale-95 shadow-lg shadow-black/20">
+                    😂
+                </button>
+<button class="w-12 h-12 rounded-full glass-btn flex items-center justify-center text-2xl hover:scale-110 hover:bg-white/20 transition-all active:scale-95 shadow-lg shadow-black/20">
+                    🔥
+                </button>
+<button class="w-12 h-12 rounded-full glass-btn flex items-center justify-center text-2xl hover:scale-110 hover:bg-white/20 transition-all active:scale-95 shadow-lg shadow-black/20">
+                    👋
+                </button>
+<button class="w-12 h-12 rounded-full bg-gradient-to-br from-yellow-400 to-yellow-600 flex items-center justify-center text-2xl hover:scale-110 transition-all active:scale-95 shadow-[0_0_15px_rgba(234,179,8,0.5)] border border-yellow-200/50">
+                    🎁
+                </button>
+</div>
+<!-- Main Controls Dock -->
+<div class="flex items-center justify-between px-8 pb-4">
+<!-- Left Group -->
+<div class="flex items-center gap-4">
+<button class="flex flex-col items-center gap-1 group">
+<div class="w-14 h-14 rounded-full glass-btn flex items-center justify-center text-white transition-all group-active:scale-95 group-hover:bg-white/20">
+<span class="material-symbols-outlined text-[26px]">mic_off</span>
+</div>
+<span class="text-[10px] font-bold tracking-wider uppercase text-white/50">Mute</span>
+</button>
+<button class="flex flex-col items-center gap-1 group">
+<div class="w-14 h-14 rounded-full bg-white/10 backdrop-blur-md border border-white/20 flex items-center justify-center text-white transition-all group-active:scale-95 text-primary shadow-[0_0_15px_rgba(250,56,185,0.15)]">
+<span class="material-symbols-outlined text-[26px] fill-current">volume_up</span>
+</div>
+<span class="text-[10px] font-bold tracking-wider uppercase text-white/90">Speaker</span>
+</button>
+</div>
+<!-- End Call (Center) -->
+<div class="flex items-center justify-center -mt-4 mx-2">
+<button class="w-20 h-20 rounded-full bg-[#DC143C] flex items-center justify-center text-white shadow-[0_10px_30px_rgba(220,20,60,0.4)] border-4 border-[#0A0A0C] hover:scale-105 active:scale-95 transition-transform relative overflow-hidden group">
+<div class="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent"></div>
+<span class="material-symbols-outlined text-[36px] fill-current z-10 group-hover:rotate-12 transition-transform">call_end</span>
+</button>
+</div>
+<!-- Right Group -->
+<div class="flex items-center gap-4">
+<button class="flex flex-col items-center gap-1 group">
+<div class="w-14 h-14 rounded-full glass-btn flex items-center justify-center text-white transition-all group-active:scale-95 group-hover:bg-white/20">
+<span class="material-symbols-outlined text-[26px]">sports_esports</span>
+</div>
+<span class="text-[10px] font-bold tracking-wider uppercase text-white/50">Games</span>
+</button>
+<button class="flex flex-col items-center gap-1 group">
+<div class="w-14 h-14 rounded-full glass-btn flex items-center justify-center text-white transition-all group-active:scale-95 group-hover:bg-white/20 relative">
+<span class="material-symbols-outlined text-[26px] text-primary">redeem</span>
+<!-- Notification dot -->
+<div class="absolute top-3 right-3 w-2.5 h-2.5 bg-primary rounded-full border-2 border-[#383838]"></div>
+</div>
+<span class="text-[10px] font-bold tracking-wider uppercase text-primary/80">Gift</span>
+</button>
+</div>
+</div>
+<!-- Bottom Safe Area Spacer -->
+<div class="h-6"></div>
+</div>
+</div>
+</body></html>

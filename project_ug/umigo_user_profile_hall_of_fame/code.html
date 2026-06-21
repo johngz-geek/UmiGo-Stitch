@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>UmiGo Hall of Fame</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@200..800&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#af25f4",
+                        "background-light": "#f7f5f8",
+                        "background-dark": "#050505", // Deepest black as requested
+                        "accent-gold": "#FFD700",
+                        "accent-silver": "#C0C0C0",
+                        "accent-bronze": "#CD7F32",
+                    },
+                    fontFamily: {
+                        "display": ["Plus Jakarta Sans", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "1rem", 
+                        "lg": "2rem", 
+                        "xl": "1.5rem", // 24px as requested
+                        "full": "9999px"
+                    },
+                    backgroundImage: {
+                        'midnight-gradient': 'linear-gradient(180deg, #050505 0%, #1a0b2e 100%)',
+                        'gold-gradient': 'linear-gradient(135deg, #FDB931 0%, #FDFD96 50%, #D4AF37 100%)',
+                        'silver-gradient': 'linear-gradient(135deg, #E0E0E0 0%, #FFFFFF 50%, #A0A0A0 100%)',
+                        'bronze-gradient': 'linear-gradient(135deg, #E6AC6E 0%, #FFDAB9 50%, #8B4513 100%)',
+                        'card-glass': 'linear-gradient(180deg, rgba(30, 20, 40, 0.7) 0%, rgba(20, 10, 30, 0.4) 100%)',
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        /* Custom Styles for specific visual effects */
+        .text-gradient-gold {
+            background: linear-gradient(to right, #BF953F, #FCF6BA, #B38728, #FBF5B7, #AA771C);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        
+        .glow-gold {
+            box-shadow: 0 0 20px rgba(212, 175, 55, 0.4);
+        }
+
+        .glow-purple {
+            box-shadow: 0 0 25px rgba(175, 37, 244, 0.25);
+        }
+
+        /* Hide scrollbar for cleaner UI */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        /* Simulated particle dust */
+        .particles {
+            background-image: radial-gradient(#ffffff 1px, transparent 1px), radial-gradient(#ffd700 1px, transparent 1px);
+            background-size: 50px 50px;
+            background-position: 0 0, 25px 25px;
+            opacity: 0.1;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display antialiased overflow-x-hidden">
+<!-- Main Container with Midnight Gradient Background -->
+<div class="relative flex h-auto min-h-screen w-full flex-col bg-midnight-gradient text-white">
+<!-- Header -->
+<header class="sticky top-0 z-50 flex items-center justify-between p-4 bg-background-dark/80 backdrop-blur-md border-b border-white/5">
+<button class="flex size-10 shrink-0 items-center justify-center rounded-full bg-white/5 text-white hover:bg-white/10 transition-colors">
+<span class="material-symbols-outlined">arrow_back_ios_new</span>
+</button>
+<h1 class="text-white text-lg font-bold uppercase tracking-wider text-gradient-gold drop-shadow-sm">Hall of Fame</h1>
+<div class="flex w-10 items-center justify-end">
+<span class="material-symbols-outlined text-yellow-400 fill-1">emoji_events</span>
+</div>
+</header>
+<!-- Particle Overlay -->
+<div class="absolute inset-0 pointer-events-none particles z-0 h-[600px]"></div>
+<main class="flex flex-col gap-6 p-4 z-10 pb-10">
+<!-- Hero Section: Legend of the Year -->
+<section class="relative w-full overflow-hidden rounded-xl shadow-2xl glow-purple group">
+<!-- Background Image simulating 3D pedestal scene -->
+<div class="absolute inset-0 bg-cover bg-center transition-transform duration-[10s] ease-linear transform group-hover:scale-110" data-alt="3D dark obsidian pedestal with spotlights shining on a trophy" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBp2WhyOwT5AVBTIXfG90uY2M538rcBHLMfbr_dljRorWaBzqY9B_tKVwgHTvhNqg8UDQtBnep22asPGiuwurbKXZMJ0GHmzFIiUQAb67-KnkcafXHfZ8NLf4HFL9LK-SUtvPpDWtI_1J-j4BLUcAoghGIGO1ozDakR6Y6cUzp-PO37vI5wdkcJUkbI-AN1jTWIEmE-rX0CBiJJn2lKJW10-dLTMqIbecTPoOAgZKldJbw3tdPG9rO_bQm7V-ITAsdYTF35XcDwSKI");'>
+<!-- Gradient Overlay for readability -->
+<div class="absolute inset-0 bg-gradient-to-t from-background-dark via-background-dark/40 to-transparent"></div>
+</div>
+<!-- Content Overlay -->
+<div class="relative flex flex-col items-center justify-end h-80 p-6 text-center">
+<!-- Decorative Badge -->
+<div class="absolute top-4 right-4 bg-primary/90 backdrop-blur-sm px-3 py-1 rounded-full border border-white/20">
+<p class="text-[10px] font-bold uppercase tracking-widest text-white">Season 4</p>
+</div>
+<!-- Main Focus: Avatar & Trophy -->
+<div class="relative mb-4">
+<!-- Simulated Gold Aura -->
+<div class="absolute -inset-4 bg-yellow-500/30 rounded-full blur-xl animate-pulse"></div>
+<div class="absolute -inset-1 bg-gradient-to-tr from-yellow-400 to-yellow-600 rounded-full p-[2px]"></div>
+<div class="relative w-24 h-24 rounded-full border-4 border-transparent bg-background-dark overflow-hidden">
+<img alt="Avatar of Legend of the Year" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCyl8ELlcAKDo1vltyuqMTyyohgLoh31E5rsQFTy9twBKkqteCdxiEjfY8y8oKO9BBwZxvh7r8Hz49pk4YYuLa6V8AxxKUePue6jX93yv44IpcxFzzFKM2JAtRXxdLMxkdpHF9Mfj9AUClcHK0ZzIChGvCMsSyFXATS5QDZPixCi-AoLz07UtCbCG-_NQp7lkxMya4Y3q7iTrx9rXlSWihsxwpJkZ4Q_-KkaJC12A3VWHUorz_EHWOo3RHrutya9gA_kSVsWyD5FAI"/>
+</div>
+<div class="absolute -bottom-3 left-1/2 -translate-x-1/2 bg-gradient-to-r from-yellow-600 to-yellow-400 text-black text-[10px] font-extrabold px-3 py-0.5 rounded-full shadow-lg border border-yellow-200">
+                            LEGEND
+                        </div>
+</div>
+<h2 class="text-3xl font-extrabold text-white leading-tight mt-2">Sofia_Star</h2>
+<p class="text-white/70 text-sm font-medium mb-4">9.2M Fame Points</p>
+<div class="w-full h-[1px] bg-gradient-to-r from-transparent via-white/20 to-transparent mb-4"></div>
+<p class="text-yellow-400 text-xs font-bold uppercase tracking-[0.2em] mb-1">Legend of the Year</p>
+</div>
+</section>
+<!-- Category Tabs -->
+<nav class="flex gap-3 overflow-x-auto no-scrollbar py-1">
+<button class="flex shrink-0 items-center justify-center rounded-full bg-primary px-5 py-2.5 shadow-lg shadow-primary/20 transition-transform active:scale-95">
+<p class="text-white text-sm font-bold tracking-wide">Top Hosts</p>
+</button>
+<button class="flex shrink-0 items-center justify-center rounded-full bg-white/5 border border-white/10 px-5 py-2.5 backdrop-blur-sm hover:bg-white/10 transition-colors">
+<p class="text-white/80 text-sm font-medium">Mega Gifters</p>
+</button>
+<button class="flex shrink-0 items-center justify-center rounded-full bg-white/5 border border-white/10 px-5 py-2.5 backdrop-blur-sm hover:bg-white/10 transition-colors">
+<p class="text-white/80 text-sm font-medium">Elite Clans</p>
+</button>
+<button class="flex shrink-0 items-center justify-center rounded-full bg-white/5 border border-white/10 px-5 py-2.5 backdrop-blur-sm hover:bg-white/10 transition-colors">
+<p class="text-white/80 text-sm font-medium">Social Stars</p>
+</button>
+</nav>
+<!-- The Podium (Top 3) -->
+<section class="mt-4 mb-2">
+<div class="flex items-end justify-center gap-2 md:gap-6 min-h-[220px]">
+<!-- Rank #2 -->
+<div class="flex flex-col items-center w-1/3 z-10">
+<!-- Silver Wing Effect (Simulated) -->
+<div class="relative">
+<span class="material-symbols-outlined absolute -left-8 top-0 text-white/10 text-5xl transform -scale-x-100">crowdsource</span>
+<!-- Avatar -->
+<div class="relative w-16 h-16 rounded-full p-[3px] bg-silver-gradient shadow-[0_0_15px_rgba(192,192,192,0.3)]">
+<img alt="2nd Place User" class="w-full h-full rounded-full object-cover border-2 border-background-dark" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCMbmwKsiqcHOXY6f3HLntTyD7WHSETUiN3aUlv0xV7fAg8cLw2iRNaSVWtOvcrjtLbQD1IlHtDVah4hFfyDGxf8ghOJ6H_yIMNmsW_SOS71MfghCEqgKmv7U3yfjHCJKxZrE_jNuIGD0rV1u4aCWoyOqWtzawbey9PNUQxb9YVJiUFdb3ExXsiFhAxpvvGM6a-LaqRf8u3kd-tmmAJTXkhntYoq3Pt-_hUZnvwvH-IKzpFH1NV1x3pmRmqx6KSI5VgzKHskpHcAPc"/>
+<div class="absolute -bottom-2 left-1/2 -translate-x-1/2 bg-gray-300 text-background-dark text-xs font-bold w-5 h-5 flex items-center justify-center rounded-full border border-white">2</div>
+</div>
+</div>
+<div class="mt-3 text-center">
+<p class="text-white font-bold text-sm truncate w-20">DaniPop</p>
+<p class="text-white/50 text-[10px]">480k</p>
+</div>
+<!-- Podium Box -->
+<div class="w-full h-24 mt-2 bg-gradient-to-b from-gray-700/50 to-transparent rounded-t-lg border-t border-gray-500/30 backdrop-blur-sm flex items-end justify-center pb-2">
+<span class="material-symbols-outlined text-gray-500/30 text-3xl">keyboard_double_arrow_up</span>
+</div>
+</div>
+<!-- Rank #1 (Center, Elevated) -->
+<div class="flex flex-col items-center w-1/3 z-20 -mt-8">
+<!-- Crown Icon -->
+<span class="material-symbols-outlined text-yellow-400 mb-1 drop-shadow-lg animate-bounce">crown</span>
+<!-- Gold Wing Effect (Simulated) -->
+<div class="relative">
+<!-- Avatar -->
+<div class="relative w-24 h-24 rounded-full p-[4px] bg-gold-gradient shadow-[0_0_25px_rgba(255,215,0,0.5)]">
+<img alt="1st Place User" class="w-full h-full rounded-full object-cover border-4 border-background-dark" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC-TqkOv2KCey3igq2DhQIslsqvdpf5UMW6-78dFF7rUEOSLOuYk1lklSleSqEj4xJ9KSXA8iETGK9uw_k_Ppfi3H2Odp7pk0v8Zl-2MnwdTPogDtlMy_HJ7rLd_EF0asHAjOv_YJ9r70mC-iAbGWUTsjoCxYAHjA0HsTa9nKqYlVeLkGGaPmH9d0TDkW74er7OQbCBlCqhOGz1utCH66Xn6HM57B4AXiKpSHXSfbOtAN88IBOjSxrm58fb_iIU2zgM6ejBcTaQBrc"/>
+<div class="absolute -bottom-3 left-1/2 -translate-x-1/2 bg-yellow-400 text-background-dark text-sm font-extrabold w-7 h-7 flex items-center justify-center rounded-full border-2 border-white shadow-lg">1</div>
+</div>
+</div>
+<div class="mt-4 text-center">
+<p class="text-white font-extrabold text-base text-gradient-gold truncate w-28">King_Leo</p>
+<p class="text-yellow-200/80 text-xs font-medium">500k ⭐</p>
+</div>
+<!-- Podium Box -->
+<div class="w-full h-32 mt-2 bg-gradient-to-b from-yellow-600/30 to-transparent rounded-t-lg border-t border-yellow-500/50 backdrop-blur-md flex items-end justify-center pb-4 relative overflow-hidden">
+<div class="absolute inset-0 bg-gradient-to-t from-primary/20 to-transparent"></div>
+<span class="material-symbols-outlined text-yellow-500/30 text-4xl">trophy</span>
+</div>
+</div>
+<!-- Rank #3 -->
+<div class="flex flex-col items-center w-1/3 z-10">
+<!-- Bronze Wing Effect (Simulated) -->
+<div class="relative">
+<span class="material-symbols-outlined absolute -right-8 top-0 text-white/10 text-5xl">crowdsource</span>
+<!-- Avatar -->
+<div class="relative w-16 h-16 rounded-full p-[3px] bg-bronze-gradient shadow-[0_0_15px_rgba(205,127,50,0.3)]">
+<img alt="3rd Place User" class="w-full h-full rounded-full object-cover border-2 border-background-dark" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA7RSL2pLAIryl67ka738MLiMUsXzcBDV780wLLyVySk_nuL8x9vFRzzmD08J9q1WwA2vtiozXftxNzpuc-QaHuxtVe2WotgwhQdxxd2K77vXgKQCIK3t0tiNmpbhhCnsE8osgDfMWJbNUjw8sv2DSCeHuP-TLd93otsZsZnueE9NNwxJeAZkMTqj-M71s4HMe9CHtMJ9ZThGJoQ_qlHgnuSVoU-FFP1IjFP50DAY_ApX0d4AGnEq2QEat20mdKsiMQcJrpc_GUg9A"/>
+<div class="absolute -bottom-2 left-1/2 -translate-x-1/2 bg-[#CD7F32] text-white text-xs font-bold w-5 h-5 flex items-center justify-center rounded-full border border-white">3</div>
+</div>
+</div>
+<div class="mt-3 text-center">
+<p class="text-white font-bold text-sm truncate w-20">JaviGamer</p>
+<p class="text-white/50 text-[10px]">450k</p>
+</div>
+<!-- Podium Box -->
+<div class="w-full h-20 mt-2 bg-gradient-to-b from-orange-900/40 to-transparent rounded-t-lg border-t border-orange-500/30 backdrop-blur-sm flex items-end justify-center pb-2">
+<span class="material-symbols-outlined text-orange-500/30 text-3xl">keyboard_arrow_up</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Leaderboard List (Ranks 4-10) -->
+<section class="flex flex-col gap-3">
+<div class="flex items-center gap-2 mb-1 px-2">
+<span class="material-symbols-outlined text-primary text-sm">auto_awesome</span>
+<h3 class="text-white/60 text-xs font-bold uppercase tracking-widest">Rising Stars</h3>
+</div>
+<!-- Rank 4 -->
+<div class="group flex items-center gap-4 bg-card-glass border border-white/5 rounded-xl px-4 py-3 shadow-lg backdrop-blur-md">
+<span class="text-white/50 font-display font-bold text-lg w-6 text-center">4</span>
+<div class="flex items-center gap-3 flex-1">
+<div class="relative">
+<div class="w-10 h-10 rounded-full bg-cover bg-center" data-alt="Avatar of user rank 4" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBg_7Gr3s7MMO3daYj314lpiL4UgEBuWZGmsIi5FO0XorPr6Ssy7R850i5pXDPnRPpZbByEVY-QJ7JuvOKsEJL9mcif-HG8tNdKbbCUuOB5I8R0JjJXgNeoeG1YEvGbkT4s8p-KLrCCmYFjbEVkCjAyIJUDNgORPHzLzOOnrHHGmVfTG3tQ-_RdvHuDjwkODqwdUgk0HECb66_1FAmN-gKU1fZX001hbeBK0LIgmvLO5wkxdV2BduSjEtmY-pRNKo8QRRrvFJzfmDU");'></div>
+<div class="absolute -bottom-1 -right-1 bg-primary text-[8px] px-1 rounded text-white">LVL 40</div>
+</div>
+<div class="flex flex-col">
+<p class="text-white font-bold text-sm">MarcoPolo</p>
+<p class="text-white/40 text-xs">The Explorers Clan</p>
+</div>
+</div>
+<div class="shrink-0 flex items-center gap-1 bg-white/5 px-2 py-1 rounded-lg border border-white/5">
+<span class="text-white text-sm font-bold">420k</span>
+<span class="material-symbols-outlined text-yellow-400 text-[16px]">star</span>
+</div>
+</div>
+<!-- Rank 5 -->
+<div class="group flex items-center gap-4 bg-card-glass border border-white/5 rounded-xl px-4 py-3 shadow-lg backdrop-blur-md">
+<span class="text-white/50 font-display font-bold text-lg w-6 text-center">5</span>
+<div class="flex items-center gap-3 flex-1">
+<div class="relative">
+<div class="w-10 h-10 rounded-full bg-cover bg-center" data-alt="Avatar of user rank 5" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCh7rcn_SwJTY4le0yc6cHFMv_rkpT_eKAvj5xgxz-iV5DK4n8zweqN4cDgA_IkzNOEbcd8gQyJhTf1fLcrwA09xpWrsCqUGVsFY5GdvkQEwfN4_s2prSL2hN1Z8-WFi7DZ_dFGS9TTKBD2DnOTzW4d3oSy0I_cEN6dyGpR1Dr8HMfIk1_E-cz7o7du_5ooC4y0Mungqt11j2c2q2-olHGnYFhSBM7QxOO1xVsOMmECbrW9fD0O_28hzjO9CosOXaFMTIGmaNDv3NM");'></div>
+</div>
+<div class="flex flex-col">
+<p class="text-white font-bold text-sm">AlexDrift</p>
+<p class="text-white/40 text-xs">Speed Racers</p>
+</div>
+</div>
+<div class="shrink-0 flex items-center gap-1 bg-white/5 px-2 py-1 rounded-lg border border-white/5">
+<span class="text-white text-sm font-bold">395k</span>
+<span class="material-symbols-outlined text-yellow-400 text-[16px]">star</span>
+</div>
+</div>
+<!-- Rank 6 -->
+<div class="group flex items-center gap-4 bg-card-glass border border-white/5 rounded-xl px-4 py-3 shadow-lg backdrop-blur-md">
+<span class="text-white/50 font-display font-bold text-lg w-6 text-center">6</span>
+<div class="flex items-center gap-3 flex-1">
+<div class="relative">
+<div class="w-10 h-10 rounded-full bg-cover bg-center" data-alt="Avatar of user rank 6" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDyFMnpaGUPBUNxx4XwpcSBzpK6_iHt7l1a7jHGfOywT_PkODznHaeVP0zs5A3g-MdEVcZgJGTwLsJ3KhwgvgqxKb-2oEI4MYcqG2jPokQTYMxXdAVXjU-R-NV9nYGkasztEFHcIOWC4RCNPx2atHqyJuch9QUSgjY1znyW4hT5qTwp7S2LmsiGmgKwQCgG8MpngsCMpMXwbZkLGgWhwKkElpR8k0JDQZPIoVl6-2BpZfLRnIqOeMABJaBqF2gIWL1qRCQV725TqRc");'></div>
+</div>
+<div class="flex flex-col">
+<p class="text-white font-bold text-sm">SarahVibes</p>
+<p class="text-white/40 text-xs">Chill Zone</p>
+</div>
+</div>
+<div class="shrink-0 flex items-center gap-1 bg-white/5 px-2 py-1 rounded-lg border border-white/5">
+<span class="text-white text-sm font-bold">380k</span>
+<span class="material-symbols-outlined text-yellow-400 text-[16px]">star</span>
+</div>
+</div>
+<!-- Rank 7 -->
+<div class="group flex items-center gap-4 bg-card-glass border border-white/5 rounded-xl px-4 py-3 shadow-lg backdrop-blur-md">
+<span class="text-white/50 font-display font-bold text-lg w-6 text-center">7</span>
+<div class="flex items-center gap-3 flex-1">
+<div class="relative">
+<div class="w-10 h-10 rounded-full bg-cover bg-center" data-alt="Avatar of user rank 7" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCKueW3UKcNgWv4GrFQubI9Ee6sjZN6eREDhAtj23z6mYaEzPp2yZA0jN22F3y3jUvsgHC3ApkYgJ_gROs8eTufasYsaRftRjRjxYOQR0K4j9YK5HBpu_y0ZJ3A3OEjxRASRj5p1PhiNB06M2LVex-4E5aQ66k00gYfKHRxJK53x10O7wjJL5r9Hsdjen2M3mSfCAUzYjZwlBW5C5Gf_C_YGuokRCuc55PvfwihV6TVcikJu_LEY_UjjhcXfAvWl4LwtEkUG1Eva68");'></div>
+</div>
+<div class="flex flex-col">
+<p class="text-white font-bold text-sm">TechBro_99</p>
+<p class="text-white/40 text-xs">Innovators</p>
+</div>
+</div>
+<div class="shrink-0 flex items-center gap-1 bg-white/5 px-2 py-1 rounded-lg border border-white/5">
+<span class="text-white text-sm font-bold">365k</span>
+<span class="material-symbols-outlined text-yellow-400 text-[16px]">star</span>
+</div>
+</div>
+</section>
+</main>
+</div>
+</body></html>

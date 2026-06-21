@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>UmiGo Clan Game Night</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;family=Noto+Sans:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#a600ff",
+                        "primary-dark": "#7a00cc",
+                        "accent-teal": "#00E5FF",
+                        "accent-orange": "#FF6E00",
+                        "accent-lime": "#88FF00",
+                        "surface": "#1A1D27",
+                        "surface-dark": "#13161f",
+                        "background-dark": "#0F121C", // Void Blue
+                    },
+                    fontFamily: {
+                        "display": ["Space Grotesk", "sans-serif"],
+                        "body": ["Noto Sans", "sans-serif"],
+                    },
+                    boxShadow: {
+                        "glow-primary": "0 0 20px -5px rgba(166, 0, 255, 0.5)",
+                        "glow-teal": "0 0 15px -3px rgba(0, 229, 255, 0.4)",
+                        "inner-depth": "inset 0 2px 6px 0 rgba(0, 0, 0, 0.6)",
+                    },
+                    borderRadius: {
+                        "2xl": "1rem",
+                        "3xl": "1.5rem", // 24px
+                        "4xl": "2rem",
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        /* Custom scrollbar hiding */
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        
+        .glass-panel {
+            background: rgba(26, 29, 39, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .text-glow {
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-dark text-white font-display min-h-screen flex flex-col pb-24 relative overflow-x-hidden">
+<!-- Header Module -->
+<header class="sticky top-0 z-30 px-6 pt-6 pb-2 w-full flex items-center justify-between bg-gradient-to-b from-[#0F121C] via-[#0F121C]/95 to-transparent">
+<div class="flex items-center gap-3">
+<div class="relative w-10 h-10 rounded-full bg-gradient-to-br from-gray-700 to-gray-900 flex items-center justify-center border border-white/10 shadow-lg">
+<div class="w-full h-full rounded-full bg-cover bg-center" data-alt="3D silver wolf emblem metallic texture" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBE3flZg_CsMHuXdJpsNVJJRLd4Cl2hxNw6pyfrqpEgq3wKeEe0-s3YBf191GzTo4OlQxNUqiTypuKmyAi-uLbfyXp2klzm-o4ZFwmoIlSdUXTQG4l_f7oRUGG_0p10HYvcXFrKgGevqW148FCJxmGJ2GyglOJd_HCeh03LDcdIzD-28rykGOmfcJCdggXMHf0wOReXDQdtilaCrc1c4MdPU5xa9h1nrnR24iOwBeghe2tta9dOBFoHa6yhd-nLQPIDD43tLe6Vzjw");'></div>
+</div>
+<div>
+<h1 class="text-xl font-bold tracking-tight leading-none text-white">LOS LOBOS</h1>
+<p class="text-xs text-gray-400 font-medium tracking-wide uppercase">Clan Lvl 42</p>
+</div>
+</div>
+<div class="flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#00E5FF]/10 border border-[#00E5FF]/20 shadow-glow-teal">
+<span class="relative flex h-2 w-2">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-accent-teal opacity-75"></span>
+<span class="relative inline-flex rounded-full h-2 w-2 bg-accent-teal"></span>
+</span>
+<span class="text-accent-teal text-xs font-bold tracking-wider">VOICE: ON</span>
+</div>
+</header>
+<!-- Scrollable Content -->
+<main class="flex-1 flex flex-col gap-6 p-6 overflow-y-auto">
+<!-- Game Selection Carousel -->
+<section>
+<div class="flex items-center justify-between mb-3 px-1">
+<h2 class="text-sm font-bold text-gray-400 tracking-wider uppercase">Active Mission</h2>
+</div>
+<div class="flex overflow-x-auto hide-scrollbar snap-x snap-mandatory gap-4 pb-4 -mx-6 px-6">
+<!-- Active Card -->
+<div class="snap-center shrink-0 w-[85vw] max-w-[340px] relative rounded-3xl overflow-hidden aspect-[16/10] group border border-primary/30 shadow-glow-primary">
+<div class="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-105" data-alt="Dark spooky forest with purple neon fog for Werewolf game" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDcj7t0p82KTf1EHdohlj4ypnmLFz1oWFtpVmYdbPhAyIeCxp_QUqMj6Cgq8MxYRiT9FckwS1ZRmyUQ-2stJyrZ710LaSW4vT5rw6u4KsNu37ONolwykOjAo4pZHeHNqszVN-no14Ov1-iucTtCs0ah7ApC8yTbuZtBtBAPbHBQWQgIo3xK71hkoPX2yj9qhg1KfhvZVwndwshX_IJmjrm1l6ztZmOsS9rYGhkPG8mJK_C9ii3iO54wj-6LkH6KywdpuFr7FhNvVEY");'></div>
+<div class="absolute inset-0 bg-gradient-to-t from-background-dark via-background-dark/40 to-transparent"></div>
+<div class="absolute bottom-0 left-0 right-0 p-5 flex flex-col items-start gap-2">
+<div class="bg-primary/90 text-white text-[10px] font-bold px-2 py-1 rounded uppercase tracking-wider">Featured</div>
+<h3 class="text-2xl font-bold leading-tight text-white text-glow">Werewolf: Hunt Mode</h3>
+<p class="text-gray-300 text-xs font-body mb-2 line-clamp-1">Strategy • Social Deduction • 5-8 Players</p>
+<button class="w-full bg-surface/80 backdrop-blur-sm hover:bg-white hover:text-black transition-colors text-white text-sm font-bold py-3 rounded-xl flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-[18px]">play_arrow</span> Play Now
+                        </button>
+</div>
+</div>
+<!-- Secondary Card -->
+<div class="snap-center shrink-0 w-[85vw] max-w-[340px] relative rounded-3xl overflow-hidden aspect-[16/10] group border border-white/5 opacity-60 scale-95">
+<div class="absolute inset-0 bg-cover bg-center transition-transform duration-700" data-alt="Neon street soccer field at night" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAGFnWMlccnStp44R6l_n7N96lxk0GvV61bUNFHExG9nxUGD-naMIT4q-wSNOVBRGEy_iTopnWbO-i_auZ3JrYmW-SPWG6YcdNNfLYqZki8n19bPqEfAYVgOyWmh6CBYLaOkvba8usjV-KwGK_5aUW92QLloA5DQ59Lg54ZsyeoYzYZ8p9fiAwvZxUWk_EnPBMLRXIjWGJRepjsXzyZzccfi1uIkRi9sG7eszt5Fg1WquaJFo7jkq7XyF-yecJG0zgk0txFRj9k3CM");'></div>
+<div class="absolute inset-0 bg-gradient-to-t from-background-dark via-background-dark/40 to-transparent"></div>
+<div class="absolute bottom-0 left-0 right-0 p-5 flex flex-col items-start gap-2">
+<h3 class="text-2xl font-bold leading-tight text-white">Neon Soccer</h3>
+<p class="text-gray-300 text-xs font-body mb-2">Sports • Arcade • 2-4 Players</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Versus Grid / Team Slots -->
+<section class="bg-surface rounded-3xl p-5 border border-white/5 relative overflow-hidden">
+<!-- Background detail line -->
+<div class="absolute top-1/2 left-0 right-0 h-px bg-white/5 -translate-y-1/2 z-0"></div>
+<!-- VS Icon -->
+<div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-10 bg-surface border border-white/10 rounded-full w-10 h-10 flex items-center justify-center shadow-lg">
+<span class="material-symbols-outlined text-yellow-400 text-xl animate-pulse">bolt</span>
+</div>
+<div class="flex justify-between gap-2 relative z-0">
+<!-- Alpha Team -->
+<div class="flex-1 flex flex-col gap-4">
+<h3 class="text-center text-accent-teal font-bold tracking-widest text-sm">ALPHA</h3>
+<div class="grid grid-cols-2 gap-3 justify-items-center">
+<!-- Slot 1: Filled -->
+<div class="flex flex-col items-center gap-1">
+<div class="w-12 h-12 rounded-full border-2 border-primary shadow-[0_0_10px_rgba(166,0,255,0.4)] p-0.5 relative">
+<div class="w-full h-full rounded-full bg-cover bg-center" data-alt="Avatar of a cool dad with sunglasses" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDHG_GHQH08gn82nvWzhe7QEJ03RwzqK5n9X98NadGpsBOfVbIpIQB-Lw4U2TxxaEkotTM3SAAcaDt4co2PqBK-YJdFDIRTqNcyvQ3LO6ye11qnuyB3Lz6rFWc2Y_7EdtFRBXAwRdO9O3zsVhvwzJRFBeq8E7dHzYyRJyNU_4GPlq4syM62-VBJHF5lhMS2bLNc5hChEvB8q5rov2ukMMdtHWcRu2DuGEn3iIHe_NEAfbPBvd1Un7gJlJK9z4kyPpOGFiBrkBT3DOI");'></div>
+<div class="absolute -bottom-1 -right-1 bg-primary text-[8px] px-1.5 py-0.5 rounded-full font-bold border border-surface">WOLF</div>
+</div>
+<span class="text-[10px] text-gray-400 font-bold">Dad</span>
+</div>
+<!-- Slot 2: Filled -->
+<div class="flex flex-col items-center gap-1">
+<div class="w-12 h-12 rounded-full border-2 border-primary shadow-[0_0_10px_rgba(166,0,255,0.4)] p-0.5 relative opacity-50"> <!-- Inactive but filled -->
+<div class="w-full h-full rounded-full bg-cover bg-center grayscale" data-alt="Avatar of a teenage girl" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBgZT66MtcGD5WTNOKVVZx4J9EIsVYcrHcHapG0qaF-6xCHdWC9E7u62vPtXjOvdbEwOX4IKfENQPyevshxhJPQ3dXhQKrDjWNtzVCvN2jODAm70OOTe52gqNNL4Iz0BOQAmU-yG5I-8Y4hK_2U4kxRfKcmTBolsKBat5GdM1rTbqkHp3M10kWkO_Rpsbf75fhaAAdl0Kb_E3I6kgnDnIqG_PYgdyITCaV1RXo4yHpZA8MyiIobu-1QYRLLEBKCTgAYX_35FogbBtQ");'></div>
+<div class="absolute -bottom-1 -right-1 bg-gray-600 text-[8px] px-1.5 py-0.5 rounded-full font-bold border border-surface">WOLF</div>
+</div>
+<span class="text-[10px] text-gray-500 font-bold">Sis</span>
+</div>
+<!-- Slot 3: Empty -->
+<div class="w-12 h-12 rounded-full bg-surface-dark shadow-inner-depth border border-white/5 flex items-center justify-center">
+<span class="material-symbols-outlined text-white/10 text-lg">add</span>
+</div>
+<!-- Slot 4: Empty -->
+<div class="w-12 h-12 rounded-full bg-surface-dark shadow-inner-depth border border-white/5 flex items-center justify-center">
+<span class="material-symbols-outlined text-white/10 text-lg">add</span>
+</div>
+</div>
+</div>
+<!-- Delta Team -->
+<div class="flex-1 flex flex-col gap-4">
+<h3 class="text-center text-accent-orange font-bold tracking-widest text-sm">DELTA</h3>
+<div class="grid grid-cols-2 gap-3 justify-items-center">
+<!-- Slot 1: Filled -->
+<div class="flex flex-col items-center gap-1">
+<div class="w-12 h-12 rounded-full border-2 border-accent-orange shadow-[0_0_10px_rgba(255,110,0,0.4)] p-0.5 relative">
+<div class="w-full h-full rounded-full bg-cover bg-center" data-alt="Avatar of mom smiling" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDwYcnm_vgzldJ5uP6NDn2TyHHe0BkVwnKuPi8JjR2BbxxDIFjXxRHKlP5rsTg66OevYjdQuCByLzbHdZMIVadoY8PN6vV6AmyQAM_CnDlUFj3Q_5DvLbuGdFa345Q8FQK16P_cEWUbAJw_i4fRg5GJ3FK0X4z3SgPxpRnV10ufFDcn6o7lky7JysLIJMLQkM7eV4B5irMCXazuyPbEtqNaba_gjFp1bVFp1rpomliOBnxJxwVIpwubZ8VG_iSdS7BTxgKGUUYJ8L8");'></div>
+<div class="absolute -bottom-1 -right-1 bg-accent-orange text-black text-[8px] px-1.5 py-0.5 rounded-full font-bold border border-surface">WOLF</div>
+</div>
+<span class="text-[10px] text-gray-400 font-bold">Mom</span>
+</div>
+<!-- Slot 2: Filled -->
+<div class="flex flex-col items-center gap-1">
+<div class="w-12 h-12 rounded-full border-2 border-accent-orange shadow-[0_0_10px_rgba(255,110,0,0.4)] p-0.5 relative">
+<div class="w-full h-full rounded-full bg-cover bg-center" data-alt="Avatar of cousin wearing cap" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAY0s4N9nRs30be0Dg_Wa3e2SH3JSsfHB_5tO33s630sTRK8CzrRb_dExKPJEVUNktdCKn-6ymdPAB-1u2cY1TCOAf8tdOiAKsRHVV3qSbpAC3sHtNnMWt1_2GEErmJOtavMBIBsDi_Be3phJCNODiwF6eN3E7_T92NOkv3IzYO3sKdC8yAx2d6iX7rFkYWPzJt5lO20otuhUJqWNwfmQAs_BLEUwUamaCpqSe0FtZ8TlX5YmAuu2cG2yrS88ljR972G-eSZmoXKWo");'></div>
+<div class="absolute -bottom-1 -right-1 bg-accent-orange text-black text-[8px] px-1.5 py-0.5 rounded-full font-bold border border-surface">WOLF</div>
+</div>
+<span class="text-[10px] text-gray-400 font-bold">Cousin_J</span>
+</div>
+<!-- Slot 3: Empty -->
+<div class="w-12 h-12 rounded-full bg-surface-dark shadow-inner-depth border border-white/5 flex items-center justify-center">
+<span class="material-symbols-outlined text-white/10 text-lg">add</span>
+</div>
+<!-- Slot 4: Empty -->
+<div class="w-12 h-12 rounded-full bg-surface-dark shadow-inner-depth border border-white/5 flex items-center justify-center">
+<span class="material-symbols-outlined text-white/10 text-lg">add</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- XP Power Meter -->
+<section class="bg-surface/50 rounded-2xl p-4 border border-white/5 flex flex-col gap-2">
+<div class="flex justify-between items-end">
+<span class="text-xs font-bold text-gray-400 uppercase tracking-wide">Session XP</span>
+<span class="text-accent-lime font-bold text-sm text-glow">+450 XP</span>
+</div>
+<div class="h-3 w-full bg-surface-dark rounded-full overflow-hidden shadow-inner-depth relative">
+<div class="absolute top-0 left-0 h-full w-[70%] bg-accent-lime shadow-[0_0_10px_rgba(136,255,0,0.5)] rounded-full"></div>
+<!-- Striped pattern overlay -->
+<div class="absolute top-0 left-0 right-0 bottom-0 opacity-20" style="background-image: linear-gradient(45deg,rgba(0,0,0,.15) 25%,transparent 25%,transparent 50%,rgba(0,0,0,.15) 50%,rgba(0,0,0,.15) 75%,transparent 75%,transparent); background-size: 1rem 1rem;"></div>
+</div>
+</section>
+<!-- Social Feed / Lobby Talk -->
+<section class="glass-panel rounded-3xl p-5 flex flex-col gap-3">
+<h3 class="text-xs font-bold text-gray-400 tracking-wider uppercase mb-1 flex items-center gap-2">
+<span class="material-symbols-outlined text-sm">forum</span> Lobby Talk
+            </h3>
+<div class="flex flex-col gap-3 font-body text-sm">
+<!-- Chat Item 1 -->
+<div class="flex items-start gap-3">
+<div class="w-8 h-8 rounded-full bg-cover bg-center shrink-0 border border-white/10" data-alt="Avatar of cousin" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAHehrtNSQwkG4L3cAq6qRjBBlPqu7g0oNIhtfd2T67fYJzYLQ3VdXsWhMKFFvPpBJ4LJsJ28ysx7pWws4XtnDv9ytFrkHOZIvRg9RoBofj8JGd9HsIBk0QMYMfboegVtg5Ko2d1t5-xisY7xJ30f6-0oaS9ZqM3e1VkBRsxDmckWPUsF0C3ts6sER4LGq2fR_8aWWysT8wPMrHaxzobTF5h3FIv5l4nnX-7x8_ch_T0bXWIJUZRBhy3EMl51YGUJbR-q8O3-tCtyc");'></div>
+<div class="flex flex-col gap-1">
+<div class="bg-surface-dark/50 px-3 py-2 rounded-2xl rounded-tl-none border border-white/5 text-gray-200">
+                            Ready to win! 🔥
+                        </div>
+<span class="text-[10px] text-gray-600 pl-1">Cousin_J • 2m ago</span>
+</div>
+</div>
+<!-- Chat Item 2 (Voice) -->
+<div class="flex items-start gap-3">
+<div class="w-8 h-8 rounded-full bg-cover bg-center shrink-0 border border-white/10" data-alt="Avatar of Dad" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCzu1Cxp7bW8r0EnexPg7D5VhpiR_5j_sYgK3yavQooV7E2li8M0QwgqGOwYDGiOpNt7BTJ_DASQitDWOLI-hgSOJzWTb0v8RHaC0R79Qc-RJdf2kkdvOtiIi7SQZs1q7s9lA7tJkjBRujta-tvpLxJuQducSLoWF5vK2hyfdLtMIFp4qv9MASCNYVrLg1bptxmcsBgKQGV-4w9tLtmxg6cIDnjCvw3zkV7XrvNxLXwb2ppXqZW99x8Dp4HIAm3fFVEovvSGA-VAOU");'></div>
+<div class="flex flex-col gap-1 w-full max-w-[200px]">
+<div class="bg-primary/20 px-3 py-2 rounded-2xl rounded-tl-none border border-primary/20 flex items-center gap-2 text-primary">
+<span class="material-symbols-outlined text-base">play_circle</span>
+<div class="h-4 flex-1 flex items-center gap-0.5 opacity-80">
+<div class="w-1 h-2 bg-primary rounded-full"></div>
+<div class="w-1 h-4 bg-primary rounded-full"></div>
+<div class="w-1 h-3 bg-primary rounded-full"></div>
+<div class="w-1 h-2 bg-primary rounded-full"></div>
+<div class="w-1 h-3 bg-primary rounded-full"></div>
+</div>
+<span class="text-xs font-mono">0:04</span>
+</div>
+<span class="text-[10px] text-gray-600 pl-1">Dad • Just now</span>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Primary Action Dock -->
+<div class="fixed bottom-0 left-0 right-0 p-6 pt-0 bg-gradient-to-t from-[#0F121C] via-[#0F121C] to-transparent z-40">
+<button class="relative w-full h-14 rounded-3xl overflow-hidden group shadow-[0_0_30px_rgba(166,0,255,0.4)] transition-transform active:scale-95">
+<!-- Gradient Background -->
+<div class="absolute inset-0 bg-gradient-to-r from-primary to-accent-orange"></div>
+<!-- Shine Effect -->
+<div class="absolute inset-0 opacity-0 group-hover:opacity-20 bg-white transition-opacity"></div>
+<div class="relative z-10 flex items-center justify-center gap-2 h-full text-white">
+<span class="material-symbols-outlined text-[28px] font-bold">swords</span>
+<span class="text-lg font-bold tracking-widest uppercase">Start Clan Battle</span>
+</div>
+</button>
+</div>
+</body></html>

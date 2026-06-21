@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>UmiGo Room Notice</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<!-- Icons -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "primary": "#612EF2",
+              "primary-dark": "#5025c7",
+              "background-light": "#fafafa",
+              "background-dark": "#0c0c0d",
+              "glass-border": "rgba(255, 255, 255, 0.1)",
+            },
+            fontFamily: {
+              "display": ["Space Grotesk", "sans-serif"]
+            },
+            borderRadius: {
+              "DEFAULT": "0.5rem", 
+              "lg": "1rem", 
+              "xl": "1.5rem", 
+              "2xl": "2rem",
+              "3xl": "24px" // Specific as per request
+            },
+            backgroundImage: {
+              'event-gradient': 'linear-gradient(105deg, #612EF2 0%, #FF6136 100%)',
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        /* Custom Glassmorphism Styling */
+        .glass-sheet {
+            background: rgba(26, 26, 26, 0.85);
+            backdrop-filter: blur(40px);
+            -webkit-backdrop-filter: blur(40px);
+            border-top: 1px solid rgba(255, 255, 255, 0.12);
+            box-shadow: 0 -10px 40px rgba(0,0,0,0.5);
+        }
+        
+        .glass-item {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        /* Hide scrollbar for clean look */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-dark font-display text-white overflow-hidden h-screen w-full relative select-none">
+<!-- Active Party Room Background Layer -->
+<!-- This simulates the app behind the overlay -->
+<div class="absolute inset-0 w-full h-full z-0 overflow-hidden">
+<div class="absolute inset-0 bg-[#0c0c0d]/40 z-10"></div> <!-- Dimming overlay -->
+<img alt="Blurred colorful lights of a night club party scene" class="w-full h-full object-cover filter blur-[6px] scale-105" data-alt="Blurred colorful lights of a night club party scene" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDnbETrzTH525i29wz7qFrpP7ZDz1Aohg5T2pdWf5DXxgw1Y9d-95pu_HIIaHndQgX2BtuKPY0wQq584giWuicAck5IbyRUExrQbidj7uX-DpaPwN-F_O1vXGfXKD0r9GROQZDbg0BtuBFE__DJuz-F6qH1k1VdYg7Hz4JIIPzmTwXxiCEm2Qv0kXtlxC1Loz4j_UjmW6qSHXJsEi-rQ-cSQVSrG027BigXHuFM6uIZ4VGOBPefrI6GZRPICFiMlzdHcmSfZ-_rJS4"/>
+</div>
+<!-- Main Overlay Container -->
+<div class="absolute inset-0 z-20 flex flex-col justify-end w-full h-full pointer-events-none">
+<!-- Touchable area to close (conceptually) -->
+<div aria-label="Close overlay" class="flex-1 w-full pointer-events-auto" role="button"></div>
+<!-- Glassmorphism Bottom Sheet -->
+<div class="glass-sheet w-full rounded-t-3xl p-6 pb-8 flex flex-col gap-6 pointer-events-auto transform transition-transform duration-300 ease-out max-h-[85vh] relative animate-slide-up">
+<!-- Bottom Sheet Handle -->
+<div class="w-full flex justify-center absolute top-3 left-0">
+<div class="w-10 h-1 rounded-full bg-white/20"></div>
+</div>
+<!-- Header Section -->
+<div class="flex items-center justify-between mt-2">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-[#FF6136] shadow-lg shadow-black/20">
+<span class="material-symbols-outlined" style="font-size: 20px;">campaign</span>
+</div>
+<h2 class="text-xl font-bold tracking-[-0.02em] text-white">Room Announcement</h2>
+</div>
+<!-- Close Button -->
+<button class="w-10 h-10 rounded-full bg-transparent hover:bg-white/10 active:bg-white/20 flex items-center justify-center transition-colors">
+<span class="material-symbols-outlined text-white/70" style="font-size: 24px;">close</span>
+</button>
+</div>
+<!-- Scrollable Content -->
+<div class="overflow-y-auto no-scrollbar flex flex-col gap-6 pr-1">
+<!-- "Tonight's Event" Highlight Banner -->
+<div class="bg-event-gradient p-5 rounded-2xl relative overflow-hidden group shadow-lg shadow-primary/20">
+<!-- Decorative Abstract Shapes -->
+<div class="absolute top-0 right-0 w-40 h-40 bg-white/10 rounded-full blur-3xl transform translate-x-10 -translate-y-10 pointer-events-none"></div>
+<div class="absolute bottom-0 left-0 w-24 h-24 bg-black/10 rounded-full blur-2xl transform -translate-x-5 translate-y-5 pointer-events-none"></div>
+<div class="flex items-start justify-between relative z-10">
+<div class="flex flex-col gap-1.5">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-white animate-pulse"></span>
+<span class="text-[10px] font-bold tracking-widest uppercase text-white/90">Tonight's Event</span>
+</div>
+<h3 class="text-2xl font-bold leading-none tracking-tight text-white mt-1">Reggaeton<br/>Bash 2024</h3>
+</div>
+<div class="bg-black/20 backdrop-blur-md px-3 py-1.5 rounded-lg border border-white/10 shadow-inner">
+<span class="text-xs font-bold text-white flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">timer</span>
+                                10m
+                            </span>
+</div>
+</div>
+<!-- Attendees Micro-interaction -->
+<div class="mt-5 flex items-center gap-3 relative z-10">
+<div class="flex -space-x-2.5">
+<img alt="Attendee 1" class="w-7 h-7 rounded-full border-2 border-[#834FF6]" data-alt="User avatar small" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA2510oiAIyWqWRqw40KowDnx75nrf5N5emAXPzp3UB8Olx_OVmqJLuD5Wg4iSUReK7O7FgipxIsV_rxVYVc9ap03lVJKOXgqBb1hjJmuggXPw9ZB-ec5z93ts7eizfJ0smStXwh2rzpqXGUH6HywXfe5COEh0Uc0u2RDYBFPukYYrW5EMm4_jyvZ7NlJWkSt-VSerLQUZe-UOrJvmd5jgWlcD39BYn2DLT9hqvhrmC98znj3XRpFQptiDYR1x_DzkgzvbWXQpDfcI"/>
+<img alt="Attendee 2" class="w-7 h-7 rounded-full border-2 border-[#8C57F3]" data-alt="User avatar small" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC2Pz37FE4a_dfc4tvwHy3OeFCFFQRy7IsmgmCWin-ohxNnFJY92uM-xNNnkEr5PfRhf0aR9DfcIbhY1YTFCfL6-V_5pz9SsNzb6JMEgQJKyhhM5e49YrMwbX253W53EV_u8zsdzhytwZhBaayZFwmhbuSMUXdcMnc3_X6u0S9DIdpAkaoJP-6QZ3HZPehVcGxZk4-PEmVoGOMNHdyOQzmqwOoJznITE-O8mbPCoyWj_J3EvVLzq2eFuTIwaQXQFO6JU5qBeUIpTZs"/>
+<img alt="Attendee 3" class="w-7 h-7 rounded-full border-2 border-[#9F66EE]" data-alt="User avatar small" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCH_acXgITMg0IM-ItunN8GiJxZHao7senrGzDrO10v9x8S-2klXumeDymPGzgDvAsYIxILyZwrAWPGmxSwZFLyhKsC7b6nz7ta5Zqg-lcgp5THW0AGTCO6VYUZiTuRlDoO_KIJkcXKRjQLAOSSTWu5o_YL0O21tsOh-oefrjtur0IBpMx0XyxidHg0Ae-R-uwumGMo8nBNZtM89twvO1z_7u4KS-BxbxEY6gA58-a-XRlMQqijQH-vodx5fXfop_wcxS6RMPbfQ24"/>
+</div>
+<span class="text-xs font-medium text-white/90 tracking-wide">+142 joining</span>
+</div>
+</div>
+<!-- Rules List -->
+<div class="flex flex-col gap-3">
+<div class="flex items-center justify-between mb-1">
+<h4 class="text-xs font-bold text-white/40 uppercase tracking-widest pl-1">Room Rules</h4>
+<span class="text-[10px] text-white/30 bg-white/5 px-2 py-0.5 rounded-md">Updated today</span>
+</div>
+<!-- Rule 1 -->
+<div class="flex items-center gap-4 p-4 rounded-2xl glass-item transition-colors hover:bg-white/5">
+<div class="w-10 h-10 rounded-full bg-[#612EF2]/20 border border-[#612EF2]/30 flex items-center justify-center shrink-0 text-[#bda3ff]">
+<span class="material-symbols-outlined text-[20px]">handshake</span>
+</div>
+<div class="flex flex-col gap-0.5">
+<span class="text-base font-bold text-white leading-tight">1. Be respectful</span>
+<span class="text-sm text-gray-400 font-normal leading-tight">Treat everyone with kindness ♥</span>
+</div>
+</div>
+<!-- Rule 2 -->
+<div class="flex items-center gap-4 p-4 rounded-2xl glass-item transition-colors hover:bg-white/5">
+<div class="w-10 h-10 rounded-full bg-[#FF6136]/20 border border-[#FF6136]/30 flex items-center justify-center shrink-0 text-[#ffae96]">
+<span class="material-symbols-outlined text-[20px]">do_not_disturb_on</span>
+</div>
+<div class="flex flex-col gap-0.5">
+<span class="text-base font-bold text-white leading-tight">2. No spam</span>
+<span class="text-sm text-gray-400 font-normal leading-tight">Keep chat clean, no flooding 🚫</span>
+</div>
+</div>
+<!-- Rule 3 -->
+<div class="flex items-center gap-4 p-4 rounded-2xl glass-item transition-colors hover:bg-white/5">
+<div class="w-10 h-10 rounded-full bg-[#20E070]/20 border border-[#20E070]/30 flex items-center justify-center shrink-0 text-[#86fcc7]">
+<span class="material-symbols-outlined text-[20px]">sentiment_satisfied</span>
+</div>
+<div class="flex flex-col gap-0.5">
+<span class="text-base font-bold text-white leading-tight">3. Good vibes only</span>
+<span class="text-sm text-gray-400 font-normal leading-tight">Positivity is key here ✨</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Footer Action -->
+<div class="pt-2 mt-auto relative z-20">
+<!-- Gradient glow behind button -->
+<div class="absolute inset-x-4 top-4 h-full bg-primary/40 blur-xl rounded-full"></div>
+<button class="relative w-full bg-primary hover:bg-primary-dark active:scale-[0.98] transition-all h-14 rounded-2xl flex items-center justify-center gap-2 group border border-white/10">
+<span class="font-bold text-lg tracking-wide text-white">Follow Host</span>
+<span class="material-symbols-outlined group-hover:translate-x-1 transition-transform font-bold text-white">add</span>
+</button>
+</div>
+<!-- Safe area for iOS Home Indicator -->
+<div class="h-2 w-full shrink-0"></div>
+</div>
+</div>
+</body></html>

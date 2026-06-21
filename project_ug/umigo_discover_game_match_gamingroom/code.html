@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>UmiGo Werewolf Party</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#5417cf",
+                        "umigo-purple": "#A923E2",
+                        "umigo-teal": "#17C6C6",
+                        "background-dark": "#141018", 
+                        "surface-dark": "#2E2A33",
+                    },
+                    fontFamily: {
+                        "display": ["Space Grotesk", "sans-serif"]
+                    },
+                    backgroundImage: {
+                        'umigo-gradient': 'linear-gradient(135deg, #A923E2 0%, #17C6C6 100%)',
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .scrollbar-hide::-webkit-scrollbar {
+            display: none;
+        }
+        .glass-panel {
+            background: rgba(46, 42, 51, 0.6);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .avatar-glow {
+            box-shadow: 0 0 15px rgba(169, 35, 226, 0.5);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-dark text-white font-display overflow-hidden h-screen w-full relative selection:bg-umigo-purple selection:text-white">
+<!-- Background Layer with Parallax-like Mist -->
+<div class="fixed inset-0 z-0">
+<!-- Base Forest Image -->
+<div class="absolute inset-0 bg-cover bg-center opacity-40 mix-blend-luminosity" data-alt="Dark atmospheric forest with fog" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDuwzXfwwOEOHotnmYfExy8A2dfLLIo9TxPMZJp3_PE2QAIrX5TGLScyeCcgOEtI04znZgmHHkO2zl-GXPUiCEC-b6qVceOYNibeBDatG9ubBDqu6qCx0s7SMFAv8Yee8D3YdmB0nNzZvdTdOrs-KHUB8Jo6ril0hvdeGyzaKg1zu-FjKXTInC2l5xmwAhtqrwe_D4KFLulzauuDqGgYY2zLjcwJGdBumInK4skUUa6QYei-C4_EdBOPDi4JrMeSjvp3pnjTVnuYMI');">
+</div>
+<!-- Purple Mist Gradient Overlay -->
+<div class="absolute inset-0 bg-gradient-to-b from-[#141018]/80 via-[#2e1065]/30 to-[#141018]"></div>
+<!-- Floating particles effect (simulated with radial gradients) -->
+<div class="absolute top-1/4 left-1/4 w-64 h-64 bg-umigo-purple/10 rounded-full blur-3xl"></div>
+<div class="absolute bottom-1/3 right-0 w-96 h-96 bg-umigo-teal/10 rounded-full blur-3xl"></div>
+</div>
+<!-- Main App Container -->
+<div class="relative z-10 flex flex-col h-full w-full max-w-md mx-auto">
+<!-- Top App Bar -->
+<header class="flex items-center justify-between p-4 pt-6">
+<button class="flex items-center justify-center size-10 rounded-full bg-white/5 hover:bg-white/10 transition-colors">
+<span class="material-symbols-outlined text-white">arrow_back</span>
+</button>
+<div class="flex flex-col items-center">
+<h1 class="text-sm font-bold tracking-widest uppercase text-white/80">Room #8821</h1>
+<div class="flex items-center gap-1">
+<span class="size-2 rounded-full bg-green-500 animate-pulse"></span>
+<span class="text-xs font-medium text-white/60">Live</span>
+</div>
+</div>
+<button class="flex items-center justify-center size-10 rounded-full bg-white/5 hover:bg-white/10 transition-colors">
+<span class="material-symbols-outlined text-white">settings</span>
+</button>
+</header>
+<!-- Game Stage (Upper Half) -->
+<div class="flex-1 flex flex-col px-4 pb-2 min-h-0 overflow-y-auto scrollbar-hide">
+<!-- Phase Indicator & Timer -->
+<div class="flex flex-col items-center justify-center mb-6 mt-2">
+<div class="flex items-center gap-2 mb-2">
+<span class="material-symbols-outlined text-umigo-purple">dark_mode</span>
+<h2 class="text-2xl font-bold tracking-tight text-white drop-shadow-[0_0_10px_rgba(169,35,226,0.5)]">NIGHT PHASE</h2>
+<span class="material-symbols-outlined text-umigo-purple">dark_mode</span>
+</div>
+<div class="flex items-center gap-1 bg-black/30 px-4 py-1.5 rounded-full border border-white/5">
+<span class="material-symbols-outlined text-umigo-teal text-[18px]">timer</span>
+<span class="text-lg font-bold font-mono tracking-wider text-umigo-teal">00:30</span>
+</div>
+</div>
+<!-- Main Interactive Card Area -->
+<div class="flex-1 flex flex-col items-center justify-center min-h-[220px]">
+<!-- Role Card -->
+<div class="relative w-full max-w-[320px] aspect-[1.6/1] group perspective-1000 cursor-pointer">
+<div class="absolute inset-0 bg-gradient-to-br from-umigo-purple/20 to-umigo-teal/20 rounded-2xl blur-xl opacity-50 group-hover:opacity-100 transition-opacity"></div>
+<div class="relative h-full w-full glass-panel rounded-2xl p-4 flex flex-row items-center gap-4 overflow-hidden shadow-2xl transition-transform hover:scale-[1.02]">
+<!-- Card Image -->
+<div class="w-1/3 h-full rounded-xl bg-cover bg-center shadow-inner relative overflow-hidden" data-alt="Mystical eye symbol representing the Seer role" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAjaoPaqw3EUTThCOSVeXIGj-G2SMJFxOyQKTxFLWf9FaPyspWZt7EPy9xn8thdKhIm9_m_EEjRqeN8KjYaD19UKFdNc7cz71jMgaoA0KCHjmX0Wyqdo4-u5Q79Oiyq3KPxlZlS4JJJObvZoJ4k72o2cST76qsEbZvWcklgcF5OMNcBBUaspagKS-qbqQs6KHvrEk68GSGLkPSZ_wlnsd4q-B2nSzfX8w4aGO49DSGLbozvMbBNf8JoeZsnEUkr8kcKlYUNPiBaQTk');">
+<div class="absolute inset-0 bg-indigo-900/40 mix-blend-overlay"></div>
+</div>
+<!-- Card Text -->
+<div class="flex-1 flex flex-col justify-center">
+<div class="text-xs uppercase tracking-widest text-umigo-teal font-bold mb-1">Your Role</div>
+<h3 class="text-2xl font-bold text-white mb-2 leading-none">The Seer</h3>
+<p class="text-xs text-gray-300 leading-relaxed">You can reveal one player's identity each night.</p>
+<button class="mt-3 bg-umigo-gradient text-white text-xs font-bold py-2 px-4 rounded-lg shadow-lg hover:shadow-umigo-purple/50 transition-all flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-[16px]">visibility</span>
+                                Use Ability
+                            </button>
+</div>
+</div>
+</div>
+</div>
+<!-- Game Log (Semi-transparent) -->
+<div class="mt-4 mb-2">
+<div class="glass-panel rounded-xl p-3 flex items-start gap-3">
+<div class="shrink-0 size-8 rounded-full bg-indigo-900/50 flex items-center justify-center border border-white/10">
+<span class="material-symbols-outlined text-xs text-white/70">smart_toy</span>
+</div>
+<div class="flex flex-col gap-1">
+<span class="text-[10px] text-umigo-teal font-bold uppercase tracking-wider">System Message</span>
+<p class="text-sm text-gray-200 leading-tight">The Village sleeps... The Wolves are discussing their target.</p>
+</div>
+</div>
+</div>
+</div>
+<!-- The Village (Bottom Half) -->
+<div class="relative bg-gradient-to-t from-black via-[#141018] to-transparent pt-8 pb-24 px-4">
+<!-- Decorative Separator -->
+<div class="flex items-center justify-center gap-4 mb-6 opacity-30">
+<div class="h-px w-12 bg-gradient-to-r from-transparent to-white"></div>
+<span class="text-[10px] uppercase tracking-widest">The Village</span>
+<div class="h-px w-12 bg-gradient-to-l from-transparent to-white"></div>
+</div>
+<!-- Avatars Grid -->
+<div class="grid grid-cols-4 gap-y-6 gap-x-2 place-items-center">
+<!-- Player 1 (Active/Speaking) -->
+<div class="flex flex-col items-center gap-1.5 relative group">
+<div class="relative">
+<div class="absolute -inset-1 rounded-full bg-umigo-gradient opacity-100 blur-[2px] animate-pulse"></div>
+<div class="size-14 rounded-full bg-gray-800 border-2 border-white relative overflow-hidden" data-alt="Portrait of a young woman" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAk2lAz4mcIKpDW61BRR3R5I2-EFdPXR9eTjZYsXzi4CJH0yLfqnSETFPD6diq0Ng7xXFfcC4snOV02HG0nPYt__39eE4dhY1_s-LZTd5pCIX_SbBTiZTlGTRMxdKJx0Dn72QZH09EOWb_RfPZUdyrR3ZKh0hicbiaoqU4Fxj6CQPQSoVqYDSCwgAsQ-K0NiUfb3hzo2oYJfFiAGYvZElGLvwAIMxe1yUnpvSU3pvYZCrAQJIUUutN8K5IghttFcqZnR2V0H-kccuU'); background-size: cover;">
+</div>
+<div class="absolute -bottom-1 -right-1 bg-white text-black text-[10px] font-bold px-1.5 rounded-full border border-gray-200">Lv.5</div>
+</div>
+<span class="text-xs font-medium text-white drop-shadow-md">You</span>
+</div>
+<!-- Player 2 -->
+<div class="flex flex-col items-center gap-1.5">
+<div class="size-14 rounded-full bg-gray-800 border-2 border-gray-600 relative overflow-hidden opacity-80" data-alt="Portrait of a man" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuA39NEuRhHBOYfv0rw7t6uE3OxfSJNOChh-UyQjQXIfMXemUNioMkI2xuSGFf1Vh8i1xP_BX2_4iYG-OtKfPPdYQsj9vsNtsKQr2dGQt_WxbcWHO1LMrlxtZDRQOCrp9-CIVcWMNIGW5HlaKIzVBP3qJ-OMcmq0UKvTRAllmVearysiKzts1hJjKDRUJoSmFeauFB6vTTK4vepO2Uvo_FEsJ7Hb_fDwMbFOhR9szD8cjeRFcfCfx5WfSqshuHhdYyTHHFMfqZYGD_w'); background-size: cover;">
+</div>
+<span class="text-xs font-medium text-gray-400">Alex</span>
+</div>
+<!-- Player 3 (Eliminated) -->
+<div class="flex flex-col items-center gap-1.5 grayscale opacity-50">
+<div class="relative">
+<div class="size-14 rounded-full bg-gray-800 border-2 border-gray-700 relative overflow-hidden" data-alt="Portrait of a woman" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAvMlymFKEEXP3U5moOOJYvHMT1reXkuFrrYz4Qx9QZPqDpOH2moZi1hcvY20-8UHaiiEtYIo68drqCEQPiEJQPYmPXyd4oRfb5l67A77_-8M17faUk4InMy63RXZYtbZTNE-vxNYyk8C7-dq1gPbLVvoCkBBwIcdkCnwgRJyOe7ZNrsC6EW6eAlezoV6KIpoJVcsMROZHGn1m4pHfLGVrd1wJbrjWdp0bWtqsz56hmbuJQNS8aziVZ01RRiukWjbRhAY-pGGpcCh0'); background-size: cover;">
+</div>
+<div class="absolute inset-0 bg-black/60 flex items-center justify-center rounded-full">
+<span class="material-symbols-outlined text-white text-xl">skull</span>
+</div>
+</div>
+<span class="text-xs font-medium text-gray-500 line-through">Sarah</span>
+</div>
+<!-- Player 4 -->
+<div class="flex flex-col items-center gap-1.5">
+<div class="size-14 rounded-full bg-gray-800 border-2 border-gray-600 relative overflow-hidden opacity-80" data-alt="Portrait of a man looking serious" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAJ_iW14TdJQcShIC8uJOiCmU9rM9xZWBjjEjbBQTk3i61RYrF-BIj_DSkCCzOQra9wzu6uCkqhC0DufKv785hNuZMP2ESkn0tDusRq1PIsQ7zqdPf10ewsEiWnYCDIAKoDunkVHeFrHeYVorxPR9-ZYqJNkCaGasTuPwNUoUICyDa31hSBCiaB1LKDZyXz1CjNnNaBv5Y6b_EQUdd5C8WUOtE_5_hP8z3uBYbjrfLJxr608jBCGHGBxSwcWnf4bF1kaDPp7JeR270'); background-size: cover;">
+</div>
+<span class="text-xs font-medium text-gray-400">Mateo</span>
+</div>
+<!-- Player 5 -->
+<div class="flex flex-col items-center gap-1.5">
+<div class="size-14 rounded-full bg-gray-800 border-2 border-gray-600 relative overflow-hidden opacity-80" data-alt="Portrait of a man smiling" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBcSEYm2IUH5YphDzY7aV23Tf_ui6j6ukkJX59z_vF3ZR5zhD5HepbkmZQv_d3VZtJGVniONxolYGq5Aac-Af2jcjWVJMMAGzhLj_Oruu2-kiPF7Rg5bncy14Iowjt9YnzopgIcpAt56GkUXzPmCzR9mSUIHeSSRE74jrkfLSFHXKa5mpvT6SjobNLHq0v5DleeLQBsEm-2ul-9zJHVRbNrVilieD2VgMKB5_J96i_Dut8SWbXfakdMqGZksdoXCsYV8PelPYIY79E'); background-size: cover;">
+</div>
+<span class="text-xs font-medium text-gray-400">Juan</span>
+</div>
+<!-- Player 6 -->
+<div class="flex flex-col items-center gap-1.5">
+<div class="size-14 rounded-full bg-gray-800 border-2 border-gray-600 relative overflow-hidden opacity-80" data-alt="Portrait of a woman with red hair" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCg70cLNbwzcjgnTBdkSAade4uLkQgBvzI9p82xyr71M9gT2Dl-XxWsEWYYvbpEM9HK9dSYK4NWG4QBld4NFwGxSfK-VBP16BK02iZK2pX3wbBoiCJijj4DFNGwOOqOwsI75zrGCiwHtOPq19Gw06Je0lmtpcB2I_OiA55eGVRp1ue1X0yZTR9t1fCYIxBq1Bl8owvBul6KUdSR-fp-QFNGZ2UKosuR6YUUSAEcztO0N-dG7NUaNi42nr31s4wYJRx3NgpTEt3QcyA'); background-size: cover;">
+</div>
+<span class="text-xs font-medium text-gray-400">Sofia</span>
+</div>
+<!-- Player 7 (Targeted/Suspicious) -->
+<div class="flex flex-col items-center gap-1.5">
+<div class="relative">
+<!-- Subtle red danger tint for someone being discussed -->
+<div class="size-14 rounded-full bg-gray-800 border-2 border-red-500/50 relative overflow-hidden opacity-90" data-alt="Portrait of a man with beard" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuD9zVnmeI3B6dvvNPs0C7X6WtVpOtRnbdbWn4nf-CfTIn7_YgitCSrfYnREGT9YhKGai8R0okDVqvZjityCvmJzpkuvbv9Nn7F7A005M0kRJyCUw4vjk0uqHcYFMLJLYlx56cbZMeAEcc9JP4eNeC5m2cPMW3EC4-K52oEO_uOAWAfKM2o2faULulXugv7edmulJKLSMCOU-xQdrBufwk4R4gQwXy3pLhZCj7IPL8X89-mByCu1t2LEPYav-Pmn14vmPjiVeYMl8RI'); background-size: cover;">
+</div>
+<div class="absolute -top-1 -right-1 bg-surface-dark text-white p-0.5 rounded-full border border-gray-600 flex shadow-sm">
+<span class="material-symbols-outlined text-[10px] text-red-400">warning</span>
+</div>
+</div>
+<span class="text-xs font-medium text-red-200">Lucas</span>
+</div>
+<!-- Player 8 (Empty/Invite) -->
+<div class="flex flex-col items-center gap-1.5">
+<div class="size-14 rounded-full bg-white/5 border-2 border-white/10 border-dashed flex items-center justify-center hover:bg-white/10 transition-colors cursor-pointer">
+<span class="material-symbols-outlined text-white/40">add</span>
+</div>
+<span class="text-xs font-medium text-gray-600">Invite</span>
+</div>
+</div>
+</div>
+<!-- Bottom Floating Action Bar -->
+<div class="absolute bottom-6 left-1/2 -translate-x-1/2 w-full max-w-[90%] flex items-center justify-between gap-3">
+<!-- Main Controls Pill -->
+<div class="flex items-center gap-1 bg-[#1A1620] p-1.5 rounded-full border border-white/10 shadow-2xl shadow-black/50">
+<button class="size-12 rounded-full bg-white/5 hover:bg-white/10 flex items-center justify-center text-white transition-all">
+<span class="material-symbols-outlined">mic_off</span>
+</button>
+<button class="size-12 rounded-full bg-umigo-gradient flex items-center justify-center text-white shadow-lg shadow-umigo-purple/20 hover:scale-105 transition-transform">
+<span class="material-symbols-outlined">chat_bubble</span>
+</button>
+<button class="size-12 rounded-full bg-white/5 hover:bg-white/10 flex items-center justify-center text-white transition-all">
+<span class="material-symbols-outlined">hand_gesture</span>
+</button>
+</div>
+<!-- Leave Button -->
+<button class="h-12 w-12 rounded-full bg-red-500/20 text-red-400 border border-red-500/30 flex items-center justify-center hover:bg-red-500/30 transition-colors backdrop-blur-sm">
+<span class="material-symbols-outlined">logout</span>
+</button>
+</div>
+</div>
+</body></html>

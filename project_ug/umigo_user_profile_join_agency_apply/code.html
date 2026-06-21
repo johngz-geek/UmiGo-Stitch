@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Agency Application - Nova Talent LATAM</title>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Theme Config -->
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#af25f4",
+                        "background-light": "#f7f5f8",
+                        "background-dark": "#161118", /* Adjusted slightly to match the charcoal requirement better than the default purple-black */
+                        "surface": "#251e28",
+                        "input-bg": "#332839",
+                    },
+                    fontFamily: {
+                        "display": ["Plus Jakarta Sans", "Noto Sans", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "1rem", 
+                        "lg": "1.5rem", 
+                        "xl": "2rem", /* 32px */
+                        "2xl": "3rem", 
+                        "3xl": "4rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        /* Custom scrollbar for webkit */
+        ::-webkit-scrollbar {
+            width: 0px;
+            background: transparent;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display text-white antialiased selection:bg-primary/30 selection:text-white">
+<div class="relative mx-auto flex h-full min-h-screen w-full max-w-md flex-col overflow-hidden bg-background-light dark:bg-background-dark shadow-2xl">
+<!-- Header -->
+<header class="sticky top-0 z-30 flex items-center justify-between bg-background-light/95 px-4 pt-6 pb-4 backdrop-blur-md dark:bg-background-dark/95 transition-colors">
+<button class="group flex size-10 items-center justify-center rounded-full text-white transition-all hover:bg-white/10 active:scale-95">
+<span class="material-symbols-outlined text-2xl">arrow_back</span>
+</button>
+<div class="flex flex-1 flex-col items-center pr-10 text-center">
+<h1 class="text-base font-bold leading-tight tracking-wide text-white">Agency Application</h1>
+<span class="text-xs font-medium text-white/50">Nova Talent LATAM</span>
+</div>
+</header>
+<!-- Main Content -->
+<main class="flex-1 overflow-y-auto px-5 pb-32 pt-2">
+<!-- Requirements Card -->
+<div class="relative mb-8 overflow-hidden rounded-[24px] bg-surface shadow-lg group">
+<!-- Background Image with Overlay -->
+<div class="absolute inset-0 z-0 bg-cover bg-center opacity-60 mix-blend-overlay transition-transform duration-700 group-hover:scale-105" data-alt="Abstract dark pattern with geometric neon shapes representing a digital network" style="background-image: linear-gradient(0deg, rgba(22, 17, 24, 0.9) 0%, rgba(22, 17, 24, 0.2) 100%), url('https://lh3.googleusercontent.com/aida-public/AB6AXuAPNz-KFD9JKIGPXkq9oK4TLR8esaCUTDmTiWJ9xB13WONGvzkjj03kL8868y_T_rTUj6qQWZfTLM-bz1OYMfgKt-0LcTj0T8e5LHLXF2hL4Z_USBqLerSizrzGVA1eCgY8_8KQzG3nL9GTsck5t5ulvhjGU4iiRjne7EwNt8bPp1d22VMxCjaEnGKaIsuBXBTDIOQizCicMI2PDwqfW0YNekU0uxKC3dipj2BqFceyFUiZmJ6_CuJUBXZ2qnjBCqPSrmDJMku_VeY');">
+</div>
+<div class="relative z-10 p-5">
+<div class="flex items-start gap-4">
+<div class="flex size-10 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-primary to-purple-600 text-white shadow-lg shadow-primary/20">
+<span class="material-symbols-outlined text-xl">verified</span>
+</div>
+<div class="flex-1">
+<h3 class="mb-2 text-lg font-bold leading-tight text-white">Agency Requirements</h3>
+<div class="flex flex-wrap gap-2">
+<span class="inline-flex items-center rounded-lg bg-white/10 px-2.5 py-1 text-xs font-medium text-white ring-1 ring-inset ring-white/10">
+                                    Min 5h/week
+                                </span>
+<span class="inline-flex items-center rounded-lg bg-white/10 px-2.5 py-1 text-xs font-medium text-white ring-1 ring-inset ring-white/10">
+                                    Active in Voice Matches
+                                </span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Form -->
+<form class="flex flex-col gap-5">
+<!-- Real Name -->
+<div class="group relative">
+<label class="mb-2 block px-2 text-sm font-semibold text-white/80" for="realname">Real Name</label>
+<input class="block w-full rounded-[24px] border-0 bg-input-bg p-4 pl-5 text-base text-white placeholder:text-white/30 focus:ring-2 focus:ring-primary focus:ring-offset-2 focus:ring-offset-background-dark shadow-sm transition-all" id="realname" placeholder="Enter your full name" type="text"/>
+</div>
+<!-- Contact -->
+<div class="group relative">
+<label class="mb-2 block px-2 text-sm font-semibold text-white/80" for="contact">WhatsApp / Social Contact</label>
+<div class="relative">
+<input class="block w-full rounded-[24px] border-0 bg-input-bg p-4 pl-5 text-base text-white placeholder:text-white/30 focus:ring-2 focus:ring-primary focus:ring-offset-2 focus:ring-offset-background-dark shadow-sm transition-all" id="contact" placeholder="WhatsApp or Instagram handle" type="text"/>
+<span class="material-symbols-outlined absolute right-5 top-1/2 -translate-y-1/2 text-white/40">link</span>
+</div>
+</div>
+<!-- Specialty Dropdown -->
+<div class="group relative">
+<label class="mb-2 block px-2 text-sm font-semibold text-white/80" for="specialty">Host Specialty</label>
+<div class="relative">
+<select class="block w-full appearance-none rounded-[24px] border-0 bg-input-bg p-4 pl-5 text-base text-white placeholder:text-white/30 focus:ring-2 focus:ring-primary focus:ring-offset-2 focus:ring-offset-background-dark shadow-sm transition-all" id="specialty">
+<option disabled="" selected="" value="">Select your main category</option>
+<option value="gaming">Gaming &amp; Esports</option>
+<option value="music">Music &amp; Performance</option>
+<option value="storytelling">Storytelling &amp; Podcasts</option>
+<option value="lifestyle">Lifestyle &amp; Chatting</option>
+</select>
+<span class="material-symbols-outlined pointer-events-none absolute right-5 top-1/2 -translate-y-1/2 text-white/40">expand_more</span>
+</div>
+</div>
+<!-- Brief Intro -->
+<div class="group relative">
+<label class="mb-2 block px-2 text-sm font-semibold text-white/80" for="intro">Brief Intro</label>
+<textarea class="block w-full resize-none rounded-[24px] border-0 bg-input-bg p-4 pl-5 text-base text-white placeholder:text-white/30 focus:ring-2 focus:ring-primary focus:ring-offset-2 focus:ring-offset-background-dark shadow-sm transition-all" id="intro" placeholder="Tell us a bit about your style, experience, and what makes you unique..." rows="4"></textarea>
+</div>
+<!-- Portfolio Upload with Glow -->
+<div class="mt-2">
+<span class="mb-3 block px-2 text-sm font-semibold text-white/80">Portfolio</span>
+<label class="relative flex cursor-pointer flex-col items-center justify-center overflow-hidden rounded-[24px] bg-background-dark p-[2px] transition-transform active:scale-[0.99]">
+<!-- Gradient Border Background -->
+<div class="absolute inset-0 bg-gradient-to-br from-primary via-purple-500 to-orange-500 opacity-80 blur-[2px]"></div>
+<!-- Inner Content -->
+<div class="relative flex h-full w-full flex-col items-center justify-center rounded-[22px] bg-input-bg py-10 px-4">
+<!-- Inner Glow -->
+<div class="absolute -top-10 -right-10 size-32 rounded-full bg-primary/20 blur-3xl"></div>
+<div class="absolute -bottom-10 -left-10 size-32 rounded-full bg-orange-500/10 blur-3xl"></div>
+<div class="mb-4 flex size-16 items-center justify-center rounded-full bg-gradient-to-br from-primary to-orange-500 shadow-xl shadow-primary/20 transition-transform group-hover:scale-110">
+<span class="material-symbols-outlined text-3xl text-white">add</span>
+</div>
+<p class="text-center text-lg font-bold text-white">Upload Voice Sample or Video</p>
+<p class="mt-1 text-center text-sm font-medium text-white/50">MP4, MP3 or WAV (Max 50MB)</p>
+</div>
+<input class="hidden" type="file"/>
+</label>
+</div>
+</form>
+</main>
+<!-- Sticky Footer CTA -->
+<div class="absolute bottom-0 left-0 right-0 z-40 bg-gradient-to-t from-[#161118] via-[#161118] to-transparent px-5 pb-8 pt-12">
+<button class="flex w-full items-center justify-center gap-2 rounded-full bg-primary py-4 px-6 text-lg font-bold text-white shadow-lg shadow-primary/25 transition-all hover:bg-primary/90 hover:shadow-primary/40 active:scale-[0.98]">
+                Submit Application
+                <span class="material-symbols-outlined text-[20px] font-bold">arrow_forward</span>
+</button>
+<p class="mt-4 text-center text-xs font-medium text-white/40">Your application will be reviewed in 24-48 hours.</p>
+</div>
+</div>
+</body></html>

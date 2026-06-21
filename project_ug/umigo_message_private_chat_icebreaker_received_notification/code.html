@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>UmiGo Notification</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Epilogue:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<!-- Material Icons -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Configuration -->
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#a600ff",
+                        "background-light": "#f1f1f4",
+                        "background-dark": "#141315",
+                    },
+                    fontFamily: {
+                        "display": ["Epilogue", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.5rem",
+                        "lg": "1rem",
+                        "xl": "1.5rem",
+                        "2xl": "2rem",
+                        "3xl": "3rem",
+                        "full": "9999px"
+                    },
+                    animation: {
+                        'pulse-glow': 'pulse-glow 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    },
+                    keyframes: {
+                        'pulse-glow': {
+                            '0%, 100%': { boxShadow: '0 0 10px 0px rgba(166, 0, 255, 0.2), inset 0 0 0 1px rgba(255, 255, 255, 0.1)' },
+                            '50%': { boxShadow: '0 0 20px 2px rgba(166, 0, 255, 0.4), inset 0 0 0 1px rgba(166, 0, 255, 0.5)' },
+                        }
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        /* Custom Glassmorphism Utilities */
+        .glass-panel {
+            background: rgba(30, 25, 35, 0.7);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+        }
+        
+        .glass-btn-primary {
+            background: linear-gradient(135deg, rgba(166, 0, 255, 0.9), rgba(255, 140, 0, 0.9));
+            box-shadow: 0 4px 15px rgba(166, 0, 255, 0.4);
+            transition: all 0.3s ease;
+        }
+
+        .glass-btn-primary:active {
+            transform: scale(0.98);
+        }
+
+        .avatar-glow {
+            box-shadow: 0 0 15px rgba(166, 0, 255, 0.5);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display antialiased overflow-hidden">
+<!-- Screen Container -->
+<div class="relative flex h-screen w-full flex-col items-center justify-start overflow-hidden">
+<!-- Background Simulation (App Content behind notification) -->
+<div class="absolute inset-0 w-full h-full z-0 overflow-hidden" data-alt="blurred social feed background with dark purple tones">
+<!-- Simulated feed items blurred out -->
+<div class="w-full h-full bg-[#141315] opacity-90 absolute inset-0 z-10"></div>
+<div class="w-full h-full bg-[url('https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&amp;w=2564&amp;auto=format&amp;fit=crop')] bg-cover bg-center blur-md scale-110 opacity-40"></div>
+<!-- Simulated Header -->
+<div class="absolute top-0 left-0 w-full p-6 flex justify-between items-center z-10 opacity-30">
+<div class="h-8 w-8 rounded-full bg-white/20"></div>
+<div class="h-6 w-24 rounded-full bg-white/20"></div>
+</div>
+</div>
+<!-- Notification Overlay Container -->
+<div class="relative z-50 w-full max-w-md px-4 pt-14 pb-4 flex flex-col items-center animate-in slide-in-from-top-4 duration-500 fade-in">
+<!-- Notification Card -->
+<div class="w-full glass-panel rounded-3xl p-5 animate-pulse-glow relative overflow-hidden group">
+<!-- Decorative background blush inside card -->
+<div class="absolute -top-10 -right-10 w-32 h-32 bg-primary/20 rounded-full blur-3xl pointer-events-none"></div>
+<div class="absolute -bottom-10 -left-10 w-32 h-32 bg-[#FF8C00]/10 rounded-full blur-3xl pointer-events-none"></div>
+<!-- Top Row: Avatar & Close -->
+<div class="flex items-start justify-between mb-4 relative z-10">
+<div class="flex items-center gap-3">
+<!-- Avatar with Badge -->
+<div class="relative">
+<div class="w-14 h-14 rounded-full p-[2px] bg-gradient-to-br from-[#a600ff] to-[#ff8c00] avatar-glow">
+<img alt="Profile picture of Valentina" class="w-full h-full rounded-full object-cover border-2 border-[#1e1923]" data-alt="Profile picture of Valentina smiling" src="https://lh3.googleusercontent.com/aida-public/AB6AXuANBLkFBzmT2Ro3nmhFdD1aEpuRGSS6x6bgd--irkAbWTgCzgi2nrMer_z7s848jx_cn8WrR6o7o077l3Gk4tsCmFN0Dm4K9T9wMfO2aeFc3UDF53YSc7dyJ5e1S09vgORlTEJBEupCj5dRFk_yLabUP85r6qosw7nYKUIcx9algwOrr17w_d6GiYXTVSL4AzdTCl6mKYspgk79XEM9VMiculkBtJv2StERkyCvBbPDVAr2MzRkej14RzlC4N_BTPAYI_nw8tns78s"/>
+</div>
+<div class="absolute -bottom-1 -right-1 bg-[#1e1923] rounded-full p-0.5">
+<div class="bg-gradient-to-r from-[#a600ff] to-[#ff8c00] rounded-full p-1 w-6 h-6 flex items-center justify-center">
+<span class="material-symbols-outlined text-[14px] text-white font-bold leading-none">bolt</span>
+</div>
+</div>
+</div>
+<!-- Text Info -->
+<div class="flex flex-col">
+<div class="flex items-center gap-2 mb-0.5">
+<span class="px-2 py-0.5 rounded-full bg-white/10 border border-white/5 text-[10px] font-bold text-[#b09abc] uppercase tracking-wider backdrop-blur-md">New Spark</span>
+<span class="text-xs text-white/40 font-medium">2m ago</span>
+</div>
+<h2 class="text-white text-lg font-bold leading-tight tracking-tight">
+                                Valentina sent you a Spark!
+                            </h2>
+</div>
+</div>
+<!-- Dismiss Button -->
+<button class="text-white/40 hover:text-white transition-colors p-1">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+<!-- Middle: Icebreaker Preview -->
+<div class="relative w-full rounded-2xl bg-[#2a2430]/50 border border-white/5 p-3 mb-5 group-hover:bg-[#2a2430]/70 transition-colors duration-300">
+<div class="flex gap-3">
+<!-- Mini visual preview -->
+<div class="w-16 h-16 rounded-xl bg-gradient-to-br from-[#a600ff]/20 to-[#ff8c00]/20 flex items-center justify-center shrink-0 border border-white/5">
+<span class="material-symbols-outlined text-[#dccce3]">forum</span>
+</div>
+<!-- Preview Text -->
+<div class="flex flex-col justify-center gap-1">
+<p class="text-[#dccce3] text-sm font-medium line-clamp-2 leading-relaxed italic">
+                                "If you could teleport anywhere right now for 24 hours, where would you go?"
+                            </p>
+<p class="text-xs text-[#a600ff] font-bold uppercase tracking-wide">Icebreaker Card</p>
+</div>
+</div>
+</div>
+<!-- Bottom: Action Button -->
+<button class="w-full glass-btn-primary h-12 rounded-xl flex items-center justify-center gap-2 text-white font-bold tracking-wide text-sm relative overflow-hidden group/btn">
+<!-- Shimmer effect overlay -->
+<div class="absolute inset-0 -translate-x-full group-hover/btn:animate-[shimmer_1.5s_infinite] bg-gradient-to-r from-transparent via-white/20 to-transparent z-10"></div>
+<span class="material-symbols-outlined relative z-20">lock_open_right</span>
+<span class="relative z-20">Open &amp; Reply</span>
+</button>
+</div>
+<!-- Context Hint Below -->
+<div class="mt-8 flex items-center gap-2 animate-bounce opacity-60">
+<div class="w-1 h-1 rounded-full bg-white"></div>
+<p class="text-xs text-white font-medium tracking-wide uppercase">Swipe up to dismiss</p>
+<div class="w-1 h-1 rounded-full bg-white"></div>
+</div>
+</div>
+<!-- Floating UI Elements behind (Decorative) -->
+<div class="fixed bottom-20 right-4 w-12 h-12 bg-white/5 rounded-full blur-xl animate-pulse"></div>
+<div class="fixed top-40 left-[-20px] w-24 h-24 bg-[#a600ff]/20 rounded-full blur-3xl"></div>
+</div>
+</body></html>

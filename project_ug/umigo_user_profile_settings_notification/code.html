@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>UmiGo Notification Preferences</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#7f13ec",
+                        "secondary": "#ff9900", /* Adding orange for the requested gradient feel */
+                        "background-light": "#f7f6f8",
+                        "background-dark": "#191022",
+                        "surface-dark": "#2a1e36", /* Lighter shade for cards */
+                    },
+                    fontFamily: {
+                        "display": ["Plus Jakarta Sans", "sans-serif"]
+                    },
+                    borderRadius: { "DEFAULT": "1rem", "lg": "2rem", "xl": "3rem", "2xl": "1.5rem", "3xl": "2rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+<style>
+        /* Custom Toggle Switch Animation */
+        .toggle-checkbox:checked {
+            right: 0;
+            border-color: #7f13ec;
+        }
+        .toggle-checkbox:checked + .toggle-label {
+            background-color: #7f13ec;
+            background-image: linear-gradient(to right, #7f13ec, #aa3bf5);
+        }
+        .toggle-checkbox:checked + .toggle-label:before {
+            transform: translateX(100%);
+        }
+        
+        /* Hide scrollbar for clean look */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-white antialiased overflow-x-hidden">
+<div class="relative flex h-full min-h-screen w-full flex-col max-w-md mx-auto shadow-2xl overflow-hidden">
+<!-- Header -->
+<header class="sticky top-0 z-50 flex items-center justify-between px-6 py-5 bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-md transition-all">
+<button class="flex items-center justify-center size-10 rounded-full bg-white/10 hover:bg-white/20 active:scale-95 transition-all text-white">
+<span class="material-symbols-outlined text-2xl">arrow_back</span>
+</button>
+<h1 class="text-xl font-bold tracking-tight text-white">Notifications</h1>
+<div class="size-10"></div> <!-- Spacer for balance -->
+</header>
+<!-- Main Content -->
+<main class="flex-1 flex flex-col gap-8 px-5 pb-10 pt-2">
+<!-- Social Alerts Section -->
+<section>
+<h3 class="text-sm font-bold uppercase tracking-wider text-gray-400 mb-3 px-2">Social Alerts</h3>
+<div class="flex flex-col gap-1 rounded-[24px] bg-surface-dark overflow-hidden p-1 shadow-lg shadow-black/20">
+<!-- Item: New Followers -->
+<div class="flex items-center gap-4 p-4 hover:bg-white/5 transition-colors rounded-[20px]">
+<div class="flex items-center justify-center rounded-2xl bg-primary/20 shrink-0 size-12 text-primary">
+<span class="material-symbols-outlined text-[24px]">person_add</span>
+</div>
+<div class="flex-1 min-w-0">
+<p class="text-white text-base font-semibold leading-tight truncate">New Followers</p>
+<p class="text-gray-400 text-xs mt-0.5 truncate">When someone follows you</p>
+</div>
+<div class="shrink-0">
+<label class="relative inline-flex items-center cursor-pointer group">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-[52px] h-[32px] bg-gray-700 peer-focus:outline-none rounded-full peer dark:bg-gray-700 peer-checked:bg-primary peer-checked:bg-gradient-to-r peer-checked:from-primary peer-checked:to-purple-500 transition-all duration-300 ease-in-out"></div>
+<div class="absolute left-[2px] top-[2px] bg-white w-[28px] h-[28px] rounded-full transition-all duration-300 ease-in-out peer-checked:translate-x-full shadow-sm"></div>
+</label>
+</div>
+</div>
+<!-- Item: Likes on Moments -->
+<div class="flex items-center gap-4 p-4 hover:bg-white/5 transition-colors rounded-[20px]">
+<div class="flex items-center justify-center rounded-2xl bg-rose-500/20 shrink-0 size-12 text-rose-400">
+<span class="material-symbols-outlined text-[24px]">favorite</span>
+</div>
+<div class="flex-1 min-w-0">
+<p class="text-white text-base font-semibold leading-tight truncate">Likes on Moments</p>
+<p class="text-gray-400 text-xs mt-0.5 truncate">Reactions to your posts</p>
+</div>
+<div class="shrink-0">
+<label class="relative inline-flex items-center cursor-pointer group">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-[52px] h-[32px] bg-gray-700 peer-focus:outline-none rounded-full peer dark:bg-gray-700 peer-checked:bg-primary peer-checked:bg-gradient-to-r peer-checked:from-primary peer-checked:to-purple-500 transition-all duration-300 ease-in-out"></div>
+<div class="absolute left-[2px] top-[2px] bg-white w-[28px] h-[28px] rounded-full transition-all duration-300 ease-in-out peer-checked:translate-x-full shadow-sm"></div>
+</label>
+</div>
+</div>
+<!-- Item: Direct Messages -->
+<div class="flex items-center gap-4 p-4 hover:bg-white/5 transition-colors rounded-[20px]">
+<div class="flex items-center justify-center rounded-2xl bg-blue-500/20 shrink-0 size-12 text-blue-400">
+<span class="material-symbols-outlined text-[24px]">chat_bubble</span>
+</div>
+<div class="flex-1 min-w-0">
+<p class="text-white text-base font-semibold leading-tight truncate">Direct Messages</p>
+<p class="text-gray-400 text-xs mt-0.5 truncate">New private chats</p>
+</div>
+<div class="shrink-0">
+<label class="relative inline-flex items-center cursor-pointer group">
+<input class="sr-only peer" type="checkbox"/>
+<div class="w-[52px] h-[32px] bg-gray-700 peer-focus:outline-none rounded-full peer dark:bg-gray-700 peer-checked:bg-primary peer-checked:bg-gradient-to-r peer-checked:from-primary peer-checked:to-purple-500 transition-all duration-300 ease-in-out"></div>
+<div class="absolute left-[2px] top-[2px] bg-white w-[28px] h-[28px] rounded-full transition-all duration-300 ease-in-out peer-checked:translate-x-full shadow-sm"></div>
+</label>
+</div>
+</div>
+</div>
+</section>
+<!-- Voice & Live Section -->
+<section>
+<h3 class="text-sm font-bold uppercase tracking-wider text-gray-400 mb-3 px-2">Voice &amp; Live</h3>
+<div class="flex flex-col gap-1 rounded-[24px] bg-surface-dark overflow-hidden p-1 shadow-lg shadow-black/20">
+<!-- Item: Friend goes Live -->
+<div class="flex items-center gap-4 p-4 hover:bg-white/5 transition-colors rounded-[20px]">
+<div class="flex items-center justify-center rounded-2xl bg-orange-500/20 shrink-0 size-12 text-orange-400">
+<span class="material-symbols-outlined text-[24px]">graphic_eq</span>
+</div>
+<div class="flex-1 min-w-0">
+<p class="text-white text-base font-semibold leading-tight truncate">Friend goes Live</p>
+</div>
+<div class="shrink-0">
+<label class="relative inline-flex items-center cursor-pointer group">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-[52px] h-[32px] bg-gray-700 peer-focus:outline-none rounded-full peer dark:bg-gray-700 peer-checked:bg-primary peer-checked:bg-gradient-to-r peer-checked:from-primary peer-checked:to-purple-500 transition-all duration-300 ease-in-out"></div>
+<div class="absolute left-[2px] top-[2px] bg-white w-[28px] h-[28px] rounded-full transition-all duration-300 ease-in-out peer-checked:translate-x-full shadow-sm"></div>
+</label>
+</div>
+</div>
+<!-- Item: Invites to Party Room -->
+<div class="flex items-center gap-4 p-4 hover:bg-white/5 transition-colors rounded-[20px]">
+<div class="flex items-center justify-center rounded-2xl bg-pink-500/20 shrink-0 size-12 text-pink-400">
+<span class="material-symbols-outlined text-[24px] fill-current">celebration</span>
+</div>
+<div class="flex-1 min-w-0">
+<p class="text-white text-base font-semibold leading-tight truncate">Party Invites</p>
+</div>
+<div class="shrink-0">
+<label class="relative inline-flex items-center cursor-pointer group">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-[52px] h-[32px] bg-gray-700 peer-focus:outline-none rounded-full peer dark:bg-gray-700 peer-checked:bg-primary peer-checked:bg-gradient-to-r peer-checked:from-primary peer-checked:to-purple-500 transition-all duration-300 ease-in-out"></div>
+<div class="absolute left-[2px] top-[2px] bg-white w-[28px] h-[28px] rounded-full transition-all duration-300 ease-in-out peer-checked:translate-x-full shadow-sm"></div>
+</label>
+</div>
+</div>
+<!-- Item: Voice Match found -->
+<div class="flex items-center gap-4 p-4 hover:bg-white/5 transition-colors rounded-[20px]">
+<div class="flex items-center justify-center rounded-2xl bg-teal-500/20 shrink-0 size-12 text-teal-400">
+<span class="material-symbols-outlined text-[24px]">mic</span>
+</div>
+<div class="flex-1 min-w-0">
+<p class="text-white text-base font-semibold leading-tight truncate">Voice Match</p>
+</div>
+<div class="shrink-0">
+<label class="relative inline-flex items-center cursor-pointer group">
+<input class="sr-only peer" type="checkbox"/>
+<div class="w-[52px] h-[32px] bg-gray-700 peer-focus:outline-none rounded-full peer dark:bg-gray-700 peer-checked:bg-primary peer-checked:bg-gradient-to-r peer-checked:from-primary peer-checked:to-purple-500 transition-all duration-300 ease-in-out"></div>
+<div class="absolute left-[2px] top-[2px] bg-white w-[28px] h-[28px] rounded-full transition-all duration-300 ease-in-out peer-checked:translate-x-full shadow-sm"></div>
+</label>
+</div>
+</div>
+</div>
+</section>
+<!-- System Section -->
+<section>
+<h3 class="text-sm font-bold uppercase tracking-wider text-gray-400 mb-3 px-2">System</h3>
+<div class="flex flex-col gap-1 rounded-[24px] bg-surface-dark overflow-hidden p-1 shadow-lg shadow-black/20">
+<!-- Item: New Events -->
+<div class="flex items-center gap-4 p-4 hover:bg-white/5 transition-colors rounded-[20px]">
+<div class="flex items-center justify-center rounded-2xl bg-indigo-500/20 shrink-0 size-12 text-indigo-400">
+<span class="material-symbols-outlined text-[24px]">event</span>
+</div>
+<div class="flex-1 min-w-0">
+<p class="text-white text-base font-semibold leading-tight truncate">New Events</p>
+</div>
+<div class="shrink-0">
+<label class="relative inline-flex items-center cursor-pointer group">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-[52px] h-[32px] bg-gray-700 peer-focus:outline-none rounded-full peer dark:bg-gray-700 peer-checked:bg-primary peer-checked:bg-gradient-to-r peer-checked:from-primary peer-checked:to-purple-500 transition-all duration-300 ease-in-out"></div>
+<div class="absolute left-[2px] top-[2px] bg-white w-[28px] h-[28px] rounded-full transition-all duration-300 ease-in-out peer-checked:translate-x-full shadow-sm"></div>
+</label>
+</div>
+</div>
+<!-- Item: Level Up -->
+<div class="flex items-center gap-4 p-4 hover:bg-white/5 transition-colors rounded-[20px]">
+<div class="flex items-center justify-center rounded-2xl bg-yellow-500/20 shrink-0 size-12 text-yellow-400">
+<span class="material-symbols-outlined text-[24px]">military_tech</span>
+</div>
+<div class="flex-1 min-w-0">
+<p class="text-white text-base font-semibold leading-tight truncate">Level Up Rewards</p>
+</div>
+<div class="shrink-0">
+<label class="relative inline-flex items-center cursor-pointer group">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-[52px] h-[32px] bg-gray-700 peer-focus:outline-none rounded-full peer dark:bg-gray-700 peer-checked:bg-primary peer-checked:bg-gradient-to-r peer-checked:from-primary peer-checked:to-purple-500 transition-all duration-300 ease-in-out"></div>
+<div class="absolute left-[2px] top-[2px] bg-white w-[28px] h-[28px] rounded-full transition-all duration-300 ease-in-out peer-checked:translate-x-full shadow-sm"></div>
+</label>
+</div>
+</div>
+<!-- Item: App Updates -->
+<div class="flex items-center gap-4 p-4 hover:bg-white/5 transition-colors rounded-[20px]">
+<div class="flex items-center justify-center rounded-2xl bg-gray-500/20 shrink-0 size-12 text-gray-300">
+<span class="material-symbols-outlined text-[24px]">system_update</span>
+</div>
+<div class="flex-1 min-w-0">
+<p class="text-white text-base font-semibold leading-tight truncate">App Updates</p>
+</div>
+<div class="shrink-0">
+<label class="relative inline-flex items-center cursor-pointer group">
+<input class="sr-only peer" type="checkbox"/>
+<div class="w-[52px] h-[32px] bg-gray-700 peer-focus:outline-none rounded-full peer dark:bg-gray-700 peer-checked:bg-primary peer-checked:bg-gradient-to-r peer-checked:from-primary peer-checked:to-purple-500 transition-all duration-300 ease-in-out"></div>
+<div class="absolute left-[2px] top-[2px] bg-white w-[28px] h-[28px] rounded-full transition-all duration-300 ease-in-out peer-checked:translate-x-full shadow-sm"></div>
+</label>
+</div>
+</div>
+</div>
+</section>
+<!-- Quiet Mode Card (Special) -->
+<section class="mt-2">
+<div class="relative overflow-hidden rounded-[32px] bg-gradient-to-br from-[#2a1e36] to-[#1e1528] p-6 shadow-xl border border-white/5">
+<!-- Subtle decorative glow -->
+<div class="absolute -right-10 -top-10 h-32 w-32 rounded-full bg-primary/20 blur-3xl"></div>
+<div class="relative z-10 flex items-center justify-between mb-6">
+<div class="flex items-center gap-3">
+<div class="flex items-center justify-center rounded-full bg-white/10 shrink-0 size-10 text-white">
+<span class="material-symbols-outlined text-[20px]">do_not_disturb_on</span>
+</div>
+<h3 class="text-lg font-bold text-white">Quiet Mode</h3>
+</div>
+<label class="relative inline-flex items-center cursor-pointer group">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-[52px] h-[32px] bg-gray-700 peer-focus:outline-none rounded-full peer dark:bg-gray-700 peer-checked:bg-primary peer-checked:bg-gradient-to-r peer-checked:from-primary peer-checked:to-purple-500 transition-all duration-300 ease-in-out"></div>
+<div class="absolute left-[2px] top-[2px] bg-white w-[28px] h-[28px] rounded-full transition-all duration-300 ease-in-out peer-checked:translate-x-full shadow-sm"></div>
+</label>
+</div>
+<div class="relative z-10 flex items-center justify-between rounded-2xl bg-black/20 p-1">
+<div class="flex-1 flex flex-col items-center justify-center py-3 px-4 rounded-xl hover:bg-white/5 transition cursor-pointer">
+<span class="text-xs font-medium text-gray-400 uppercase tracking-wide">Start</span>
+<span class="text-xl font-bold text-white mt-1">22:00</span>
+</div>
+<div class="h-8 w-px bg-white/10"></div>
+<div class="flex-1 flex flex-col items-center justify-center py-3 px-4 rounded-xl hover:bg-white/5 transition cursor-pointer">
+<span class="text-xs font-medium text-gray-400 uppercase tracking-wide">End</span>
+<span class="text-xl font-bold text-white mt-1">08:00</span>
+</div>
+</div>
+<p class="relative z-10 mt-4 text-center text-xs text-gray-500">
+                        All notifications will be silenced during these hours.
+                    </p>
+</div>
+</section>
+<div class="h-8"></div> <!-- Bottom spacer -->
+</main>
+</div>
+</body></html>

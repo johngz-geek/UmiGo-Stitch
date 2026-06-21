@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>UmiGo Live Stage</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script>
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "primary": "#9900ff",
+              "secondary": "#FF7F00",
+              "background-dark": "#25133f",
+              "surface-dark": "#3a204b",
+            },
+            fontFamily: {
+              "display": ["Space Grotesk", "sans-serif"]
+            },
+            borderRadius: {
+              "xl": "1.5rem",
+              "2xl": "2rem",
+            },
+            animation: {
+                'pulse-fast': 'pulse 1.5s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                'float-up': 'floatUp 4s ease-in-out infinite',
+                'glow': 'glow 2s ease-in-out infinite alternate',
+            },
+            keyframes: {
+                floatUp: {
+                    '0%': { transform: 'translateY(0) scale(0.8)', opacity: '0' },
+                    '20%': { opacity: '1' },
+                    '100%': { transform: 'translateY(-100px) scale(1.2)', opacity: '0' },
+                },
+                glow: {
+                    '0%': { boxShadow: '0 0 5px #9900ff' },
+                    '100%': { boxShadow: '0 0 20px #9900ff, 0 0 10px #FF7F00' },
+                }
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        /* Custom Scrollbar hide */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        
+        /* Glassmorphism utility */
+        .glass-panel {
+            background: rgba(37, 19, 63, 0.6);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .mask-gradient-top {
+            mask-image: linear-gradient(to bottom, transparent, black 40%);
+            -webkit-mask-image: linear-gradient(to bottom, transparent, black 40%);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-dark text-white font-display overflow-hidden relative h-screen w-full selection:bg-primary selection:text-white">
+<!-- Ambient Background Spotlights -->
+<div class="fixed inset-0 pointer-events-none z-0">
+<!-- Purple Spotlight (Left) -->
+<div class="absolute top-[-10%] left-[-20%] w-[80%] h-[60%] rounded-full bg-primary/20 blur-[100px]"></div>
+<!-- Orange Spotlight (Right) -->
+<div class="absolute top-[10%] right-[-20%] w-[70%] h-[50%] rounded-full bg-secondary/15 blur-[100px]"></div>
+<!-- Bottom Floor Glow -->
+<div class="absolute bottom-0 left-0 w-full h-[30%] bg-gradient-to-t from-[#150a25] to-transparent"></div>
+</div>
+<!-- Floating Interaction Layer (Background Particles) -->
+<div class="absolute inset-0 pointer-events-none z-10 overflow-hidden">
+<div class="absolute top-[60%] left-[20%] text-2xl animate-float-up opacity-0" style="animation-delay: 0s;">💜</div>
+<div class="absolute top-[65%] right-[25%] text-2xl animate-float-up opacity-0" style="animation-delay: 1.2s;">🔥</div>
+<div class="absolute top-[55%] left-[50%] text-xl animate-float-up opacity-0" style="animation-delay: 2.5s;">🚀</div>
+<div class="absolute top-[70%] right-[10%] text-3xl animate-float-up opacity-0" style="animation-delay: 0.5s;">💜</div>
+</div>
+<!-- TOP BAR -->
+<header class="fixed top-0 left-0 right-0 z-50 flex items-center justify-between px-4 pt-12 pb-4 bg-gradient-to-b from-background-dark/90 to-transparent">
+<button class="size-10 flex items-center justify-center rounded-full bg-white/10 active:bg-white/20 transition backdrop-blur-md">
+<span class="material-symbols-outlined text-white text-xl">arrow_back</span>
+</button>
+<div class="glass-panel px-4 py-1.5 rounded-full flex items-center gap-3 shadow-lg shadow-black/20">
+<div class="flex flex-col items-center leading-none">
+<span class="text-[10px] uppercase tracking-widest text-primary font-bold">Live</span>
+<span class="text-sm font-bold truncate max-w-[120px]">Late Night Vibes</span>
+</div>
+<div class="h-4 w-px bg-white/20"></div>
+<div class="flex items-center gap-1 bg-gradient-to-r from-primary to-secondary text-[10px] font-bold px-2 py-0.5 rounded-md">
+<span>LVL 15</span>
+</div>
+</div>
+<div class="glass-panel h-10 px-3 rounded-full flex items-center gap-1.5">
+<span class="material-symbols-outlined text-white/70 text-sm">group</span>
+<span class="text-sm font-bold">1.2k</span>
+</div>
+</header>
+<!-- MAIN SCROLL AREA -->
+<main class="relative z-20 h-full w-full flex flex-col pt-32 pb-32 px-4 overflow-y-auto no-scrollbar">
+<!-- PK BATTLE BAR -->
+<div class="w-full mb-8 relative">
+<div class="flex justify-between items-end mb-2 px-2">
+<div class="flex flex-col items-start">
+<span class="text-xs text-primary/80 font-bold tracking-wider">TEAM PURPLE</span>
+<span class="text-xl font-bold text-white drop-shadow-[0_0_10px_rgba(153,0,255,0.5)]">5,400</span>
+</div>
+<div class="flex flex-col items-end">
+<span class="text-xs text-secondary/80 font-bold tracking-wider">TEAM ORANGE</span>
+<span class="text-xl font-bold text-white drop-shadow-[0_0_10px_rgba(255,127,0,0.5)]">4,900</span>
+</div>
+</div>
+<!-- Progress Bar Container -->
+<div class="h-3 w-full bg-black/40 rounded-full overflow-hidden relative border border-white/5 flex items-center">
+<!-- Left Side (Purple) -->
+<div class="h-full bg-gradient-to-r from-purple-900 to-primary w-[55%] relative">
+<div class="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/diagonal-stripes.png')] opacity-30 mix-blend-overlay"></div>
+</div>
+<!-- Right Side (Orange) -->
+<div class="h-full bg-gradient-to-l from-orange-900 to-secondary flex-1 relative">
+<div class="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/diagonal-stripes.png')] opacity-30 mix-blend-overlay"></div>
+</div>
+<!-- Lightning Clash Icon -->
+<div class="absolute left-[55%] -translate-x-1/2 bg-white rounded-full size-7 flex items-center justify-center shadow-[0_0_15px_rgba(255,255,255,0.8)] z-10 border-2 border-background-dark">
+<span class="material-symbols-outlined text-black text-sm font-bold" style="font-variation-settings: 'FILL' 1;">bolt</span>
+</div>
+</div>
+</div>
+<!-- STAGE AREA (HOSTS) -->
+<div class="flex justify-center items-center gap-6 mb-10 relative">
+<!-- Host 1 -->
+<div class="flex flex-col items-center gap-3 relative group">
+<!-- Legend Wings Backing -->
+<div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[160%] h-[160%] opacity-80 z-0 pointer-events-none" style="background-image: radial-gradient(circle, rgba(153,0,255,0.4) 0%, transparent 70%);"></div>
+<div class="relative z-10 size-28 rounded-full p-[3px] bg-gradient-to-b from-primary to-transparent shadow-[0_0_30px_rgba(153,0,255,0.4)] animate-[pulse_3s_ease-in-out_infinite]">
+<div class="w-full h-full rounded-full border-4 border-background-dark overflow-hidden relative">
+<img alt="Host 1" class="w-full h-full object-cover" data-alt="Cool DJ wearing sunglasses with neon lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCjRUTHyp6ZGD3dyhzYGUYWLYCIpMpjVjcF3FyMkvHyU2Swm5uU-hPBvneSFCvc6Qs3pXyu4fLzXI1EtyR3PVDohipzaFctWZUlZ2E4Vv5Ri5ukm2GVfr1QMjCjmTUdUni4j70zvR2JtRXUgUyKnh-EicoPFpz02Z3UZrgzHVx9w44CgpH8OYxQ739vvfWK959bewXwMgaFIRhejR_z9W_mIekaLy-ib_I93wVvGwkvsxtlId29y3EhfZJ2Y6exEFmEbnPCuO5-RIw"/>
+</div>
+<!-- Audio Wave Visualizer Simulation -->
+<div class="absolute -inset-1 rounded-full border border-primary/50 animate-ping opacity-20"></div>
+</div>
+<div class="text-center z-10">
+<div class="flex items-center gap-1 justify-center">
+<span class="bg-primary text-[10px] px-1.5 rounded font-bold text-white">HOST</span>
+</div>
+<p class="font-bold text-lg mt-1">DJ Killa</p>
+</div>
+</div>
+<div class="text-2xl font-black text-white/20 italic select-none">VS</div>
+<!-- Host 2 -->
+<div class="flex flex-col items-center gap-3 relative group">
+<!-- Legend Wings Backing -->
+<div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[160%] h-[160%] opacity-80 z-0 pointer-events-none" style="background-image: radial-gradient(circle, rgba(255,127,0,0.4) 0%, transparent 70%);"></div>
+<div class="relative z-10 size-28 rounded-full p-[3px] bg-gradient-to-b from-secondary to-transparent shadow-[0_0_30px_rgba(255,127,0,0.4)]">
+<div class="w-full h-full rounded-full border-4 border-background-dark overflow-hidden">
+<img alt="Host 2" class="w-full h-full object-cover" data-alt="Stylish female MC with vibrant makeup" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAHiQggwjoyVUC-0YKW0b6dgP_HPdcRwHQBy7jSnlj1gqpzE2UQt085iI8zoigrdWWfiRsG9JOKKRlXAIFLYfVle3IXSZ4DIfQWioCypF09XjF-cj930k5ep43jixH4Qjk1LgRZRs_niBrz2bAo1ZC2IBFk4N0IxYPnfBetbuFjuai4zwuWFYxx7Hsi-QQah0JYGl5-WloTzZp2l0RgXVG4Q14OTNCg4aTNu3_St9hMfV3hdiAcqKB8lfUwwOxIyvHH_2bH83qlTRc"/>
+</div>
+</div>
+<div class="text-center z-10">
+<div class="flex items-center gap-1 justify-center">
+<span class="bg-secondary text-[10px] px-1.5 rounded font-bold text-black/80">CHALLENGER</span>
+</div>
+<p class="font-bold text-lg mt-1">MC Viper</p>
+</div>
+</div>
+</div>
+<!-- SEAT GRID (2 Rows x 4 Cols) -->
+<div class="grid grid-cols-4 gap-x-3 gap-y-6 px-2 mb-8 relative z-10">
+<!-- Seat 1: Active User -->
+<div class="flex flex-col items-center gap-1">
+<div class="size-14 rounded-full p-[2px] bg-gradient-to-tr from-white/50 to-transparent relative">
+<img alt="Sarah" class="w-full h-full rounded-full object-cover border-2 border-background-dark" data-alt="User avatar 1" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAQExvCU1k8Q8GDpxnWOtHn6uxLtej2O-O1M5TF6x6fkfyIFDtGOttJ_bTHKUSDfbHt1632QbMdYlrDia7-qySm_tmQrfjPUOYf1Kk0AIPtsVqD5s95Hn_9HnO-XaBzLLg3-xILqjHQxt77KR_mmmeWOWLv5wd2lwQKINeXT0ehPwX5uirrIivWcGJnPv3rY5W8LMO_0pzzeH0zhLSz8VaRSR5QbzO1DeaD_BJtl1drkqBPW7doKSJ8TbBVItHDLdG8bPKqLyu9Wyo"/>
+<!-- Speaking indicator -->
+<div class="absolute bottom-0 right-0 size-3 bg-green-500 rounded-full border-2 border-background-dark shadow-[0_0_8px_rgba(34,197,94,0.8)]"></div>
+</div>
+<span class="text-xs font-medium text-white/80 truncate w-full text-center">Sarah</span>
+</div>
+<!-- Seat 2: Active User -->
+<div class="flex flex-col items-center gap-1">
+<div class="size-14 rounded-full p-[2px] bg-gradient-to-tr from-white/50 to-transparent">
+<img alt="Mike" class="w-full h-full rounded-full object-cover border-2 border-background-dark" data-alt="User avatar 2" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDa6X8faHLcnGKMGQ2VQsJW4ZKaGT7E-ySgTbTUeKfLF0w0ccv0-2E9y_P9Yagm4Mj7qSm8T4jTK0PcA_I1kd_Z_OOoXg2qzczXX4r9cPv-j0M396paPlU7_HkI2x3FQsiO1zbckDvVM_EPkOKjEVPsl-HRbqLvjzh2eN7prGTGtAkpTg_3DM7CyEiEP01aHlVpM3l3ZizHMrW5z43eFNkbLgYDcUO0bODDL29RJ8S9X_Rd4B19HXx6RhpvUyYlNyLE19Q8SeR_V-o"/>
+</div>
+<span class="text-xs font-medium text-white/80 truncate w-full text-center">Mike</span>
+</div>
+<!-- Seat 3: Muted User -->
+<div class="flex flex-col items-center gap-1 relative">
+<div class="size-14 rounded-full bg-surface-dark relative overflow-hidden">
+<img alt="Ghost" class="w-full h-full object-cover opacity-50 grayscale" data-alt="User avatar 3" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA4miwqcPrYJadFfKTh1WoQbFaUZTb7lQjIfDgegrn58_DFVC4WRjFWuK8TxKy3pMmiqEaFU13nLKx4mVw1aQrb_BCOSA5PvGcNf0COrRCZydOblT_M0dX6Aq0XKRxhECH59DIlzHkbSRRsLk0eM4bRi0PVUVeg7rmYwy3765sgxIVjm_lhT-n9Wy0zq-6d5FUxPDV65D2rrU1xzscRUYSaTfePY-9X_rO1Q_t9pu7ytE8oyH-kigrVD0M9DNcbI5vgjc2Ovz9_DNA"/>
+<div class="absolute inset-0 flex items-center justify-center bg-black/30">
+<span class="material-symbols-outlined text-white/60 text-lg">mic_off</span>
+</div>
+</div>
+<span class="text-xs font-medium text-white/50 truncate w-full text-center">Ghost</span>
+</div>
+<!-- Seat 4: Active User -->
+<div class="flex flex-col items-center gap-1">
+<div class="size-14 rounded-full p-[2px] bg-gradient-to-tr from-white/50 to-transparent">
+<img alt="Jess" class="w-full h-full rounded-full object-cover border-2 border-background-dark" data-alt="User avatar 4" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCQhaK8lsPmHRpG-Rqb6NtGMJjabAoOUKN9XhyLMKz-w6IkluKDnQx1PhlQ3mdT6oJJgWm98btxXNF_s5R0QMdrs3fzNWCmgiBJOyn6yaN7FOAuQsRtp_lOwnGz7w3k_UasOW2NVKqiXuq1Y_1yxX-m-nK6mThNeS-PpliWrgamedYJ_TSTx-YJz1E5pE0n-Wt5Kg8C7oxmMOQjLSdXcvX3gxrbJ_Ri8ottKPbLaLJE8uZvKFcFO1J4WVHakPwY3ESAdilpiRzzpyk"/>
+</div>
+<span class="text-xs font-medium text-white/80 truncate w-full text-center">Jess</span>
+</div>
+<!-- Seat 5: Active User -->
+<div class="flex flex-col items-center gap-1">
+<div class="size-14 rounded-full p-[2px] bg-gradient-to-tr from-white/50 to-transparent">
+<img alt="Alex" class="w-full h-full rounded-full object-cover border-2 border-background-dark" data-alt="User avatar 5" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAeleimI0yHRH0Vq1z1g1jbcD5wqDc5-ynlQfOso0_c9mKK_LptPBYMQFwzd1-GD82p503NtgNJGAXmuT9bnRuZH0bCTkBx-hoCIKrMlw77yBq9wnEyIs5Hl2Tcn0ohLDxTfBhVvMF4S9vT2YBcYQ5sCgxEY5uOdV7d12_0rFxqmsnjKzbhOV4Q34fdJrY7IPYvdycmXKnN-zvI4Bjtm7M-za0-tDgPDYrYe2g0MZwcFCtRNFlRoVYun762d4JwD7HVRMAXcq3bi00"/>
+</div>
+<span class="text-xs font-medium text-white/80 truncate w-full text-center">Alex</span>
+</div>
+<!-- Seat 6: Empty Invite -->
+<div class="flex flex-col items-center gap-1 group cursor-pointer">
+<div class="size-14 rounded-full border-2 border-dashed border-white/20 flex items-center justify-center bg-white/5 group-hover:bg-white/10 transition">
+<span class="material-symbols-outlined text-white/40 text-xl group-hover:text-primary transition">add</span>
+</div>
+<span class="text-xs font-medium text-white/40 group-hover:text-white transition">Invite</span>
+</div>
+<!-- Seat 7: Empty Invite -->
+<div class="flex flex-col items-center gap-1 group cursor-pointer">
+<div class="size-14 rounded-full border-2 border-dashed border-white/20 flex items-center justify-center bg-white/5 group-hover:bg-white/10 transition">
+<span class="material-symbols-outlined text-white/40 text-xl group-hover:text-primary transition">add</span>
+</div>
+<span class="text-xs font-medium text-white/40 group-hover:text-white transition">Invite</span>
+</div>
+<!-- Seat 8: Empty Invite -->
+<div class="flex flex-col items-center gap-1 group cursor-pointer">
+<div class="size-14 rounded-full border-2 border-dashed border-white/20 flex items-center justify-center bg-white/5 group-hover:bg-white/10 transition">
+<span class="material-symbols-outlined text-white/40 text-xl group-hover:text-primary transition">add</span>
+</div>
+<span class="text-xs font-medium text-white/40 group-hover:text-white transition">Invite</span>
+</div>
+</div>
+<!-- 3D Gift Animation Overlay (Centered) -->
+<div class="absolute top-[45%] left-1/2 -translate-x-1/2 -translate-y-1/2 w-48 h-48 pointer-events-none z-30 flex items-center justify-center">
+<!-- Abstract Golden Rose Representation using gradients and shadows -->
+<div class="relative w-32 h-32 animate-[spin_8s_linear_infinite]">
+<div class="absolute inset-0 rounded-full border-4 border-transparent border-t-yellow-400/80 border-r-orange-500/80 blur-sm"></div>
+<div class="absolute inset-4 rounded-full border-4 border-transparent border-b-yellow-200/60 border-l-orange-400/60 blur-[2px] animate-[spin_4s_linear_infinite_reverse]"></div>
+</div>
+<div class="absolute w-20 h-20 bg-gradient-to-br from-yellow-300 via-orange-400 to-yellow-600 rounded-full shadow-[0_0_40px_rgba(255,165,0,0.6)] flex items-center justify-center animate-bounce">
+<span class="text-4xl filter drop-shadow-md">🌹</span>
+</div>
+<div class="absolute bottom-0 bg-black/60 backdrop-blur-md px-3 py-1 rounded-full text-xs font-bold text-yellow-300 whitespace-nowrap border border-yellow-500/30">
+                 x1 Golden Rose
+             </div>
+</div>
+</main>
+<!-- CHAT OVERLAY -->
+<div class="fixed bottom-[96px] left-0 w-3/4 h-48 z-40 px-4 flex flex-col justify-end mask-gradient-top pointer-events-none">
+<div class="flex flex-col gap-2">
+<!-- System Message -->
+<div class="flex items-center gap-2 bg-gradient-to-r from-yellow-500/20 to-transparent p-1.5 rounded-lg w-fit backdrop-blur-sm border-l-2 border-yellow-500">
+<span class="text-[10px] font-bold text-yellow-400 uppercase tracking-wide">System</span>
+<span class="text-xs text-yellow-100">User123 sent a Golden Rose x1</span>
+</div>
+<!-- Chat Message 1 -->
+<div class="flex items-start gap-2 p-1 rounded-lg bg-black/20 w-fit backdrop-blur-sm">
+<img alt="Lisa" class="size-5 rounded-full" data-alt="Avatar tiny" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAnVhErd8oyzWMt6jQdinw1ni13dRAjrFeZvEkr6bHrZokk_iSjugCYHdLzp6CMTqw7HxEIlB7EYvll-czX3yYtVgF7nBt8jlTX379owM95u53wmysYc1N1yxLatzVuyHR1jScBxlKd4SlAbCTIDTg3R3M6yzt7h_ebkrm3bLqMHP0Xr0tDd7vY9iYAhVLphZzHMpHNZSXVR5BkA0402c2vqwLYss77Dl1QFWH7Ijy_JP3SdCYPdKmG1giY3FDpr6Ua4Xb6b9i4Fpw"/>
+<div class="flex flex-col">
+<span class="text-[11px] font-bold text-white/60 leading-none">Lisa</span>
+<span class="text-sm font-medium text-white leading-tight">That drop was insane!! 🎧</span>
+</div>
+</div>
+<!-- Chat Message 2 -->
+<div class="flex items-start gap-2 p-1 rounded-lg bg-black/20 w-fit backdrop-blur-sm">
+<img alt="Tony" class="size-5 rounded-full object-cover" data-alt="Avatar tiny 2" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCk4YZRRsvjieeJuC4-2aviYXwC33bNnFzWjp-mzWcL4AYKXB0YOAJOjZ1hEnf48Zo-YuNgn0ghtvO_inDxcmTCacFjC-PZDJYxEhLuaqEfDpNnhjlCubfgw0ST1B3lbXx76lAxi4puI1FB8dwKAy1r1lQO4Gv4OKkCM3JAiJU-XlEOsifHKaTSm1PEgc5xuNCu6KbVVFd9OePiM4ByaI0tk3Wa1QN5EGPCN_GbnOyI6TmYkQ98aw0nmJzE7n1x_b61sjpHe7AqG9A"/>
+<div class="flex flex-col">
+<span class="text-[11px] font-bold text-primary leading-none">Tony</span>
+<span class="text-sm font-medium text-white leading-tight">Vamos! 🔥 This battle is heating up</span>
+</div>
+</div>
+</div>
+</div>
+<!-- BOTTOM ACTION DOCK -->
+<footer class="fixed bottom-0 left-0 right-0 z-50 px-4 pb-6 pt-4 bg-gradient-to-t from-[#150a25] via-[#150a25]/95 to-transparent">
+<div class="flex items-center gap-3">
+<!-- Mic Toggle -->
+<button class="size-12 rounded-full glass-panel flex items-center justify-center active:scale-95 transition group">
+<span class="material-symbols-outlined text-white/70 group-hover:text-white">mic_off</span>
+</button>
+<!-- Raise Hand -->
+<button class="size-12 rounded-full glass-panel flex items-center justify-center active:scale-95 transition group relative">
+<span class="material-symbols-outlined text-white/70 group-hover:text-white">back_hand</span>
+</button>
+<!-- GIFT BUTTON (Primary CTA) -->
+<button class="flex-1 h-12 rounded-full bg-gradient-to-r from-primary to-secondary flex items-center justify-between px-1 pl-4 relative group shadow-[0_0_20px_rgba(153,0,255,0.4)] hover:shadow-[0_0_30px_rgba(153,0,255,0.6)] active:scale-[0.98] transition-all overflow-hidden">
+<!-- Button Shine Effect -->
+<div class="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent -translate-x-full group-hover:animate-[shimmer_1.5s_infinite]"></div>
+<span class="font-bold text-white tracking-wide text-sm uppercase">Send Gift</span>
+<div class="size-10 bg-white/20 rounded-full flex items-center justify-center backdrop-blur-sm">
+<span class="material-symbols-outlined text-white text-xl">redeem</span>
+</div>
+</button>
+<!-- Tasks / Menu -->
+<button class="size-12 rounded-full glass-panel flex items-center justify-center active:scale-95 transition relative">
+<span class="material-symbols-outlined text-white/70">checklist</span>
+<div class="absolute top-2 right-2 size-2.5 bg-red-500 rounded-full border border-background-dark"></div>
+</button>
+</div>
+</footer>
+<script>
+        // Simple shim for the shimmer animation since it's custom
+        tailwind.config.theme.extend.keyframes.shimmer = {
+            '100%': { transform: 'translateX(100%)' }
+        }
+    </script>
+</body></html>

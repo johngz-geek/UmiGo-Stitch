@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>UmiGo Voice Match History</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "primary": "#7f13ec",
+            "background-light": "#f7f6f8",
+            "background-dark": "#120e16", // Slightly deeper charcoal for contrast
+            "card-dark": "#1d1526",
+          },
+          fontFamily: {
+            "display": ["Plus Jakarta Sans"]
+          },
+          borderRadius: {"DEFAULT": "1rem", "lg": "1.5rem", "xl": "3rem", "full": "9999px"},
+        },
+      },
+    }
+  </script>
+<style>
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .vibrant-gradient {
+      background: linear-gradient(135deg, #7f13ec 0%, #a246f6 100%);
+    }
+    .status-pulse {
+      box-shadow: 0 0 0 0 rgba(11, 218, 115, 0.7);
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      70% { box-shadow: 0 0 0 6px rgba(11, 218, 115, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(11, 218, 115, 0); }
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-white min-h-screen">
+<!-- Header Area -->
+<header class="sticky top-0 z-50 bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-md px-4 pt-12 pb-4">
+<div class="flex items-center justify-between max-w-lg mx-auto">
+<button class="flex items-center justify-center size-10 rounded-full bg-slate-200 dark:bg-card-dark text-slate-900 dark:text-white">
+<span class="material-symbols-outlined">chevron_left</span>
+</button>
+<h1 class="text-lg font-bold tracking-tight">Match History</h1>
+<button class="flex items-center justify-center size-10 rounded-full bg-slate-200 dark:bg-card-dark text-slate-900 dark:text-white">
+<span class="material-symbols-outlined">tune</span>
+</button>
+</div>
+</header>
+<main class="max-w-lg mx-auto px-4 pb-12">
+<!-- Filter Tabs (Subtle) -->
+<div class="flex gap-2 overflow-x-auto py-4 no-scrollbar">
+<button class="whitespace-nowrap px-4 py-2 rounded-full bg-primary text-white text-sm font-semibold">All Matches</button>
+<button class="whitespace-nowrap px-4 py-2 rounded-full bg-slate-200 dark:bg-card-dark text-slate-600 dark:text-[#ab9db9] text-sm font-medium">Online Now</button>
+<button class="whitespace-nowrap px-4 py-2 rounded-full bg-slate-200 dark:bg-card-dark text-slate-600 dark:text-[#ab9db9] text-sm font-medium">Longest Calls</button>
+</div>
+<!-- Match List -->
+<div class="flex flex-col gap-4 mt-2">
+<!-- Match Card 1 -->
+<div class="bg-white dark:bg-card-dark p-4 rounded-lg shadow-sm border border-slate-100 dark:border-white/5">
+<div class="flex gap-4">
+<div class="relative flex-shrink-0">
+<div class="size-[72px] rounded-full bg-center bg-cover border-2 border-primary/20" data-alt="Profile photo of a young man with a friendly smile" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCIYwIbBSo0AHXE0nq6Bd2fmVxMUgxerD3PnoKB9hj6jrjDjL8HVtP0eNjGfwIikR2vCpNVVFKwciSOzVWZqGwiFje4kwHm4GPkFXsNHdeJIjBntp5OFcLw62q5xvOBZF6LMFuqhMBTWmfs7VN95gvbf6GiwnURdA4nLLgioYo7n9GNHOBvxUBqKKgatCrnv2kMv38rQ6-XWwgz882EgU6K1mGA56p6r9mhFKpUYd5B5kxwnbpXWV8K_zGeYlxUOWyCwos1ktg2thI')"></div>
+<!-- Online Status Indicator -->
+<div class="absolute bottom-1 right-1 size-3.5 rounded-full bg-[#0bda73] border-2 border-white dark:border-card-dark status-pulse"></div>
+</div>
+<div class="flex-1 flex flex-col justify-between">
+<div class="flex justify-between items-start">
+<div>
+<div class="flex items-center gap-2">
+<p class="text-base font-bold leading-tight">Mateo</p>
+<span class="px-1.5 py-0.5 rounded bg-primary/20 text-primary text-[10px] font-bold uppercase tracking-wider">Lv. 12</span>
+</div>
+<p class="text-slate-500 dark:text-[#ab9db9] text-xs font-medium mt-0.5">Today, 4:20 PM</p>
+</div>
+<span class="text-[10px] font-bold text-[#0bda73] flex items-center gap-1">
+<span class="size-1.5 rounded-full bg-[#0bda73]"></span> ONLINE
+              </span>
+</div>
+<!-- Stats Pill -->
+<div class="flex gap-2 mt-2">
+<div class="flex items-center gap-1 px-2 py-1 rounded-full bg-slate-100 dark:bg-white/5">
+<span class="material-symbols-outlined text-[14px] text-primary">schedule</span>
+<p class="text-[#ab9db9] text-[11px] font-medium">08m 12s</p>
+</div>
+<div class="flex items-center gap-1 px-2 py-1 rounded-full bg-slate-100 dark:bg-white/5">
+<span class="material-symbols-outlined text-[14px] text-primary">sports_esports</span>
+<p class="text-[#ab9db9] text-[11px] font-medium">2 Games</p>
+</div>
+</div>
+</div>
+</div>
+<div class="flex gap-3 mt-4">
+<button class="flex-1 h-11 flex items-center justify-center rounded-full border border-slate-200 dark:border-white/10 text-slate-700 dark:text-white text-sm font-bold tracking-tight hover:bg-slate-50 dark:hover:bg-white/5">
+            Re-match
+          </button>
+<button class="flex-1 h-11 flex items-center justify-center rounded-full vibrant-gradient text-white text-sm font-bold tracking-tight shadow-lg shadow-primary/20">
+            Hi
+          </button>
+</div>
+</div>
+<!-- Match Card 2 -->
+<div class="bg-white dark:bg-card-dark p-4 rounded-lg shadow-sm border border-slate-100 dark:border-white/5">
+<div class="flex gap-4">
+<div class="relative flex-shrink-0">
+<div class="size-[72px] rounded-full bg-center bg-cover border-2 border-primary/20" data-alt="Profile photo of a stylish young woman" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAzPjF52ykSIRHjZhSLqq2EYytYrUlpu4ubargvOtYbXZapPOZ4_1rzI1ZhmwQNQm_1OiOOkUdQsETvLJueD4_BACFvbko2Xo-Y48xndKS7wIUXYu8gI9MQw0egBOwnHeh36IlcnIxxO4HsjT5w9BxB5WZEHX5E0CLtMC8V9Devq9s13RoeCJOAOYLvWv61zJXQ8IOouOEJFc_P6PoY4id1b4P99JYVF1hjfXnCGP8mZu1gKEw1Pjp2jwCBeAUam0IsR7nW5aomNiA')"></div>
+<!-- In a Room Status Indicator -->
+<div class="absolute bottom-1 right-1 size-3.5 rounded-full bg-primary border-2 border-white dark:border-card-dark"></div>
+</div>
+<div class="flex-1 flex flex-col justify-between">
+<div class="flex justify-between items-start">
+<div>
+<div class="flex items-center gap-2">
+<p class="text-base font-bold leading-tight">Sofia</p>
+<span class="px-1.5 py-0.5 rounded bg-primary/20 text-primary text-[10px] font-bold uppercase tracking-wider">Lv. 15</span>
+</div>
+<p class="text-slate-500 dark:text-[#ab9db9] text-xs font-medium mt-0.5">Yesterday, 9:15 PM</p>
+</div>
+<span class="text-[10px] font-bold text-primary flex items-center gap-1">
+                IN A ROOM
+              </span>
+</div>
+<!-- Stats Pill -->
+<div class="flex gap-2 mt-2">
+<div class="flex items-center gap-1 px-2 py-1 rounded-full bg-slate-100 dark:bg-white/5">
+<span class="material-symbols-outlined text-[14px] text-primary">schedule</span>
+<p class="text-[#ab9db9] text-[11px] font-medium">12m 45s</p>
+</div>
+<div class="flex items-center gap-1 px-2 py-1 rounded-full bg-slate-100 dark:bg-white/5">
+<span class="material-symbols-outlined text-[14px] text-primary">sports_esports</span>
+<p class="text-[#ab9db9] text-[11px] font-medium">1 Game</p>
+</div>
+</div>
+</div>
+</div>
+<div class="flex gap-3 mt-4">
+<button class="flex-1 h-11 flex items-center justify-center rounded-full border border-slate-200 dark:border-white/10 text-slate-700 dark:text-white text-sm font-bold tracking-tight hover:bg-slate-50 dark:hover:bg-white/5">
+            Re-match
+          </button>
+<button class="flex-1 h-11 flex items-center justify-center rounded-full vibrant-gradient text-white text-sm font-bold tracking-tight shadow-lg shadow-primary/20">
+            Join Room
+          </button>
+</div>
+</div>
+<!-- Match Card 3 -->
+<div class="bg-white dark:bg-card-dark p-4 rounded-lg shadow-sm border border-slate-100 dark:border-white/5 opacity-80">
+<div class="flex gap-4">
+<div class="relative flex-shrink-0">
+<div class="size-[72px] rounded-full bg-center bg-cover border-2 border-slate-200 dark:border-white/10 grayscale" data-alt="Profile photo of a young man with glasses" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDhyFeN5ihHFJa9x4VdtUQpyqCIY4-wiwe3sNXfBFaQm4RMAL8f72TQnc9HAJzdJCgp3xU7WZpiSxi-Gvh_rqcAwqu-8AZeoApCkYMuziJ8CpWuPt3EnPmIkm2MCl-RrlnrGZQ6tFiaRWDpJpSjD1027FkJP02S_O_hHExHu73DCUX__7n46xRJB4-ce3B8c_oOaMpktfp7zhfkcO_bgP6PjbmJTN1x5v0gEW-X3w_Jcbr9bK2HbgjIkQInhKGNc6nxMwIe3zPZWbE')"></div>
+</div>
+<div class="flex-1 flex flex-col justify-between">
+<div class="flex justify-between items-start">
+<div>
+<div class="flex items-center gap-2">
+<p class="text-base font-bold leading-tight">Lucas</p>
+<span class="px-1.5 py-0.5 rounded bg-slate-200 dark:bg-white/10 text-slate-500 dark:text-[#ab9db9] text-[10px] font-bold uppercase tracking-wider">Lv. 8</span>
+</div>
+<p class="text-slate-500 dark:text-[#ab9db9] text-xs font-medium mt-0.5">Aug 14, 2:30 PM</p>
+</div>
+<span class="text-[10px] font-bold text-slate-400 dark:text-white/20">OFFLINE</span>
+</div>
+<!-- Stats Pill -->
+<div class="flex gap-2 mt-2">
+<div class="flex items-center gap-1 px-2 py-1 rounded-full bg-slate-100 dark:bg-white/5">
+<span class="material-symbols-outlined text-[14px] text-slate-400">schedule</span>
+<p class="text-[#ab9db9] text-[11px] font-medium">04m 30s</p>
+</div>
+<div class="flex items-center gap-1 px-2 py-1 rounded-full bg-slate-100 dark:bg-white/5">
+<span class="material-symbols-outlined text-[14px] text-slate-400">sports_esports</span>
+<p class="text-[#ab9db9] text-[11px] font-medium">0 Games</p>
+</div>
+</div>
+</div>
+</div>
+<div class="flex gap-3 mt-4">
+<button class="flex-1 h-11 flex items-center justify-center rounded-full border border-slate-200 dark:border-white/10 text-slate-700 dark:text-white text-sm font-bold tracking-tight opacity-50 cursor-not-allowed">
+            Re-match
+          </button>
+<button class="flex-1 h-11 flex items-center justify-center rounded-full bg-slate-200 dark:bg-white/10 text-slate-500 dark:text-white text-sm font-bold tracking-tight">
+            Hi
+          </button>
+</div>
+</div>
+</div>
+<!-- View more indicator -->
+<div class="flex justify-center mt-8">
+<div class="size-1.5 rounded-full bg-primary/40 mx-1"></div>
+<div class="size-1.5 rounded-full bg-primary/20 mx-1"></div>
+<div class="size-1.5 rounded-full bg-primary/10 mx-1"></div>
+</div>
+</main>
+<!-- No Bottom Nav as per request -->
+</body></html>

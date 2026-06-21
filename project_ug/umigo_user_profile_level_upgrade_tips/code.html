@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>UmiGo Level Upgrade Tips Overlay</title>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#f48c25",
+                        "background-light": "#f8f7f5",
+                        "background-dark": "#221910",
+                        "surface-dark": "#181411",
+                        "surface-highlight": "#2A221B",
+                    },
+                    fontFamily: {
+                        "display": ["Plus Jakarta Sans", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "1rem",
+                        "lg": "1.5rem",
+                        "xl": "2rem",
+                        "2xl": "2.5rem",
+                        "3xl": "3rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        /* Custom scrollbar hide for cleaner UI */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-gray-900 font-display text-white h-screen w-full overflow-hidden relative">
+<!-- Background Simulation: Blurred Level Hub -->
+<div class="absolute inset-0 z-0">
+<img class="w-full h-full object-cover opacity-60" data-alt="Abstract blurred dark gradient background representing the Level Hub game interface" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCGaee8yV-OGIu8QgXfK80xtiKn5dfdIfS4hp4TB_WptwxKdS9T3vpqmIqr4P5Rb9nO1drSRmE5OWPRIW94SE7IRHVZIOuQ6fyYi5Z7Hqf37Fp_5isWhBGXf8ZEnft2phuGLJV27Zv4fQMjWYtn82hYqw_rngB73_t1zHnhxBgU19U9GKdhjkaxomb6J0xivU_jv5DWkk3YMfpc4WEsXL2F5OQ3IyDta4mdE7niZBqGvBxXee0eyjKS-3y6vH5ut1If09o9vGtOX_E"/>
+<div class="absolute inset-0 bg-black/40 backdrop-blur-md"></div>
+</div>
+<!-- Main Overlay Wrapper -->
+<div class="relative z-10 flex h-full w-full flex-col justify-end items-center">
+<!-- Bottom Sheet -->
+<div class="w-full max-w-md bg-background-dark/95 backdrop-blur-xl rounded-t-[32px] border-t border-white/10 shadow-2xl overflow-hidden flex flex-col max-h-[85vh] animate-slide-up">
+<!-- Handle -->
+<div class="w-full flex justify-center pt-5 pb-2 shrink-0">
+<div class="w-12 h-1.5 bg-white/20 rounded-full"></div>
+</div>
+<!-- Header -->
+<div class="px-6 py-4 flex items-center justify-between shrink-0">
+<h2 class="text-2xl font-extrabold tracking-tight text-white">How to Level Up</h2>
+<button class="size-9 flex items-center justify-center rounded-full bg-white/5 text-white/70 hover:bg-white/10 hover:text-white transition-colors cursor-pointer">
+<span class="material-symbols-outlined text-[20px]">close</span>
+</button>
+</div>
+<!-- Tab Switcher -->
+<div class="px-6 pb-6 shrink-0">
+<div class="flex p-1.5 bg-[#181411] border border-white/5 rounded-full relative">
+<!-- Active Tab -->
+<button class="flex-1 py-2.5 px-4 rounded-full bg-primary text-[#181411] shadow-[0_2px_8px_rgba(244,140,37,0.4)] font-bold text-sm text-center transition-all duration-300">
+                        Power
+                    </button>
+<!-- Inactive Tab -->
+<button class="flex-1 py-2.5 px-4 rounded-full text-white/50 hover:text-white font-bold text-sm text-center transition-colors">
+                        Charm
+                    </button>
+</div>
+</div>
+<!-- Scrollable Content List -->
+<div class="flex-1 overflow-y-auto no-scrollbar px-6 pb-12 space-y-4">
+<!-- Tip Card 1: Gifts -->
+<div class="group relative flex items-center justify-between gap-4 rounded-[24px] bg-surface-highlight border border-white/5 p-4 hover:border-primary/30 transition-all duration-300 cursor-pointer">
+<!-- Icon -->
+<div class="relative flex items-center justify-center shrink-0 size-14 rounded-2xl bg-gradient-to-br from-[#393028] to-[#221910] shadow-inner">
+<span class="material-symbols-outlined text-[32px] text-primary drop-shadow-[0_0_8px_rgba(244,140,37,0.6)]" data-weight="fill">redeem</span>
+</div>
+<!-- Content -->
+<div class="flex flex-1 flex-col justify-center min-w-0">
+<p class="text-white text-base font-bold leading-tight mb-1">Send Gifts</p>
+<p class="text-[#baab9c] text-xs font-medium leading-snug line-clamp-2">Support friends in party rooms to earn massive XP.</p>
+</div>
+<!-- CTA -->
+<div class="shrink-0">
+<button class="flex h-9 items-center justify-center rounded-full bg-[#393028] px-4 text-white text-xs font-bold shadow-lg hover:bg-primary hover:text-[#181411] transition-all">
+                            Go to Live
+                        </button>
+</div>
+</div>
+<!-- Tip Card 2: Recharge -->
+<div class="group relative flex items-center justify-between gap-4 rounded-[24px] bg-surface-highlight border border-white/5 p-4 hover:border-yellow-500/30 transition-all duration-300 cursor-pointer">
+<!-- Icon -->
+<div class="relative flex items-center justify-center shrink-0 size-14 rounded-2xl bg-gradient-to-br from-[#393028] to-[#221910] shadow-inner">
+<span class="material-symbols-outlined text-[32px] text-yellow-400 drop-shadow-[0_0_8px_rgba(250,204,21,0.5)]" data-weight="fill">monetization_on</span>
+</div>
+<!-- Content -->
+<div class="flex flex-1 flex-col justify-center min-w-0">
+<p class="text-white text-base font-bold leading-tight mb-1">Recharge Coins</p>
+<p class="text-[#baab9c] text-xs font-medium leading-snug line-clamp-2">Unlock exclusive levels with every coin purchase.</p>
+</div>
+<!-- CTA -->
+<div class="shrink-0">
+<button class="flex h-9 items-center justify-center rounded-full bg-[#393028] px-4 text-white text-xs font-bold shadow-lg hover:bg-yellow-400 hover:text-[#181411] transition-all">
+                            Recharge
+                        </button>
+</div>
+</div>
+<!-- Tip Card 3: PK Battles -->
+<div class="group relative flex items-center justify-between gap-4 rounded-[24px] bg-surface-highlight border border-white/5 p-4 hover:border-red-500/30 transition-all duration-300 cursor-pointer">
+<!-- Icon -->
+<div class="relative flex items-center justify-center shrink-0 size-14 rounded-2xl bg-gradient-to-br from-[#393028] to-[#221910] shadow-inner">
+<span class="material-symbols-outlined text-[32px] text-red-500 drop-shadow-[0_0_8px_rgba(239,68,68,0.5)]">swords</span>
+</div>
+<!-- Content -->
+<div class="flex flex-1 flex-col justify-center min-w-0">
+<p class="text-white text-base font-bold leading-tight mb-1">Join PK Battles</p>
+<p class="text-[#baab9c] text-xs font-medium leading-snug line-clamp-2">Participate in team events for bonus power.</p>
+</div>
+<!-- CTA -->
+<div class="shrink-0">
+<button class="flex h-9 items-center justify-center rounded-full bg-[#393028] px-4 text-white text-xs font-bold shadow-lg hover:bg-red-500 hover:text-white transition-all">
+                            Battle
+                        </button>
+</div>
+</div>
+<!-- Spacer for bottom safe area -->
+<div class="h-6"></div>
+</div>
+</div>
+</div>
+</body></html>

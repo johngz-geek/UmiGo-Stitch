@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>UmiGo SVIP 6 Status Detail</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,typography,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style type="text/tailwindcss">
+        :root {
+            --svip-emerald: #10b981;
+            --svip-gold: #fbbf24;
+            --svip-deep-green: #064e3b;
+            --svip-bg: #020617;
+        }
+        body { 
+            font-family: 'Plus Jakarta Sans', sans-serif; 
+            -webkit-tap-highlight-color: transparent; 
+            background-color: var(--svip-bg);
+        }
+        .custom-scrollbar::-webkit-scrollbar { display: none; }
+        .svip-card-gradient {
+            background: linear-gradient(135deg, #064e3b 0%, #020617 100%);
+            position: relative;
+            overflow: hidden;
+        }
+        .svip-card-gradient::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(16,185,129,0.15) 0%, transparent 70%);
+        }
+        .tier-scroll {
+            mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+            -webkit-mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+        }
+        .emerald-glow {
+            filter: drop-shadow(0 0 15px rgba(16, 185, 129, 0.6)) drop-shadow(0 0 5px rgba(251, 191, 36, 0.4));
+        }
+    </style>
+<style>
+        body {
+            min-height: max(884px, 100dvh);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="text-slate-100 flex justify-center">
+<div class="w-full max-w-[430px] min-h-screen bg-[#020617] relative flex flex-col shadow-2xl overflow-hidden">
+<div class="h-12 px-8 flex items-center justify-between sticky top-0 bg-[#020617]/80 backdrop-blur-md z-50 pt-2">
+<span class="font-bold text-sm text-white">9:41</span>
+<div class="flex items-center space-x-2 text-white">
+<span class="material-symbols-outlined text-[18px]">signal_cellular_alt</span>
+<span class="material-symbols-outlined text-[18px]">wifi</span>
+<span class="material-symbols-outlined text-[18px]">battery_charging_full</span>
+</div>
+</div>
+<header class="flex items-center justify-between px-6 py-4 z-40">
+<button class="w-10 h-10 flex items-center justify-center rounded-full bg-slate-900 border border-slate-800">
+<span class="material-symbols-outlined text-slate-300">arrow_back_ios_new</span>
+</button>
+<h1 class="text-xl font-extrabold text-white tracking-tight">SVIP Center</h1>
+<button class="w-10 h-10 flex items-center justify-center rounded-full bg-slate-900 border border-slate-800">
+<span class="material-symbols-outlined text-slate-300">help</span>
+</button>
+</header>
+<main class="flex-grow px-6 pb-32 overflow-y-auto custom-scrollbar">
+<div class="svip-card-gradient rounded-[24px] p-6 mb-8 border border-emerald-500/30 shadow-[0_20px_50px_rgba(6,78,59,0.5)]">
+<div class="flex justify-between items-start mb-6 relative z-10">
+<div>
+<div class="flex items-center gap-2 mb-1">
+<span class="text-xs font-bold text-emerald-400 uppercase tracking-widest">Prestige Member</span>
+</div>
+<h2 class="text-4xl font-black italic text-transparent bg-clip-text bg-gradient-to-r from-white via-emerald-200 to-amber-300">SVIP 6</h2>
+</div>
+<div class="relative emerald-glow">
+<div class="relative flex items-center justify-center">
+<span class="material-symbols-outlined text-[72px] text-amber-400">crown</span>
+<span class="material-symbols-outlined absolute text-[24px] text-emerald-400 top-1/2 left-1/2 -translate-x-1/2 -translate-y-1 mt-1">diamond</span>
+</div>
+</div>
+</div>
+<div class="relative z-10 mt-10">
+<div class="flex justify-between items-end mb-2">
+<span class="text-xs font-medium text-emerald-100/70">XP to SVIP 7</span>
+<span class="text-xs font-bold text-white tracking-wide">25,000 / 35,000</span>
+</div>
+<div class="w-full h-3 bg-black/40 rounded-full overflow-hidden p-[2px]">
+<div class="h-full bg-gradient-to-r from-emerald-600 via-emerald-300 to-amber-400 w-[71%] rounded-full shadow-[0_0_15px_rgba(16,185,129,0.5)]"></div>
+</div>
+<p class="mt-3 text-[10px] text-slate-400">Next tier unlock: <span class="text-amber-400 font-bold tracking-wider">GOD-MODE CHAT BUBBLE</span></p>
+</div>
+</div>
+<div class="mb-10">
+<h3 class="text-xs font-bold text-slate-500 uppercase tracking-widest mb-4 px-2">SVIP Journey</h3>
+<div class="flex overflow-x-auto gap-4 py-4 px-2 custom-scrollbar tier-scroll">
+<div class="flex-shrink-0 flex flex-col items-center gap-2 opacity-40">
+<div class="w-16 h-16 rounded-2xl bg-slate-900 border border-slate-800 flex items-center justify-center">
+<span class="material-symbols-outlined text-slate-400 text-3xl">star</span>
+</div>
+<span class="text-[10px] font-bold text-slate-500">SVIP 3</span>
+</div>
+<div class="flex-shrink-0 flex flex-col items-center gap-2 opacity-50">
+<div class="w-16 h-16 rounded-2xl bg-slate-900 border border-slate-800 flex items-center justify-center">
+<span class="material-symbols-outlined text-amber-500/60 text-3xl">military_tech</span>
+</div>
+<span class="text-[10px] font-bold text-slate-500">SVIP 4</span>
+</div>
+<div class="flex-shrink-0 flex flex-col items-center gap-2 opacity-60">
+<div class="w-16 h-16 rounded-2xl bg-slate-900 border border-slate-800 flex items-center justify-center">
+<span class="material-symbols-outlined text-emerald-500/40 text-3xl">workspace_premium</span>
+</div>
+<span class="text-[10px] font-bold text-slate-500">SVIP 5</span>
+</div>
+<div class="flex-shrink-0 flex flex-col items-center gap-2">
+<div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-emerald-400 to-emerald-700 border border-emerald-300 flex items-center justify-center shadow-[0_0_25px_rgba(16,185,129,0.4)] ring-2 ring-emerald-400 ring-offset-4 ring-offset-[#020617] relative">
+<span class="material-symbols-outlined text-white text-3xl">crown</span>
+<div class="absolute -inset-2 bg-emerald-500/20 blur-xl rounded-full"></div>
+</div>
+<span class="text-[10px] font-black text-emerald-400">SVIP 6</span>
+</div>
+<div class="flex-shrink-0 flex flex-col items-center gap-2">
+<div class="w-16 h-16 rounded-2xl bg-slate-900 border border-slate-800 flex items-center justify-center">
+<span class="material-symbols-outlined text-slate-600 text-3xl">diamond</span>
+</div>
+<span class="text-[10px] font-bold text-slate-600">SVIP 7</span>
+</div>
+</div>
+</div>
+<div class="space-y-8">
+<div>
+<div class="flex items-center gap-2 mb-4 px-2">
+<span class="material-symbols-outlined text-emerald-400">auto_awesome</span>
+<h3 class="text-sm font-extrabold text-white tracking-wide uppercase">Exclusive Assets</h3>
+</div>
+<div class="grid grid-cols-2 gap-3">
+<div class="bg-slate-900/50 border border-slate-800 rounded-[20px] p-4 flex flex-col items-center text-center">
+<div class="w-12 h-12 bg-emerald-500/10 rounded-full flex items-center justify-center mb-3">
+<span class="material-symbols-outlined text-emerald-400">frame_person</span>
+</div>
+<span class="text-xs font-bold text-slate-200">Elite Avatar Frame</span>
+<span class="text-[10px] text-emerald-400 mt-1 font-black">UNLOCKED</span>
+</div>
+<div class="bg-slate-900/50 border border-slate-800 rounded-[20px] p-4 flex flex-col items-center text-center">
+<div class="w-12 h-12 bg-emerald-500/10 rounded-full flex items-center justify-center mb-3">
+<span class="material-symbols-outlined text-emerald-400">rocket_launch</span>
+</div>
+<span class="text-xs font-bold text-slate-200">Entry Effect</span>
+<span class="text-[10px] text-emerald-400 mt-1 font-black">UNLOCKED</span>
+</div>
+<div class="bg-slate-900/50 border border-slate-800 rounded-[20px] p-4 flex flex-col items-center text-center col-span-2">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 bg-emerald-500/10 rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined text-emerald-400">chat_bubble</span>
+</div>
+<div class="text-left">
+<span class="text-xs font-bold text-slate-200 block">Emerald Chat Bubble</span>
+<span class="text-[10px] text-emerald-400 font-black uppercase">Unlocked</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div>
+<div class="flex items-center gap-2 mb-4 px-2">
+<span class="material-symbols-outlined text-amber-400">bolt</span>
+<h3 class="text-sm font-extrabold text-white tracking-wide uppercase">Social Power</h3>
+</div>
+<div class="grid grid-cols-2 gap-3">
+<div class="bg-slate-900/50 border border-slate-800 rounded-[20px] p-4 flex flex-col items-center text-center">
+<div class="w-12 h-12 bg-amber-500/10 rounded-full flex items-center justify-center mb-3">
+<span class="material-symbols-outlined text-amber-400">visibility_off</span>
+</div>
+<span class="text-xs font-bold text-slate-200">Invisible Mode</span>
+<span class="text-[10px] text-emerald-400 mt-1 font-black uppercase tracking-wider">Active</span>
+</div>
+<div class="bg-slate-900/50 border border-slate-800 rounded-[20px] p-4 flex flex-col items-center text-center">
+<div class="w-12 h-12 bg-amber-500/10 rounded-full flex items-center justify-center mb-3">
+<span class="material-symbols-outlined text-amber-400">shield</span>
+</div>
+<span class="text-xs font-bold text-slate-200">Kick Resistance</span>
+<span class="text-[10px] text-emerald-400 mt-1 font-black uppercase tracking-wider">Active</span>
+</div>
+</div>
+</div>
+<div>
+<div class="flex items-center gap-2 mb-4 px-2">
+<span class="material-symbols-outlined text-blue-400">shopping_bag</span>
+<h3 class="text-sm font-extrabold text-white tracking-wide uppercase">Store Benefits</h3>
+</div>
+<div class="grid grid-cols-1 gap-3">
+<div class="bg-slate-900/50 border border-emerald-500/20 rounded-[20px] p-4 flex items-center justify-between">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 bg-blue-500/10 rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined text-blue-400">sell</span>
+</div>
+<div class="flex flex-col">
+<span class="text-xs font-bold text-slate-200">Gift Discount</span>
+<span class="text-[10px] text-emerald-400 font-bold">18% off store-wide</span>
+</div>
+</div>
+<span class="text-[10px] text-emerald-400 font-black tracking-widest px-2 py-1 bg-emerald-500/10 rounded">ACTIVE</span>
+</div>
+</div>
+</div>
+</div>
+<div class="mt-12 mb-8 bg-gradient-to-b from-slate-900/80 to-transparent rounded-[24px] p-6 border border-slate-800/50">
+<h3 class="text-sm font-extrabold text-white mb-2">Ascend to SVIP 7</h3>
+<p class="text-xs text-slate-400 leading-relaxed mb-6">
+                    Unlock the <span class="text-emerald-400 font-bold">God-Tier</span> experience. SVIP 7 members enjoy 25% gift discounts and world-wide entry broadcast.
+                </p>
+<button class="w-full py-4 rounded-2xl bg-gradient-to-r from-emerald-600 to-amber-500 text-white font-black text-sm uppercase tracking-widest shadow-[0_10px_30px_rgba(16,185,129,0.3)] active:scale-[0.98] transition-all">
+                    Recharge Now
+                </button>
+</div>
+</main>
+<div class="absolute bottom-2 left-1/2 -translate-x-1/2 w-32 h-1.5 bg-white/10 rounded-full z-[60]"></div>
+</div>
+
+</body></html>

@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>UmiGo Medals &amp; Achievements Hub</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,typography,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style type="text/tailwindcss">
+        :root {
+            --primary: #a855f7;
+            --secondary: #f97316;
+            --bg-deep: #0a0a0c;
+            --charcoal: #121214;
+            --glass: rgba(255, 255, 255, 0.03);
+            --glass-border: rgba(255, 255, 255, 0.08);
+        }
+        body { 
+            font-family: 'Plus Jakarta Sans', sans-serif; 
+            -webkit-tap-highlight-color: transparent; 
+            background-color: var(--bg-deep);
+        }
+        .custom-scrollbar::-webkit-scrollbar { display: none; }
+        .glass-card {
+            background: linear-gradient(165deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.02) 100%);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border: 1px solid var(--glass-border);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.4), inset 0 1px 1px rgba(255,255,255,0.1);
+        }
+        .premium-glow {
+            position: relative;
+        }
+        .premium-glow::after {
+            content: '';
+            position: absolute;
+            inset: -2px;
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            filter: blur(15px);
+            opacity: 0.15;
+            z-index: -1;
+            border-radius: inherit;
+        }
+        .medal-glow-purple {
+            filter: drop-shadow(0 0 12px rgba(168, 85, 247, 0.5));
+        }
+        .medal-glow-orange {
+            filter: drop-shadow(0 0 12px rgba(249, 115, 22, 0.5));
+        }
+        .medal-locked {
+            filter: grayscale(1) brightness(0.4);
+            opacity: 0.6;
+        }
+        .tab-active {
+            background: linear-gradient(90deg, #a855f7 0%, #d946ef 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="text-slate-100 min-h-screen flex justify-center overflow-hidden">
+<div class="w-full max-w-[430px] h-screen bg-[#0a0a0c] relative flex flex-col shadow-2xl overflow-hidden">
+<div class="h-12 px-8 flex items-center justify-between sticky top-0 bg-[#0a0a0c]/90 backdrop-blur-md z-50 pt-2">
+<span class="font-bold text-sm text-white">9:41</span>
+<div class="flex items-center space-x-2 text-white">
+<span class="material-symbols-outlined text-[18px]">signal_cellular_alt</span>
+<span class="material-symbols-outlined text-[18px]">wifi</span>
+<span class="material-symbols-outlined text-[18px]">battery_full</span>
+</div>
+</div>
+<header class="flex items-center px-6 py-4 z-40">
+<button class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center border border-white/10 active:scale-90 transition-transform">
+<span class="material-symbols-outlined text-white text-xl">arrow_back_ios_new</span>
+</button>
+<div class="flex-grow text-center pr-10">
+<h1 class="text-lg font-extrabold text-white tracking-tight uppercase">My Medals</h1>
+</div>
+</header>
+<main class="flex-grow overflow-y-auto custom-scrollbar px-6 pb-24">
+<section class="mt-2 mb-10">
+<div class="glass-card rounded-[32px] p-6 relative overflow-hidden premium-glow">
+<div class="absolute -top-10 -left-10 w-40 h-40 bg-purple-600/20 rounded-full blur-[50px]"></div>
+<div class="absolute -bottom-10 -right-10 w-40 h-40 bg-orange-600/20 rounded-full blur-[50px]"></div>
+<div class="flex items-center justify-between mb-8 relative z-10">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-purple-400 text-sm">push_pin</span>
+<span class="text-[11px] font-extrabold text-slate-400 uppercase tracking-[0.15em]">Pinned Showcase</span>
+</div>
+<button class="text-[10px] font-bold text-slate-300 bg-white/5 px-3 py-1 rounded-full border border-white/10">EDIT</button>
+</div>
+<div class="flex justify-between items-end relative z-10 gap-2 pb-2">
+<div class="flex flex-col items-center gap-3 flex-1">
+<div class="w-20 h-20 relative medal-glow-purple flex items-center justify-center">
+<img alt="Alpha Leader" class="w-16 h-16 object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBbnVwV74pKpM1uqd-QKdFYqvkrBxhBuKDjzjHMXBc9kQDh-gpkokt9X7FXyMGbISIgTD2XVagbk6laAAxz0lCte2U3etDyAY0I561FTd-NJrvOMNosO2Fz7XA2mg4gO8GIlGOzO_7elRzwZCTlETFuBrxru_Fo0RPNzOCLD0BSJA04QLMjllDeRS9jV7BjN-FEcSp-bX3geJPY9G_a9Cdxy047aluQbLlfKa3ZN2P3q-HJPaZsOK8imUrfqWxvWVJJSu3rKayy1A8"/>
+</div>
+<span class="text-[10px] font-bold text-slate-300 text-center leading-tight">Alpha Leader</span>
+</div>
+<div class="flex flex-col items-center gap-4 flex-1 -mt-6 transform scale-110">
+<div class="w-24 h-24 relative medal-glow-orange flex items-center justify-center bg-white/5 rounded-full border border-white/10">
+<img alt="Top Gifter" class="w-20 h-20 object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDsCRGdwQffdQ1uvL3AXYSq_O1h-hCKjfNRjiMQ9noGioLhUfhz1EyscIsQo5W_aeCJg-3e3rx-Wnaag_tdWq6Wrtno7KySt5D1TezmX4MZyGoV8lVYlYM-tLP4g2XNCzWTJkhuwKOYpZuwbZr6Bnhs3pFjZO2XyEANzXvvFVMwY0Zc_Jjc4PxYEzxsqWyJ53blImfmr1LTjp2x63FGbV6iRxQw73pVHSKucjqWocf33sHNXwhepdYOHf_p6TSCOllX37NSSkfxKtA"/>
+</div>
+<span class="text-[11px] font-extrabold text-orange-400 text-center uppercase tracking-wider">Top Gifter</span>
+</div>
+<div class="flex flex-col items-center gap-3 flex-1">
+<div class="w-20 h-20 relative medal-glow-purple flex items-center justify-center">
+<img alt="Social Star" class="w-16 h-16 object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAOnvZ2ZpGc2YpCNWI0uDiJfMwBWsCRoR89ckBPjqI1A6rEBdV_2vHTB7z7mlf-CXwsErQmFkV-CTM99PL-nuebX-wFd46GrTQaY6jhklOfW5ELVHfXDQzkF1gsZLG6cha2u43G06Mnjmuy02kfmI30mDXFmxKB7xlTMPeavGycxE8P7DcsPnA6wRFgYySu62j3uWO1krWRwWH3hLMJJ84tVfYpJo26GoMtf3T9kd-SLgtj8Ac0FLmb4FkzCp92ItETC8O8y-IK14o"/>
+</div>
+<span class="text-[10px] font-bold text-slate-300 text-center leading-tight">Social Star</span>
+</div>
+</div>
+</div>
+</section>
+<div class="flex items-center gap-6 overflow-x-auto custom-scrollbar mb-8 sticky top-0 bg-[#0a0a0c]/80 backdrop-blur-md py-4 z-30">
+<button class="whitespace-nowrap text-sm font-extrabold tab-active relative">
+                Social
+                <span class="absolute -bottom-1 left-0 right-0 h-0.5 bg-gradient-to-r from-purple-500 to-pink-500 rounded-full"></span>
+</button>
+<button class="whitespace-nowrap text-sm font-bold text-slate-500 hover:text-slate-300 transition-colors">Gifting</button>
+<button class="whitespace-nowrap text-sm font-bold text-slate-500 hover:text-slate-300 transition-colors">Games</button>
+<button class="whitespace-nowrap text-sm font-bold text-slate-500 hover:text-slate-300 transition-colors">Exclusive</button>
+</div>
+<div class="grid grid-cols-3 gap-y-10 gap-x-4">
+<div class="flex flex-col items-center gap-3">
+<div class="w-24 h-24 relative bg-white/5 rounded-[24px] flex items-center justify-center border border-white/10 medal-glow-purple shadow-lg">
+<img alt="Trendsetter" class="w-16 h-16" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBm2MNdoYFBP3fx_pBuUzFCP7jBDGEBRucvpyVJGMPisc24lcY-_iFKlim8mhGVPNMpoN7smqOqE-1B8O4Z5lW5R0zwu9zxAQAB444i7j4SyAkMis_wZYRrZBCJ0x2yHCyrFGTjY7vXh3eJPUriLck72gLYsBcflw15TCCeUPKoDYkawn4AP8fhD9pt64cyq6enLXe6tvcC3eq6zYySEJf2hCOLKH3G5jpPxbBKIAFcfZCRZI0JxhKv7-eg-i8VRmr5NEey3M5M4oA"/>
+</div>
+<div class="text-center">
+<span class="text-[11px] font-bold text-white block truncate w-24">Trendsetter</span>
+<span class="text-[9px] font-medium text-purple-400">Unlocked</span>
+</div>
+</div>
+<div class="flex flex-col items-center gap-3">
+<div class="w-24 h-24 relative bg-white/5 rounded-[24px] flex items-center justify-center border border-white/10 medal-glow-orange shadow-lg">
+<img alt="Talker" class="w-16 h-16" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB7-oii6GG-ALq8puYbPd6h017NTsBOE2WpFMwHCEHsDVL-9wRaWvrfk3ah0yKyXtB0hfNmlbhAQuQE7cFE2i-bxoGPJ8EJ_W8wTP1OsVyzjqxtOxJz0yiRRMf1dOX6tHlnFd7ZodE3iIJ8ldaifc-O0Vd14e0OQzBiBUykVpLG0LhXHp8sdWDPvgyBR-lPvYgfkCbX4ypdhrLWxMaluZ0kc-GFop-xXHFjwvWC1_GR3DVJiYHJZPMYWkHrrFRNhF4Rd3f8soMi8_c"/>
+</div>
+<div class="text-center">
+<span class="text-[11px] font-bold text-white block truncate w-24">Talker</span>
+<span class="text-[9px] font-medium text-orange-400">Unlocked</span>
+</div>
+</div>
+<div class="flex flex-col items-center gap-3">
+<div class="w-24 h-24 relative bg-white/5 rounded-[24px] flex items-center justify-center border border-white/10 medal-glow-purple shadow-lg">
+<img alt="Vibe King" class="w-16 h-16" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD25mywnChbZ6GjaK79liBLZYEECevfqEOgzhoBPuMo74RFzvl-0PKG065SzCL5GsR1CadmG3AxP87omFtrOB0i3aPuqJI0CPdwCX9Ykn2qoXSRF5aRu0cG0a37YeBxy8YTh0yZRKI4KkiQ1plXdE7wFnM1QL7rutYqjIm7_9Q8Vku6WB6d1ib1nv73NFXBwE67pFErGxnEIQO0w28zjHLDSKMxK2Y_72OoI-bpy27OoV-vNxmeny7boWUd-F5naQ7IewvxclhXlng"/>
+</div>
+<div class="text-center">
+<span class="text-[11px] font-bold text-white block truncate w-24">Vibe King</span>
+<span class="text-[9px] font-medium text-purple-400">Unlocked</span>
+</div>
+</div>
+<div class="flex flex-col items-center gap-3 opacity-80">
+<div class="w-24 h-24 relative bg-white/[0.02] rounded-[24px] flex items-center justify-center border border-white/5">
+<img alt="Locked" class="w-16 h-16 medal-locked" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDGdhxXja3f57sFgnyL4nP0PLtSpyDz6udGHECRIOYITc7jH1sWwbVFJkDB1KMIBZRuA2aocRrFVuD-B4m-E9wh7eeTCHDjkchXh_Gw-SwNL114Q8nwiSGE51pjZt3ZC9fCW28qXZIHEu4axp1qZHGBzBpxwrmUXTV0G_Z7OTVHl6622RZhwwqIUmjBD7H-7ynDgjp_EqvZV5CJ5TT5qscdePZZEuCXQn6ZLa5mKlKyqN7h965i5ayz1XxM7vjEdfChh9zsiUn63is"/>
+<div class="absolute inset-0 flex items-center justify-center bg-black/20 rounded-[24px]">
+<span class="material-symbols-outlined text-slate-400 text-xl font-light">lock</span>
+</div>
+</div>
+<div class="text-center">
+<span class="text-[11px] font-bold text-slate-500 block truncate w-24">Match Master</span>
+<span class="text-[9px] font-medium text-slate-600">10/50 Matches</span>
+</div>
+</div>
+<div class="flex flex-col items-center gap-3 opacity-80">
+<div class="w-24 h-24 relative bg-white/[0.02] rounded-[24px] flex items-center justify-center border border-white/5">
+<img alt="Locked" class="w-16 h-16 medal-locked" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBPG4Bt6_wngeZanp3KVXbKgsaZajFcnxV8N3ygJGaVbM9ZRoVUywwPamOHk1rjzmtu_U3shnb1AeBK6Je43FCl4EmDDySMUeQQLVN0JKBjO4BG9-jgVkzPwSBSezb8MBswASEcVA6I7tLd0zOntfPkRCBhg-dGHFw-fK3_XsCUC4zZVhSdXTYZBy58jdr-Jgb-l52MgsQK_1doQljaXbdcnzpdEaUiov1aHIgMZrbx3xQvA_r4Bd9S842lmtTzQb8XtPoPiNGy28o"/>
+<div class="absolute inset-0 flex items-center justify-center bg-black/20 rounded-[24px]">
+<span class="material-symbols-outlined text-slate-400 text-xl font-light">lock</span>
+</div>
+</div>
+<div class="text-center">
+<span class="text-[11px] font-bold text-slate-500 block truncate w-24">Room Hero</span>
+<span class="text-[9px] font-medium text-slate-600">Level 30 Req.</span>
+</div>
+</div>
+<div class="flex flex-col items-center gap-3 opacity-80">
+<div class="w-24 h-24 relative bg-white/[0.02] rounded-[24px] flex items-center justify-center border border-white/5">
+<img alt="Locked" class="w-16 h-16 medal-locked" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA_Dd4ccwae3cVYnrV0mtQrQCbbrABcYmjrxpNGAW9je4rr-_fhA1FI4Jk-vF1lfypyRi3MZlMs3NZYoT_0ILbbsJd53kKvPejNa75uE2en4gSsXAR-bZqZPAQ2W_t9AWTTbOyiMQVo4wnnCL_Zje04JKbEGcJGL8uvcdZzJ5kz-W7nLCtAE3hOzWqqiSSyV3ONz6Wg_VDLr14QvwJCZ_UohE3gEavSBzLXLbs-KTVJXjo57SNNXGGu3leY6LKNcQsdkgiD5c_hjhY"/>
+<div class="absolute inset-0 flex items-center justify-center bg-black/20 rounded-[24px]">
+<span class="material-symbols-outlined text-slate-400 text-xl font-light">lock</span>
+</div>
+</div>
+<div class="text-center">
+<span class="text-[11px] font-bold text-slate-500 block truncate w-24">Party Host</span>
+<span class="text-[9px] font-medium text-slate-600">5 Hostings</span>
+</div>
+</div>
+<div class="flex flex-col items-center gap-3 opacity-80">
+<div class="w-24 h-24 relative bg-white/[0.02] rounded-[24px] flex items-center justify-center border border-white/5">
+<img alt="Locked" class="w-16 h-16 medal-locked" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCtpHnSMnljf0UMJ_I-1OUifTrWJ-CrfUmuoQEesvooWM8h-A9lic8a67VbHWxakhKdZEa-dMnEQ_XS36mFV6LW12vow_BUs0_G9BAvDtQ6xM0OkuAIkKWnULzWIpwxEevf9CbVW7SjyiTfvJKwTUZHgHmkkrApPMnkM2sv-GD_uigAY5L-49RLWcZ6NSMSu5niAk5r1r7wUQWeAqT7KHfkrAbmM8DC21FqJpjiAfmL7irXbdBjFtRJ90APiDJm_H57zApdM9q08-w"/>
+<div class="absolute inset-0 flex items-center justify-center bg-black/20 rounded-[24px]">
+<span class="material-symbols-outlined text-slate-400 text-xl font-light">lock</span>
+</div>
+</div>
+<div class="text-center">
+<span class="text-[11px] font-bold text-slate-500 block truncate w-24">Night Owl</span>
+<span class="text-[9px] font-medium text-slate-600">30 Day Streak</span>
+</div>
+</div>
+<div class="flex flex-col items-center gap-3 opacity-80">
+<div class="w-24 h-24 relative bg-white/[0.02] rounded-[24px] flex items-center justify-center border border-white/5">
+<img alt="Locked" class="w-16 h-16 medal-locked" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDv47xvvnS-b-Pxktp9z6qkf77ThTYm9X6odrf0843XTy5gvAULFw04rAtZQhkUXczPCg96PEvaFGNZgfRLWqb7aWM79DX4kcCeTjWeWFoNbL4GUWJn3zWavRofJgpMdAfRTVfOn833vacKzuVKP_X2Rd0vcPYv6xY7JHU_bl-ZQH4CbfQmLnVEDa7DWpuA31WgTEIICrWhb8db2YVWC-f6MFSRQZEFH-5cc_A3pR3XDAUEk_CQGXXTpELsit_IdB-VWcfABDyWdzs"/>
+<div class="absolute inset-0 flex items-center justify-center bg-black/20 rounded-[24px]">
+<span class="material-symbols-outlined text-slate-400 text-xl font-light">lock</span>
+</div>
+</div>
+<div class="text-center">
+<span class="text-[11px] font-bold text-slate-500 block truncate w-24">Explorer</span>
+<span class="text-[9px] font-medium text-slate-600">50 Rooms</span>
+</div>
+</div>
+<div class="flex flex-col items-center gap-3 opacity-80">
+<div class="w-24 h-24 relative bg-white/[0.02] rounded-[24px] flex items-center justify-center border border-white/5">
+<img alt="Locked" class="w-16 h-16 medal-locked" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDbw_N_K3YwPcswgrrUG_jzGB0quJHdYzd6Nq6Rg8O3BYHqbVaTPe99ukOhtXdBdiIsVXgqTo8ARJZiVhT70wbz0gDYfsjev6N3yf8eh4wbbPGGkPYho8GLxuO475bY8ePpR6Cqj5f984lufNNG_pkG3h-OYLRhM2okk0LWMwmT0KhthU3f5gekcULwbw4o14nK20NF1gYAptPOQ6FuN3qMi-lWwEqY-E0VwS7DC75v8eUHHDALQjQy-xJe-8cCc4Kk2JvViwOgIiM"/>
+<div class="absolute inset-0 flex items-center justify-center bg-black/20 rounded-[24px]">
+<span class="material-symbols-outlined text-slate-400 text-xl font-light">lock</span>
+</div>
+</div>
+<div class="text-center">
+<span class="text-[11px] font-bold text-slate-500 block truncate w-24">Collector</span>
+<span class="text-[9px] font-medium text-slate-600">10 Exclusive</span>
+</div>
+</div>
+</div>
+</main>
+<div class="absolute bottom-1.5 left-1/2 -translate-x-1/2 w-32 h-1 bg-white/20 rounded-full z-50"></div>
+</div>
+
+</body></html>

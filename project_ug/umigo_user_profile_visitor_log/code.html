@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>UmiGo Social Relations List</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,typography"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet"/>
+<script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#9333ea", // Vibrant Purple
+                        secondary: "#f97316", // Vibrant Orange
+                        "background-light": "#f8fafc",
+                        "background-dark": "#0f172a", // Deep Charcoal
+                        "card-light": "#ffffff",
+                        "card-dark": "#1e293b",
+                    },
+                    fontFamily: {
+                        display: ["Plus Jakarta Sans", "sans-serif"],
+                    },
+                    borderRadius: {
+                        DEFAULT: "1.5rem", // 24px as requested
+                    },
+                },
+            },
+        };
+    </script>
+<style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; -webkit-tap-highlight-color: transparent; }
+        .custom-scrollbar::-webkit-scrollbar { display: none; }
+        .glass-card {
+            background: linear-gradient(135deg, rgba(30, 41, 59, 0.6) 0%, rgba(15, 23, 42, 0.8) 100%);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-dark text-slate-100 min-h-screen flex justify-center">
+<div class="w-full max-w-[430px] min-h-screen bg-background-dark relative flex flex-col shadow-2xl overflow-hidden">
+<div class="h-12 px-8 flex items-center justify-between sticky top-0 bg-background-dark/95 backdrop-blur-md z-40 pt-2 border-b border-transparent">
+<span class="font-bold text-sm text-white">9:41</span>
+<div class="flex items-center space-x-2 text-white">
+<span class="material-icons-round text-[16px]">signal_cellular_alt</span>
+<span class="material-icons-round text-[16px]">wifi</span>
+<span class="material-icons-round text-[16px]">battery_full</span>
+</div>
+</div>
+<header class="flex items-center justify-between px-6 py-3 z-30 bg-background-dark/95 backdrop-blur-md sticky top-12">
+<button class="p-2 -ml-2 rounded-full hover:bg-slate-800 transition-colors group">
+<span class="material-icons-round text-slate-300 group-hover:text-white transition-colors">arrow_back</span>
+</button>
+<h1 class="text-lg font-extrabold text-white tracking-tight">Social Network</h1>
+<div class="w-10"></div> 
+</header>
+<div class="px-6 pt-2 pb-0 sticky top-[100px] bg-background-dark z-20 shadow-lg shadow-background-dark/50">
+<div class="flex items-center justify-between border-b border-slate-800">
+<button class="pb-3 px-1 text-sm font-semibold text-slate-500 hover:text-slate-300 transition-colors">
+            Friends
+        </button>
+<button class="pb-3 px-1 text-sm font-semibold text-slate-500 hover:text-slate-300 transition-colors">
+            Following
+        </button>
+<button class="pb-3 px-1 text-sm font-semibold text-slate-500 hover:text-slate-300 transition-colors">
+            Followers
+        </button>
+<button class="pb-3 px-1 text-sm font-bold text-white relative">
+            Visitors
+            <span class="absolute bottom-0 left-0 w-full h-[3px] bg-gradient-to-r from-primary to-secondary rounded-t-full shadow-[0_-2px_10px_rgba(147,51,234,0.5)]"></span>
+</button>
+</div>
+</div>
+<main class="flex-grow px-4 pt-6 pb-24 overflow-y-auto custom-scrollbar">
+<div class="glass-card rounded-DEFAULT p-4 mb-4 flex items-center justify-between relative overflow-hidden group border-l-4 border-l-primary/50">
+<div class="absolute inset-0 bg-gradient-to-r from-primary/5 to-secondary/5 opacity-50 group-hover:opacity-100 transition-opacity pointer-events-none"></div>
+<div class="flex items-center gap-4 relative z-10">
+<div class="w-12 h-12 rounded-full bg-slate-800 flex items-center justify-center border border-slate-700 shadow-inner">
+<span class="material-icons-round text-slate-500 text-2xl group-hover:text-slate-300 transition-colors">visibility_off</span>
+</div>
+<div class="flex flex-col">
+<h3 class="font-bold text-slate-200 text-sm group-hover:text-white transition-colors">Stealth Visitor</h3>
+<span class="text-[10px] font-bold text-transparent bg-clip-text bg-gradient-to-r from-primary to-secondary uppercase tracking-wider">VIP Feature</span>
+</div>
+</div>
+<button class="relative z-10 px-4 py-2 rounded-full bg-slate-800/80 border border-slate-700 hover:bg-slate-700 hover:border-slate-500 text-xs font-bold text-slate-300 transition-all shadow-lg">
+            Unlock
+        </button>
+</div>
+<div class="space-y-3">
+<div class="flex items-center justify-between p-3 rounded-DEFAULT hover:bg-slate-800/40 transition-colors group border border-transparent hover:border-slate-800/50">
+<div class="flex items-center gap-3">
+<div class="relative">
+<img alt="User Avatar" class="w-12 h-12 rounded-full object-cover border-2 border-slate-700 group-hover:border-slate-500 transition-colors" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBqqFxOlJqJ7Basf53DwHrO6Va0pNOvJiDNzFoYHo9RO1pv7HOijWbqQ_KxrCeAxk14yoSpK1lxsp--kuLIAq-c99lBUCqezAJQch-Sq9GHRk7YQ-6E1wR9Pk7cvIPN-dCFM_HQVKfO7MjhsXOb-9tIGjlRJ7z_ajgEVrXmnw7eVqU4pKUHq-xcf7rIH8Qs71_nfuRBh41c3wml25wjTZrrhao5rCWi2r7eT-_zGELuUxK3azTx9FgPiOPYVPXuD93SBL3r_bM2BqA"/>
+<div class="absolute -bottom-1 -right-1 w-4 h-4 rounded-full bg-background-dark flex items-center justify-center">
+<div class="w-2.5 h-2.5 rounded-full bg-green-500 ring-2 ring-background-dark"></div>
+</div>
+</div>
+<div class="flex flex-col">
+<div class="flex items-center gap-2">
+<span class="font-bold text-white text-sm">Isabella V.</span>
+<div class="px-1.5 py-[2px] rounded-md bg-gradient-to-r from-blue-500/10 to-indigo-500/10 border border-blue-500/30">
+<span class="text-[9px] font-extrabold text-blue-400">LV. 24</span>
+</div>
+</div>
+<span class="text-[11px] text-slate-500 font-medium mt-0.5">Visited 2 mins ago</span>
+</div>
+</div>
+<button class="h-9 px-5 rounded-full bg-gradient-to-r from-primary to-secondary text-white text-xs font-bold shadow-lg shadow-primary/20 hover:scale-105 active:scale-95 transition-all flex items-center gap-1 group/btn">
+<span class="material-icons-round text-sm group-hover/btn:rotate-90 transition-transform">add</span> Follow
+            </button>
+</div>
+<div class="flex items-center justify-between p-3 rounded-DEFAULT hover:bg-slate-800/40 transition-colors group border border-transparent hover:border-slate-800/50">
+<div class="flex items-center gap-3">
+<div class="relative">
+<img alt="User Avatar" class="w-12 h-12 rounded-full object-cover border-2 border-slate-700 group-hover:border-slate-500 transition-colors" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCmt294WicjlPK-l0c1nzWNC09GpNr6lWIyewRkuHUkFDlYYnN-Ay5kI5HFJP6SCP3La3jaQ_Xyh_Y_PlgJWiJsdZq0e_2ROJY6iRksje9sGWu7f1cj1GpXyqZw0Nkz5Ujxp-ElTBvRNlY5zjYeoz1hBD_bcPllYoUEcTKnji_xLWcGQS7z51I-UAO8metVYnXKUkLk-9D124ATuoHCPMufIpaQd41IrJcIOKWrdwCsj-03VDdKeuZoA1o7mKBXs62m_JM9yipQaps"/>
+</div>
+<div class="flex flex-col">
+<div class="flex items-center gap-2">
+<span class="font-bold text-white text-sm">Mateo R.</span>
+<div class="px-1.5 py-[2px] rounded-md bg-gradient-to-r from-amber-500/10 to-orange-500/10 border border-amber-500/30">
+<span class="text-[9px] font-extrabold text-amber-400">LV. 42</span>
+</div>
+</div>
+<span class="text-[11px] text-slate-500 font-medium mt-0.5">Visited 15 mins ago</span>
+</div>
+</div>
+<button class="h-9 px-6 rounded-full bg-slate-800 border border-slate-700 text-slate-300 hover:text-white hover:bg-slate-700 text-xs font-bold transition-all shadow-md">
+                Hi!
+            </button>
+</div>
+<div class="flex items-center justify-between p-3 rounded-DEFAULT hover:bg-slate-800/40 transition-colors group border border-transparent hover:border-slate-800/50">
+<div class="flex items-center gap-3">
+<div class="relative">
+<img alt="User Avatar" class="w-12 h-12 rounded-full object-cover border-2 border-slate-700 group-hover:border-slate-500 transition-colors" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCeF3a48MFyCUqnXqnQr2Aj8NDzRONGm0-sqFli3Z1KebHn0OaAMq6Twi3bWFvdm6ipzzPOl8lG26njZ2pIBi2QRUDDsZYghIVKAVsTlBWlGRCpWcfzRS_uF_LYB1Cf0Uh54srpaCyisjobNWFj0wKju9ybN_FNZ9JcmOmSatqjeMYSc6ccRMIy11SwdUSvfbKYiBOfnaT0tCOzy0GjknbXuqs3UI0phoGzD6Ty17mSLmOtCwq2t3jCQh0YRl0j2VwhcIcmXSbYOm8"/>
+<div class="absolute -bottom-1 -right-1 w-4 h-4 rounded-full bg-background-dark flex items-center justify-center">
+<div class="w-2.5 h-2.5 rounded-full bg-slate-600 ring-2 ring-background-dark"></div>
+</div>
+</div>
+<div class="flex flex-col">
+<div class="flex items-center gap-2">
+<span class="font-bold text-white text-sm">Camila S.</span>
+<div class="px-1.5 py-[2px] rounded-md bg-gradient-to-r from-purple-500/10 to-pink-500/10 border border-purple-500/30">
+<span class="text-[9px] font-extrabold text-purple-400">LV. 8</span>
+</div>
+</div>
+<span class="text-[11px] text-slate-500 font-medium mt-0.5">Visited 45 mins ago</span>
+</div>
+</div>
+<button class="h-9 px-6 rounded-full bg-slate-800 border border-slate-700 text-slate-300 hover:text-white hover:bg-slate-700 text-xs font-bold transition-all shadow-md">
+                Hi!
+            </button>
+</div>
+<div class="flex items-center justify-between p-3 rounded-DEFAULT hover:bg-slate-800/40 transition-colors group border border-transparent hover:border-slate-800/50">
+<div class="flex items-center gap-3">
+<div class="relative">
+<img alt="User Avatar" class="w-12 h-12 rounded-full object-cover border-2 border-slate-700 group-hover:border-slate-500 transition-colors" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA5LrPTyKqbs7JpoZYGpI9kEEPoIZD_dE-zUbpz2GwvYMMTVHSJj7XmOmeYh3ldxLIL32iCUATxS20L_tlJbtYC5FH9eQ_2Gu9jlcDaa4F8gc78wXa5ueklW0CZ0kFFMwQYeLjdin1McdQcG9Svid7uw2apIE4nwlAsWGwOI5NTkS_G5ySEdWLLezq6zUI_I4WpUvKFDOCArUsvIijTKfcgfiy8bfKijsDKviDbrJBUfOxg7AyLIoZyzA_u4OADYNfNaqBUnHOIYA0"/>
+</div>
+<div class="flex flex-col">
+<div class="flex items-center gap-2">
+<span class="font-bold text-white text-sm">Diego F.</span>
+<div class="px-1.5 py-[2px] rounded-md bg-slate-700/20 border border-slate-600/50">
+<span class="text-[9px] font-extrabold text-slate-400">LV. 3</span>
+</div>
+</div>
+<span class="text-[11px] text-slate-500 font-medium mt-0.5">Visited 2 hours ago</span>
+</div>
+</div>
+<button class="h-9 px-5 rounded-full bg-gradient-to-r from-primary to-secondary text-white text-xs font-bold shadow-lg shadow-primary/20 hover:scale-105 active:scale-95 transition-all flex items-center gap-1 group/btn">
+<span class="material-icons-round text-sm group-hover/btn:rotate-90 transition-transform">add</span> Follow
+            </button>
+</div>
+<div class="flex items-center justify-between p-3 rounded-DEFAULT hover:bg-slate-800/40 transition-colors group border border-transparent hover:border-slate-800/50">
+<div class="flex items-center gap-3">
+<div class="relative">
+<img alt="User Avatar" class="w-12 h-12 rounded-full object-cover border-2 border-slate-700 group-hover:border-slate-500 transition-colors" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCju7vzWMho8jD1vSC1hpwJN3gQ-8aUOSafMdG3xfUIyvojUPYK9qE_qpEwGy4MmHNaSoTcPSKr1tO0fpbVy1nNO92u9jVBsRo7mCGe8JVmQEbvqi10seWbdw9k47A_p2bHAGjOTX0Vq8CZ72bWEbWFt5yG7m-a-uxJvZM60G7tZCmIyNN7_WNlmTtG7ygFkOCuUhy_wQJm9Y4r8qD1yyrWWQzS7jXkHglGgnlh7PkB4ongZu5JwKOJbuuKlAMajXi1XVepSXobBV4"/>
+</div>
+<div class="flex flex-col">
+<div class="flex items-center gap-2">
+<span class="font-bold text-white text-sm">Valentina</span>
+<div class="px-1.5 py-[2px] rounded-md bg-gradient-to-r from-emerald-500/10 to-teal-500/10 border border-emerald-500/30">
+<span class="text-[9px] font-extrabold text-emerald-400">LV. 18</span>
+</div>
+</div>
+<span class="text-[11px] text-slate-500 font-medium mt-0.5">Visited 5 hours ago</span>
+</div>
+</div>
+<button class="h-9 px-6 rounded-full bg-slate-800 border border-slate-700 text-slate-300 hover:text-white hover:bg-slate-700 text-xs font-bold transition-all shadow-md">
+                Hi!
+            </button>
+</div>
+<div class="flex items-center gap-4 py-4">
+<div class="h-px bg-slate-800 flex-grow"></div>
+<span class="text-[10px] font-bold text-slate-600 uppercase tracking-widest">Yesterday</span>
+<div class="h-px bg-slate-800 flex-grow"></div>
+</div>
+<div class="flex items-center justify-between p-3 rounded-DEFAULT hover:bg-slate-800/40 transition-colors group border border-transparent hover:border-slate-800/50 opacity-75 hover:opacity-100">
+<div class="flex items-center gap-3">
+<div class="relative">
+<img alt="User Avatar" class="w-12 h-12 rounded-full object-cover border-2 border-slate-700 grayscale group-hover:grayscale-0 transition-all" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCAXXC6b8c8hNULn9DTio6BKn43ZYi4bU-e90I6KTzu-tQrIgsBRnHWkVcVuKj_D062IWy6v7fDLh1pXTAHPnNjabO3xWZXLecPRbaez3VuZhtXla1b20reYw8l6VbGQnTxibt8lRq3oIt2T-tLMEAsNgi8W62ypz7uLicwgpqc27Q-zwErBe588-jpEuxpcNSxET9Yzja9K2vfdxcnqlp_1oV9EW3YN3RXieVEyZnCIBxT7P2elgUBrKmkU3X2RTTMEutxdHC9Ots"/>
+</div>
+<div class="flex flex-col">
+<div class="flex items-center gap-2">
+<span class="font-bold text-slate-300 text-sm">Sebastian</span>
+<div class="px-1.5 py-[2px] rounded-md bg-slate-700/30 border border-slate-700">
+<span class="text-[9px] font-extrabold text-slate-500">LV. 15</span>
+</div>
+</div>
+<span class="text-[11px] text-slate-600 font-medium mt-0.5">Visited 1 day ago</span>
+</div>
+</div>
+<button class="h-9 px-6 rounded-full bg-slate-800/50 border border-slate-700 text-slate-400 hover:text-white hover:bg-slate-700 text-xs font-bold transition-all shadow-sm">
+                Hi!
+            </button>
+</div>
+</div>
+</main>
+<nav class="absolute bottom-0 w-full bg-[#162032] border-t border-slate-800 z-50 px-6 py-3 pb-8">
+<ul class="flex justify-between items-center">
+<li>
+<button class="flex flex-col items-center gap-1 group text-slate-400 hover:text-white transition-colors">
+<span class="material-icons-round text-2xl group-hover:scale-110 transition-transform">home</span>
+</button>
+</li>
+<li>
+<button class="flex flex-col items-center gap-1 group text-slate-400 hover:text-white transition-colors">
+<span class="material-icons-round text-2xl group-hover:scale-110 transition-transform">explore</span>
+</button>
+</li>
+<li>
+<button class="flex items-center justify-center w-12 h-12 bg-gradient-to-tr from-primary to-secondary rounded-full shadow-lg shadow-primary/30 group hover:scale-105 transition-transform active:scale-95">
+<span class="material-icons-round text-2xl text-white">add</span>
+</button>
+</li>
+<li>
+<button class="flex flex-col items-center gap-1 group text-slate-400 hover:text-white transition-colors relative">
+<span class="material-icons-round text-2xl group-hover:scale-110 transition-transform">chat</span>
+</button>
+</li>
+<li>
+<button class="flex flex-col items-center gap-1 group text-white transition-colors">
+<span class="material-icons-round text-2xl">person</span>
+</button>
+</li>
+</ul>
+</nav>
+<div class="absolute bottom-2 left-1/2 -translate-x-1/2 w-32 h-1.5 bg-slate-700/80 rounded-full z-[60]"></div>
+</div>
+
+</body></html>

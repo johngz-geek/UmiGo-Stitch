@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Room Contributors Rank Leaderboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+            extend: {
+                colors: {
+                "primary": "#9947e6",
+                "accent-orange": "#FF8C00",
+                "background-light": "#f2f2f2",
+                "background-dark": "#1a1a1a",
+                },
+                fontFamily: {
+                "display": ["Space Grotesk", "Noto Sans", "sans-serif"]
+                },
+                borderRadius: {"DEFAULT": "1rem", "lg": "2rem", "xl": "3rem", "full": "9999px"},
+                backgroundImage: {
+                    'gradient-primary': 'linear-gradient(135deg, #9947e6 0%, #FF8C00 100%)',
+                    'gradient-glass': 'linear-gradient(180deg, rgba(255, 255, 255, 0.05) 0%, rgba(255, 255, 255, 0.02) 100%)',
+                },
+                boxShadow: {
+                    'neon': '0 0 10px rgba(153, 71, 230, 0.5), 0 0 20px rgba(153, 71, 230, 0.3)',
+                    'gold': '0 0 25px rgba(255, 215, 0, 0.4)',
+                    'silver': '0 0 20px rgba(192, 192, 192, 0.3)',
+                    'bronze': '0 0 20px rgba(205, 127, 50, 0.3)',
+                }
+            },
+            },
+        }
+    </script>
+<style>
+        .glass-panel {
+            background: rgba(26, 26, 26, 0.6);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        
+        .wing-shape {
+            background: radial-gradient(circle at center, rgba(255, 215, 0, 0.3) 0%, transparent 70%);
+            filter: blur(8px);
+        }
+        
+        /* Smooth scrolling for the list */
+        .rank-list {
+            scrollbar-width: none; /* Firefox */
+            -ms-overflow-style: none;  /* IE 10+ */
+        }
+        .rank-list::-webkit-scrollbar { 
+            display: none;  /* Chrome/Safari */
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-[#1a1a1a] font-display text-white overflow-hidden relative selection:bg-primary selection:text-white">
+<!-- Ambient Background Effects -->
+<div class="fixed top-0 left-0 w-full h-full overflow-hidden pointer-events-none z-0">
+<div class="absolute top-[-20%] left-[-10%] w-[80%] h-[60%] bg-primary/20 rounded-full blur-[120px] opacity-40 mix-blend-screen"></div>
+<div class="absolute bottom-[-10%] right-[-20%] w-[80%] h-[50%] bg-accent-orange/15 rounded-full blur-[100px] opacity-30 mix-blend-screen"></div>
+</div>
+<div class="relative z-10 flex flex-col h-screen w-full max-w-md mx-auto bg-[#1a1a1a] shadow-2xl overflow-hidden">
+<!-- Header -->
+<header class="flex items-center justify-between p-4 pt-6 z-20">
+<button class="size-10 flex items-center justify-center rounded-full bg-white/5 hover:bg-white/10 transition active:scale-95 border border-white/5 backdrop-blur-md">
+<span class="material-symbols-outlined text-white text-[20px]">arrow_back</span>
+</button>
+<h1 class="text-lg font-bold tracking-tight">Room Contributors</h1>
+<div class="size-10"></div> <!-- Spacer -->
+</header>
+<!-- Tabs -->
+<div class="px-4 mb-4 z-20 shrink-0">
+<div class="flex p-1.5 bg-[#0f0a14]/80 backdrop-blur-md rounded-full border border-white/5 relative">
+<button class="flex-1 py-2.5 text-xs font-bold text-white rounded-full bg-gradient-primary shadow-lg shadow-purple-900/40 relative overflow-hidden group">
+<span class="relative z-10">Daily</span>
+<div class="absolute inset-0 bg-white/20 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+</button>
+<button class="flex-1 py-2.5 text-xs font-bold text-gray-400 rounded-full hover:text-white transition">Weekly</button>
+<button class="flex-1 py-2.5 text-xs font-bold text-gray-400 rounded-full hover:text-white transition">All-Time</button>
+</div>
+</div>
+<!-- Scrollable Content Area -->
+<div class="flex-1 overflow-y-auto rank-list pb-28 relative">
+<!-- Podium Section -->
+<div class="flex items-end justify-center px-2 mb-8 mt-6 w-full max-w-[360px] mx-auto gap-2">
+<!-- Rank 2 (Silver) -->
+<div class="flex flex-col items-center w-[30%] relative group">
+<div class="relative mb-2">
+<div class="size-16 rounded-full border-[3px] border-slate-300 shadow-silver p-0.5 bg-[#1a1a1a] z-10 relative">
+<img alt="Rank 2 Avatar" class="w-full h-full object-cover rounded-full" data-alt="Portrait of silver rank contributor" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAljXmLpKnV5eFWdu7ebSA-Lw5WIOi8-UtzuYBJ6VyfGDMH-vlhvjeVvXZCsrgIVoc3bo3r3Cq7ywSaEDMCu_RzTNNsZ-KJ2sFJ5idluwAsesnOEM3mLfzuRWrutTZZun6tmQmnQ9xGJbuDdKOD-EXKHjdY5IXjHStioZT5r3893PEhsVBTMggQylNPL5tEHqupoUi0wPLTMr4tR_qN7tnKG7QN-74Pe8I-UhaJaHLjDFtam1A3mhCr4JYTvuzsDNjErPas_RyDi3o"/>
+</div>
+<div class="absolute -bottom-2.5 left-1/2 -translate-x-1/2 z-20">
+<div class="bg-slate-300 text-[#1a1a1a] text-[10px] font-bold px-2.5 py-0.5 rounded-full shadow-lg border border-white/20">2</div>
+</div>
+</div>
+<div class="flex flex-col items-center gap-0.5 w-full">
+<p class="text-xs font-bold truncate w-full text-center text-slate-100">Luz_Star</p>
+<p class="text-[10px] text-slate-400 font-mono tracking-wider">98,240</p>
+</div>
+<!-- Pedestal -->
+<div class="w-full h-16 mt-3 rounded-t-lg bg-gradient-to-b from-slate-700/40 to-transparent border-t border-slate-500/30 flex items-start justify-center pt-2 backdrop-blur-sm">
+<span class="material-symbols-outlined text-slate-400/30 text-2xl">workspace_premium</span>
+</div>
+</div>
+<!-- Rank 1 (Gold) - Main Focus -->
+<div class="flex flex-col items-center w-[36%] -mb-4 z-10 relative">
+<!-- Crown Icon -->
+<span class="material-symbols-outlined text-[#FFD700] text-3xl mb-1 drop-shadow-[0_0_8px_rgba(255,215,0,0.6)] animate-pulse">crown</span>
+<div class="relative mb-3">
+<!-- Abstract Wings Effect -->
+<div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[220%] h-[140%] wing-shape -z-10 opacity-80"></div>
+<div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[110%] h-[110%] rounded-full border border-[#FFD700]/30 animate-ping"></div>
+<div class="size-24 rounded-full border-4 border-[#FFD700] shadow-gold p-1 bg-[#1a1a1a] relative z-10">
+<img alt="Rank 1 Avatar" class="w-full h-full object-cover rounded-full" data-alt="Portrait of gold rank contributor" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBg4dZx_EXszXFv6Z0JDyRkzDy-v-c54M-yfKTI-d-u2WVWUDZ7cdMZco5GLaL01QOH1WrlCJGhf8120PcuJxALo79ayPWE-rBnQnQs_7Lq9mTo8gTrdjGBLjgKOHTRiiiJG0zZ_ovAmg_V1-K-2mz4pljxG0W8DtLJORTj-Jk479tq0TxDqgqPrrz3HprPgZnvZ34KrOIgmO3JO1wfURrKBLYYkTVzxpTxcNHYYO6l8MY6t6mNhQmqIZGCG65gSfZyHPN_KpLNerg"/>
+</div>
+<div class="absolute -bottom-3.5 left-1/2 -translate-x-1/2 z-20">
+<div class="bg-gradient-to-r from-[#FFD700] to-[#FFA500] text-[#1a1a1a] text-xs font-bold px-3 py-0.5 rounded-full shadow-lg border border-white/30 flex items-center gap-1">
+<span class="material-symbols-outlined text-[10px]">star</span>1
+                            </div>
+</div>
+</div>
+<div class="flex flex-col items-center gap-0.5 w-full mt-1">
+<p class="text-sm font-bold text-[#FFD700] truncate w-full text-center drop-shadow-sm">TurboJavi</p>
+<p class="text-xs text-white/90 font-mono tracking-wider font-bold">150,500</p>
+</div>
+<!-- Pedestal -->
+<div class="w-full h-24 mt-3 rounded-t-2xl bg-gradient-to-b from-[#FFD700]/20 to-transparent border-t border-[#FFD700]/40 flex items-start justify-center pt-3 backdrop-blur-sm relative overflow-hidden">
+<div class="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAiIGhlaWdodD0iMjAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PGNpcmNsZSBjeD0iMSIgY3k9IjEiIHI9IjEiIGZpbGw9InJnYmEoMjU1LDIxNSwwLDAuMSkiLz48L3N2Zz4=')] opacity-50"></div>
+<span class="material-symbols-outlined text-[#FFD700]/30 text-4xl">trophy</span>
+</div>
+</div>
+<!-- Rank 3 (Bronze) -->
+<div class="flex flex-col items-center w-[30%] relative">
+<div class="relative mb-2">
+<div class="size-16 rounded-full border-[3px] border-[#CD7F32] shadow-bronze p-0.5 bg-[#1a1a1a] z-10 relative">
+<img alt="Rank 3 Avatar" class="w-full h-full object-cover rounded-full" data-alt="Portrait of bronze rank contributor" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCxxSXm4nU0Q7D8wnNLMWXX3M0WmjZkv9udkLzbFRrQ6vlH1EdiR-82GHjskbeChcjJkvnmmtybNI27UgMwMZ0Tz4HmlSVfcw9pQxERyC_DAPgeLRFHdiA2_j38xXEzp7Rc0W3SAXc3vYlIuxg2nbtXI4bcof5CU3B32TKSJ_UjFnXleRyu2DOBl89fq7qjg2tZzfhwupeAj6lJi5Dq8vV91hV-b1nAVAdIb08cAubfDdrmqmGSCrsDkM1oQZu4DYV586dWOTqQm7s"/>
+</div>
+<div class="absolute -bottom-2.5 left-1/2 -translate-x-1/2 z-20">
+<div class="bg-[#CD7F32] text-white text-[10px] font-bold px-2.5 py-0.5 rounded-full shadow-lg border border-white/20">3</div>
+</div>
+</div>
+<div class="flex flex-col items-center gap-0.5 w-full">
+<p class="text-xs font-bold truncate w-full text-center text-[#e6bba1]">Marco_P</p>
+<p class="text-[10px] text-slate-400 font-mono tracking-wider">85,120</p>
+</div>
+<!-- Pedestal -->
+<div class="w-full h-12 mt-3 rounded-t-lg bg-gradient-to-b from-orange-900/40 to-transparent border-t border-orange-700/30 flex items-start justify-center pt-2 backdrop-blur-sm">
+<span class="material-symbols-outlined text-orange-700/30 text-2xl">military_tech</span>
+</div>
+</div>
+</div>
+<!-- List Section (Ranks 4-50) -->
+<div class="relative px-4 space-y-3 z-10">
+<!-- Rank 4 -->
+<div class="glass-panel rounded-full p-2 pr-4 flex items-center gap-3 hover:bg-white/5 transition-colors group">
+<div class="w-8 flex justify-center">
+<span class="text-white/60 font-bold text-sm font-mono group-hover:text-primary transition-colors">04</span>
+</div>
+<div class="relative">
+<img alt="Diego_99" class="size-11 rounded-full border border-white/10 object-cover" data-alt="Avatar of contributor 4" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDVqPZJ3UASlPgHj0IgXEhhjyJK9255ABR-Cc3cxoFUt66533sXCuXHbChQLNOV9pf6EVSUNhIXdRIgbRLo7N-htmKKPvQr_kZzAv_paaRfhxT2cmyeNclmp02Tvkx2jMYogOvzZskgigpRTp5-6PWrv4J3_kl48go5ej_R34tmTlYt6NIf_-SdTG3lgLIuVlW3qJNjaz7DfWj_TZuwRt733K5EopWriT_nqx52A651hJymEyvOU1hse_WqyqdH6rNsPbBaBs4IsyU"/>
+<div class="absolute -bottom-1 -right-1 bg-black rounded-full border border-gray-700 p-0.5">
+<span class="material-symbols-outlined text-[10px] text-primary">bolt</span>
+</div>
+</div>
+<div class="flex-1 min-w-0 flex flex-col justify-center">
+<div class="flex items-center gap-2">
+<p class="text-sm font-bold text-white truncate">Diego_99</p>
+</div>
+<div class="flex items-center gap-1.5 mt-0.5">
+<span class="bg-primary/20 text-primary text-[9px] px-1.5 py-px rounded-sm font-bold tracking-wide uppercase border border-primary/20">Lvl 45</span>
+</div>
+</div>
+<div class="flex flex-col items-end justify-center">
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-accent-orange text-sm fill-current">monetization_on</span>
+<span class="text-white font-mono text-sm font-bold">54.2k</span>
+</div>
+</div>
+</div>
+<!-- Rank 5 -->
+<div class="glass-panel rounded-full p-2 pr-4 flex items-center gap-3 hover:bg-white/5 transition-colors group">
+<div class="w-8 flex justify-center">
+<span class="text-white/60 font-bold text-sm font-mono group-hover:text-primary transition-colors">05</span>
+</div>
+<div class="relative">
+<img alt="Sofi_Dance" class="size-11 rounded-full border border-white/10 object-cover" data-alt="Avatar of contributor 5" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAlswA8kT6q91sY7PcD5Rw49ZOPq_8TxNbijBOYs0Yhli-58y0tyQLIc0bp5qUd8BZngNtMW8xN5qrEK02j_0LqlObBp_-eyZR0jC9qyht7prlKFpyjMn0YODw3u5AHUIPw1qkr5zfywmjKuDVgJLsPl_y1MSTIJVyxLzXie-SA8B4ogjLeLHmARr9GEMvUlVIEvchguEOZRIv7VcQ-Crg6EAh3ClzbGNpLs1xzY79x76a_zEEua388T0E17oU2MeW43CvQblUD2Bk"/>
+</div>
+<div class="flex-1 min-w-0 flex flex-col justify-center">
+<div class="flex items-center gap-2">
+<p class="text-sm font-bold text-white truncate">Sofi_Dance</p>
+</div>
+<div class="flex items-center gap-1.5 mt-0.5">
+<span class="bg-primary/20 text-primary text-[9px] px-1.5 py-px rounded-sm font-bold tracking-wide uppercase border border-primary/20">Lvl 32</span>
+</div>
+</div>
+<div class="flex flex-col items-end justify-center">
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-accent-orange text-sm fill-current">monetization_on</span>
+<span class="text-white font-mono text-sm font-bold">42.1k</span>
+</div>
+</div>
+</div>
+<!-- Rank 6 -->
+<div class="glass-panel rounded-full p-2 pr-4 flex items-center gap-3 hover:bg-white/5 transition-colors group">
+<div class="w-8 flex justify-center">
+<span class="text-white/60 font-bold text-sm font-mono group-hover:text-primary transition-colors">06</span>
+</div>
+<div class="relative">
+<img alt="Gamer_X" class="size-11 rounded-full border border-white/10 object-cover" data-alt="Avatar of contributor 6" src="https://lh3.googleusercontent.com/aida-public/AB6AXuByXnZef-2TAYsnZCk3G2hONfvdVx-SkegLQ_3k5GG94J8_QQYynht-7x3TFJj48rfdzwTj9L4bGk6KvriuYG3-HHn8AYuxO8K9aq3seB_wfMVqZ8Fta23XedEQkEiK6gAIOwhVy_4BjEiwWvU7IssmKMF5a7AEVp1U7Eke-CY2nDsR39tJ1HLlRWstRXMBJHZ1Ss2Fy3nV-fXmzUKqRMYLMY1mGuZkygMahCBiabzamMBUOzHN6m5M7ur4uqpdbbrIeSLiF0xwfME"/>
+</div>
+<div class="flex-1 min-w-0 flex flex-col justify-center">
+<div class="flex items-center gap-2">
+<p class="text-sm font-bold text-white truncate">Gamer_X</p>
+</div>
+<div class="flex items-center gap-1.5 mt-0.5">
+<span class="bg-primary/20 text-primary text-[9px] px-1.5 py-px rounded-sm font-bold tracking-wide uppercase border border-primary/20">Lvl 88</span>
+</div>
+</div>
+<div class="flex flex-col items-end justify-center">
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-accent-orange text-sm fill-current">monetization_on</span>
+<span class="text-white font-mono text-sm font-bold">38.9k</span>
+</div>
+</div>
+</div>
+<!-- Rank 7 -->
+<div class="glass-panel rounded-full p-2 pr-4 flex items-center gap-3 hover:bg-white/5 transition-colors group">
+<div class="w-8 flex justify-center">
+<span class="text-white/60 font-bold text-sm font-mono group-hover:text-primary transition-colors">07</span>
+</div>
+<div class="relative">
+<img alt="Luna_Blue" class="size-11 rounded-full border border-white/10 object-cover" data-alt="Avatar of contributor 7" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCvjF7e1Mbviw9MzgwD-FT5xOFRsepBeuLQI5BLg4SOhDLnUvvzFoDmk9Edi9-63piTBAmYJ81r0YbstZVS5efNWUkkNJXt4i-1s-N9hNapvFPb2FdHWqcaT1rYVMVHsu9x3viLPfGJqArggSipgPeJaB5dHz-i7hmetr-tYC4BLzLKi0ZlfxD9hQHxF_Fgb5BX40bSL6MAwF0-aqkGxiIslfIQk2ZESsQoAZplANnhpQPyIIaM-EeteeCfdBrXAFGTBjY8QXeh8Oo"/>
+</div>
+<div class="flex-1 min-w-0 flex flex-col justify-center">
+<div class="flex items-center gap-2">
+<p class="text-sm font-bold text-white truncate">Luna_Blue</p>
+</div>
+<div class="flex items-center gap-1.5 mt-0.5">
+<span class="bg-primary/20 text-primary text-[9px] px-1.5 py-px rounded-sm font-bold tracking-wide uppercase border border-primary/20">Lvl 21</span>
+</div>
+</div>
+<div class="flex flex-col items-end justify-center">
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-accent-orange text-sm fill-current">monetization_on</span>
+<span class="text-white font-mono text-sm font-bold">31.5k</span>
+</div>
+</div>
+</div>
+<!-- Rank 8 -->
+<div class="glass-panel rounded-full p-2 pr-4 flex items-center gap-3 hover:bg-white/5 transition-colors group opacity-80">
+<div class="w-8 flex justify-center">
+<span class="text-white/60 font-bold text-sm font-mono group-hover:text-primary transition-colors">08</span>
+</div>
+<div class="relative">
+<img alt="Rico_Suave" class="size-11 rounded-full border border-white/10 object-cover" data-alt="Avatar of contributor 8" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCVhW1ShmlX2XiUALZq0gzIMCmZrUFDvXi7FvqCjKRxpm1NRoDwhYDL9Vs7v2BKqOU4DZNG24616lb8eLAMDe9gjXfu3EWS78Jv21CNW9nDpd4wqMO6PbfgvWa_EydfhML8oMly2kgeCP4-lU0xBGqbnP59WPo0CvbHPHNgb0QFxGoRTi_vsma44MYY3_HTfTKa_94mG1AficCXKQLY7WxuOok_NyvOwNM15kNJBmz6Lr6nQs3dXt735VoqtakYwnutXt0XzKtP-1k"/>
+</div>
+<div class="flex-1 min-w-0 flex flex-col justify-center">
+<div class="flex items-center gap-2">
+<p class="text-sm font-bold text-white truncate">Rico_Suave</p>
+</div>
+<div class="flex items-center gap-1.5 mt-0.5">
+<span class="bg-primary/20 text-primary text-[9px] px-1.5 py-px rounded-sm font-bold tracking-wide uppercase border border-primary/20">Lvl 12</span>
+</div>
+</div>
+<div class="flex flex-col items-end justify-center">
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-accent-orange text-sm fill-current">monetization_on</span>
+<span class="text-white font-mono text-sm font-bold">29.1k</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Sticky Footer CTA -->
+<div class="absolute bottom-0 left-0 w-full p-6 pb-8 bg-gradient-to-t from-[#1a1a1a] via-[#1a1a1a] to-transparent z-50 pointer-events-none flex justify-center">
+<button class="pointer-events-auto w-full max-w-sm bg-gradient-to-r from-primary to-accent-orange text-white font-bold text-lg py-4 rounded-full shadow-[0_0_30px_rgba(153,71,230,0.4)] border border-white/20 flex items-center justify-center gap-3 transform active:scale-95 transition-all group overflow-hidden relative">
+<div class="absolute inset-0 bg-white/20 translate-y-full group-hover:translate-y-0 transition-transform duration-300 rounded-full"></div>
+<span class="material-symbols-outlined animate-bounce">card_giftcard</span>
+<span class="relative z-10">Send Gift</span>
+</button>
+</div>
+</div>
+</body></html>

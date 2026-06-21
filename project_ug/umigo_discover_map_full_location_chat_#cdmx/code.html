@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>CDMX Global Vibe Chat</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#f91fe7",
+                        "accent-orange": "#FF6B00",
+                        "background-light": "#f9f9fa",
+                        "background-dark": "#131315",
+                        "surface-dark": "#1E1E24",
+                        "surface-highlight": "#2A2A35",
+                    },
+                    fontFamily: {
+                        "display": ["Space Grotesk", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "1rem", 
+                        "lg": "2rem", 
+                        "xl": "3rem", 
+                        "full": "9999px"
+                    },
+                    boxShadow: {
+                        'neon-purple': '0 0 15px -3px rgba(249, 31, 231, 0.4)',
+                        'neon-orange': '0 0 15px -3px rgba(255, 107, 0, 0.3)',
+                    }
+                },
+            },
+        }
+    </script>
+<style>.no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display antialiased overflow-hidden">
+<div class="relative flex h-screen w-full flex-col overflow-hidden max-w-md mx-auto shadow-2xl bg-background-dark">
+<header class="flex-none p-4 pb-0 z-20">
+<div class="flex items-center justify-between mb-4">
+<div class="flex items-center gap-3">
+<button class="flex items-center justify-center w-8 h-8 rounded-full bg-surface-dark border border-white/10 hover:bg-surface-highlight transition-colors">
+<span class="material-symbols-outlined text-white text-lg">arrow_back</span>
+</button>
+<h2 class="text-white text-xl font-bold tracking-tight uppercase glow-text">CDMX LIVE <span class="text-red-500 animate-pulse">🔴</span></h2>
+</div>
+<div class="flex items-center gap-1.5 bg-surface-dark px-3 py-1 rounded-full border border-white/10">
+<span class="material-symbols-outlined text-primary text-[16px]">group</span>
+<p class="text-gray-300 text-sm font-bold tracking-wide">12.4k</p>
+</div>
+</div>
+<div class="bg-surface-dark rounded-full p-1 border border-white/5 flex items-center gap-3 relative overflow-hidden mb-4">
+<div class="absolute inset-0 bg-gradient-to-r from-transparent via-white/5 to-transparent skew-x-12 opacity-20"></div>
+<span class="pl-3 text-lg relative z-10">😴</span>
+<div class="flex-1 h-3 bg-black/50 rounded-full overflow-hidden relative">
+<div class="absolute inset-y-0 left-0 bg-gradient-to-r from-purple-900 via-primary to-accent-orange rounded-full" style="width: 78%;"></div>
+<div class="absolute top-0 bottom-0 w-[2px] bg-white mix-blend-overlay blur-[1px]" style="left: 78%"></div>
+</div>
+<div class="flex items-center gap-1 pr-3 relative z-10">
+<span class="text-white text-xs font-bold">78%</span>
+<span class="text-lg">🔥</span>
+</div>
+</div>
+<div class="flex gap-2 overflow-x-auto no-scrollbar pb-2 mask-linear-fade">
+<button class="flex shrink-0 items-center justify-center rounded-full border border-primary/40 bg-primary/10 px-4 py-1.5 backdrop-blur-sm active:scale-95 transition-transform">
+<p class="text-primary text-sm font-bold tracking-wide">#TacoFest</p>
+</button>
+<button class="flex shrink-0 items-center justify-center rounded-full border border-accent-orange/40 bg-accent-orange/10 px-4 py-1.5 backdrop-blur-sm active:scale-95 transition-transform">
+<p class="text-accent-orange text-sm font-bold tracking-wide">#LuchaLibre</p>
+</button>
+<button class="flex shrink-0 items-center justify-center rounded-full border border-white/10 bg-surface-dark px-4 py-1.5 active:scale-95 transition-transform">
+<p class="text-gray-300 text-sm font-medium tracking-wide">#PolancoVibes</p>
+</button>
+<button class="flex shrink-0 items-center justify-center rounded-full border border-white/10 bg-surface-dark px-4 py-1.5 active:scale-95 transition-transform">
+<p class="text-gray-300 text-sm font-medium tracking-wide">#RainAlert</p>
+</button>
+<button class="flex shrink-0 items-center justify-center rounded-full border border-white/10 bg-surface-dark px-4 py-1.5 active:scale-95 transition-transform">
+<p class="text-gray-300 text-sm font-medium tracking-wide">#MetroCDMX</p>
+</button>
+</div>
+</header>
+<main class="flex-1 overflow-y-auto no-scrollbar p-4 space-y-6 relative z-10 pb-32">
+<div class="fixed top-[180px] left-0 w-full h-8 bg-gradient-to-b from-background-dark to-transparent pointer-events-none z-20"></div>
+<div class="relative w-full mb-8 mt-2 z-10">
+<div class="absolute inset-x-5 -top-3 h-full bg-surface-highlight/40 rounded-2xl border border-white/5 scale-[0.9] origin-bottom shadow-lg"></div>
+<div class="absolute inset-x-2.5 -top-1.5 h-full bg-surface-highlight/70 rounded-2xl border border-white/5 scale-[0.95] origin-bottom shadow-lg"></div>
+<div class="relative group">
+<div class="absolute -inset-0.5 bg-gradient-to-r from-primary via-purple-600 to-accent-orange rounded-2xl blur opacity-30 group-hover:opacity-50 transition duration-500"></div>
+<div class="relative bg-surface-dark/95 backdrop-blur-xl border border-white/10 rounded-2xl p-4 shadow-neon-purple">
+<div class="flex items-start justify-between mb-3">
+<div class="flex items-center gap-3">
+<div class="relative">
+<div class="w-10 h-10 rounded-full bg-cover bg-center border border-white/20" data-alt="Portrait of a user with neon lighting" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAb1erVO_FLb4XybunJ-zfBiFDCseOAJ15mkTWnv1SrzAO-jLFcxy9-dj6MwJAIiDmjI0PaF54J_6lldlLhw0RbhpAsBrD3xBAisRMgOJa7dYnenQyuRg-ZDMN24wM0CUlv5VAHNUkSxFCEe9aM535V9zcLlk5YI1ZoazYkIpMn48oD4UToTf2LuajGBirMaOqAdgmqiRQsSh1Xtw6tFRU0cSP5VamX3bPtKgOc-PqLmVkc0ESTJADyP0gstmKRv3RY6hyL5y00qFU');"></div>
+<div class="absolute -bottom-1 -right-1 bg-gradient-to-r from-yellow-400 to-yellow-600 text-[10px] font-bold text-black px-1.5 py-0.5 rounded-full border border-background-dark">
+                                Lvl 55
+                            </div>
+</div>
+<div>
+<div class="flex items-center gap-1.5">
+<p class="text-white font-bold text-sm">Diego_Rides</p>
+<span class="material-symbols-outlined text-primary text-[14px]">verified</span>
+</div>
+<p class="text-gray-400 text-xs">2 mins ago</p>
+</div>
+</div>
+<button class="flex items-center gap-2 pl-2.5 pr-1.5 py-1 bg-white/5 hover:bg-white/10 border border-white/10 rounded-full backdrop-blur-sm transition-colors group/btn">
+<span class="text-xs font-bold text-white">1/3</span>
+<span class="text-[10px] font-medium text-gray-400 group-hover/btn:text-white transition-colors border-l border-white/10 pl-2 ml-1">See all</span>
+<span class="material-symbols-outlined text-gray-400 text-sm group-hover/btn:text-white transition-colors">chevron_right</span>
+</button>
+</div>
+<div class="rounded-xl overflow-hidden mb-3 h-32 w-full relative group/media cursor-pointer">
+<div class="absolute inset-0 bg-black/10 group-hover/media:bg-transparent transition-all z-10"></div>
+<div class="w-full h-full bg-cover bg-center transform group-hover/media:scale-105 transition-transform duration-700" data-alt="Cyberpunk style night street with neon lights" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuATU_x_NTJJx3KxWVpo7dgSo9yZqIDZN74rZvUHkKNw7uYxMU1AR-qFXovwmxUYGgNWwAeXClqTC_NkPrOt8UfeGY0uRF1ek7UNQVnUW9ww13WMLvX3U_KfcT5twvzMA7HJk_kCQEr5MUW4SCcf3pc9DjwjJ__b00MBnHgqktrr-4bHNI_mo_yyUc7OAapmnPJWweAGNRE3y8AQQghFOpB0XSPiICy-mp7oKSRExxI927IzLGaxiS4McrdMl7Y3Ifeu2CFpljd2cYc');"></div>
+<div class="absolute bottom-2 right-2 z-20 bg-black/60 backdrop-blur-md px-2 py-1 rounded-lg border border-white/10 text-white text-[10px] font-bold flex items-center gap-1 shadow-lg">
+<span class="material-symbols-outlined text-[12px] text-accent-orange">location_on</span> Angel de la Independencia
+                    </div>
+</div>
+<p class="text-white text-[15px] font-medium leading-snug tracking-wide">
+                    Flash mob at Angel de la Independencia in 20 mins! 🚲⚡️ Bring your lights!
+                </p>
+</div>
+</div>
+</div>
+<div class="space-y-4">
+<div class="flex items-end gap-3 group">
+<div class="relative shrink-0">
+<div class="w-10 h-10 rounded-full bg-gray-700 bg-cover bg-center" data-alt="User avatar smiling" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCLb8KqkjEk2MXNGpCkuPaMypBhOK1Vl-zXMabnsLib-tfRCKwcQgkLGhZnHNQ8YotfrGnn8CgllfYpETVVKYcD46mj0IzCPd2IWGZ6eurow7uZPyBW1-QOzgzCq-9btbbFLhT2Gxfv6jtWf_TW8TiPm1dk3NkPgYc-aQculLeMefr1YPNaAH9auJedVRjkt5x3-Bob4zK_AM5g-J_RtMMIKudJx-DwLC2GU-1ToB5uzOwxT_0ZMr-2KvWc7MFjZ1-zKd9EGMXMy3c');"></div>
+<div class="absolute -bottom-1 -right-1 bg-gray-600 text-[9px] font-bold text-white px-1.5 py-0.5 rounded-full border border-background-dark">Lvl 12</div>
+</div>
+<div class="flex flex-col gap-1 max-w-[80%]">
+<p class="text-gray-400 text-xs pl-4">Sofia_99</p>
+<div class="bg-surface-highlight text-white rounded-[20px] rounded-bl-none px-5 py-3 border border-white/5">
+<p class="text-sm font-normal">Anyone seeing the drone show downtown? It looks insane from here! 👀</p>
+</div>
+</div>
+</div>
+<div class="flex items-end gap-3 justify-end group">
+<div class="flex flex-col gap-1 items-end max-w-[80%]">
+<div class="bg-primary text-white rounded-[20px] rounded-br-none px-5 py-3 shadow-neon-purple">
+<p class="text-sm font-medium">On my way! Traffic is heavy on Reforma though 🚗</p>
+</div>
+</div>
+</div>
+<div class="flex items-end gap-3 group">
+<div class="relative shrink-0">
+<div class="w-10 h-10 rounded-full bg-gray-700 bg-cover bg-center" data-alt="User avatar wearing cap" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBtEOeCm92Gcqi7K49p4zCWyDTPbzPXH3966S8pAw-FtBa4iPJDY5ufaxe1UvQfcv60xi7Bnix98WeA0S8hJUwSB3TVBnNQPJiCSqUhhZEQ7_pOy5K_az3Jpb-T6GWTHOQLh2ewPVrWKwEDGh1qj1p3UPMOUncTrmIahUP75fLk4R-a4qmNGQr5rL8t6IizIHGiIqPwhZPLAOwhDDu0brDJZ9RpeYu-tjMsSrfTWkljypfT3jDFiFn1xY5OA8oQIzvPrmiauydg_zE');"></div>
+<div class="absolute -bottom-1 -right-1 bg-purple-500 text-[9px] font-bold text-white px-1.5 py-0.5 rounded-full border border-background-dark">Lvl 40</div>
+</div>
+<div class="flex flex-col gap-1 max-w-[80%]">
+<p class="text-gray-400 text-xs pl-4">Taco_King_CDMX</p>
+<div class="bg-surface-highlight text-white rounded-[20px] rounded-bl-none p-2 border border-white/5">
+<div class="w-full h-32 rounded-xl bg-cover bg-center mb-2" data-alt="Delicious tacos al pastor on a plate" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuB4IPXcuagymys2oNOH5t1tfA41W2XLDL4Jwf2tI9AxBzYxkHjFuVz8PO8di5ohlt0q_93DSUgCY7-at1SNA-60nmTrRU0MegICzMSCab5PjsxQubXa7hOz-PoyhJ1oRPSKdkX_1s01Wifw8ZEWPaYA-uvB01cV4CHNSotyW0IZ00lQHfhnus48XX4KNoW7hs_-uY_sSMVmPljAa9YetsNBhMXZSucKbWWpVZXqAxZZWXre_Ov5rMG9Alq78YvYLUON8AfZtPl9vD0');"></div>
+<p class="text-sm font-normal px-2 pb-1">Best tacos al pastor here. Come through after the ride! 🌮🔥</p>
+</div>
+</div>
+</div>
+<div class="flex items-end gap-3 group opacity-70">
+<div class="relative shrink-0">
+<div class="w-10 h-10 rounded-full bg-gray-700 bg-cover bg-center" data-alt="User avatar with sunglasses" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDztrG0y-n-kM0NVOd4A00_Ly-AoYJ8-4aMBeBwP2ND0vg_Mw34GZFGxtZXfhbGz-50i5i-q1mmiRNdPqvcIdMbgGAhx2F260sZ1qJ5jMjlLFTXbWjbIlitK_e7gvt5KTk-f_SDrAK8OVEZKSRa02R6Tqk4fQa6f154A8AzlWzrJlSysNYFK7U1hhr3IkCUf1aFvc8_7haSo81LHIe-VV-pv-bHFt932wIv4CMlT_B1bmh9mWaDkhaID1pdfEIA6xLjTgOctWGwe6Q');"></div>
+<div class="absolute -bottom-1 -right-1 bg-bronze-500 bg-[#cd7f32] text-[9px] font-bold text-white px-1.5 py-0.5 rounded-full border border-background-dark">Lvl 3</div>
+</div>
+<div class="flex flex-col gap-1 max-w-[80%]">
+<p class="text-gray-400 text-xs pl-4">Newbie_Juan</p>
+<div class="bg-surface-highlight text-white rounded-[20px] rounded-bl-none px-5 py-3 border border-white/5">
+<p class="text-sm font-normal">Where exactly is the meeting point?</p>
+</div>
+</div>
+</div>
+</div>
+</main>
+<div class="absolute bottom-6 left-0 right-0 px-4 z-50">
+<div class="absolute -top-14 right-4 z-10">
+<button class="flex items-center gap-2 bg-gradient-to-r from-primary to-purple-600 text-white px-4 py-2 rounded-full shadow-neon-purple active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-[20px]">push_pin</span>
+<span class="text-sm font-bold">Pin Shout</span>
+</button>
+</div>
+<div class="flex items-center gap-2 bg-surface-dark/95 backdrop-blur-md border border-white/10 rounded-full p-2 shadow-2xl relative">
+<button class="w-10 h-10 flex items-center justify-center rounded-full bg-surface-highlight hover:bg-gray-700 text-gray-400 transition-colors shrink-0">
+<span class="material-symbols-outlined text-[20px]">sentiment_satisfied</span>
+</button>
+<input class="flex-1 bg-transparent border-none text-white placeholder-gray-500 focus:ring-0 text-sm font-medium px-2 py-2" placeholder="Shout to CDMX..." type="text"/>
+<button class="w-10 h-10 flex items-center justify-center rounded-full bg-surface-highlight hover:bg-gray-700 text-primary transition-colors shrink-0">
+<span class="material-symbols-outlined text-[20px] fill-current">redeem</span>
+</button>
+<button class="relative w-12 h-12 flex items-center justify-center rounded-full bg-accent-orange text-white shrink-0 shadow-neon-orange hover:scale-105 transition-transform group overflow-hidden">
+<div class="absolute inset-0 bg-white/20 translate-y-full group-hover:translate-y-0 transition-transform duration-300 rounded-full"></div>
+<span class="material-symbols-outlined text-[24px]">mic</span>
+</button>
+</div>
+<div class="h-2"></div>
+</div>
+<div class="fixed top-20 right-0 w-64 h-64 bg-primary/10 rounded-full blur-[100px] pointer-events-none"></div>
+<div class="fixed bottom-0 left-0 w-80 h-80 bg-accent-orange/5 rounded-full blur-[100px] pointer-events-none"></div>
+</div>
+</body></html>

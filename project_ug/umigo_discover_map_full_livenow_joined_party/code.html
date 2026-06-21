@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>UmiGo Active Party Room</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Spline+Sans:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Theme Configuration -->
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#51d0fb", // Electric Turquoise
+                        "primary-dark": "#33DAFF",
+                        "secondary": "#E600FF", // Electric Purple
+                        "accent": "#FF9900", // Fiery Orange
+                        "background-light": "#fafafa",
+                        "background-dark": "#121216", // Deep Charcoal
+                        "surface-dark": "#1d1d24",
+                    },
+                    fontFamily: {
+                        "display": ["Spline Sans", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.5rem",
+                        "lg": "0.75rem",
+                        "xl": "1rem",
+                        "2xl": "1.5rem",
+                        "full": "9999px"
+                    },
+                    boxShadow: {
+                        "glow-primary": "0 0 15px rgba(81, 208, 251, 0.3)",
+                        "glow-active": "0 0 20px rgba(230, 0, 255, 0.4)",
+                        "glow-icon": "0 0 8px rgba(255, 255, 255, 0.2)",
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        /* Custom scrollbar hiding */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-dark text-white font-display h-screen w-full flex flex-col overflow-hidden relative selection:bg-primary selection:text-background-dark">
+<!-- Background Ambience -->
+<div class="absolute top-0 left-0 w-full h-full overflow-hidden pointer-events-none z-0">
+<div class="absolute top-[-10%] left-[20%] w-[500px] h-[500px] bg-secondary/10 rounded-full blur-[120px]"></div>
+<div class="absolute bottom-[-10%] right-[-10%] w-[400px] h-[400px] bg-primary/5 rounded-full blur-[100px]"></div>
+</div>
+<!-- Header -->
+<header class="relative z-10 flex items-center justify-between px-5 pt-6 pb-2 w-full shrink-0">
+<div class="w-16 flex justify-start">
+<!-- Empty for balance or could be a back arrow if needed, keeping minimal as per prompt -->
+<button class="text-white/50 hover:text-white transition-colors">
+<span class="material-symbols-outlined text-2xl">expand_more</span>
+</button>
+</div>
+<div class="flex flex-col items-center">
+<h1 class="text-white text-lg font-bold tracking-tight leading-tight flex items-center gap-2">
+                Reggaeton &amp; Chill <span class="text-xl">🎧</span>
+</h1>
+<div class="flex items-center gap-1 mt-0.5">
+<div class="w-1.5 h-1.5 rounded-full bg-green-500 animate-pulse"></div>
+<span class="text-white/50 text-xs font-medium tracking-wide">LIVE</span>
+</div>
+</div>
+<div class="w-16 flex justify-end">
+<button class="bg-white/10 hover:bg-white/20 active:bg-white/10 backdrop-blur-md border border-white/5 text-white/90 text-xs font-bold px-3 py-1.5 rounded-full transition-all">
+                Exit
+            </button>
+</div>
+</header>
+<!-- Main Content Area -->
+<main class="relative z-10 flex-1 flex flex-col w-full overflow-y-auto no-scrollbar pb-32">
+<!-- Speaker Stage -->
+<section class="px-4 py-4 w-full">
+<div class="grid grid-cols-3 gap-y-6 gap-x-2">
+<!-- Speaker 1 (Active) -->
+<div class="flex flex-col items-center group cursor-pointer relative">
+<div class="relative">
+<div class="absolute inset-[-4px] rounded-full bg-gradient-to-tr from-secondary to-accent opacity-100 animate-pulse blur-[2px]"></div>
+<div class="relative w-[72px] h-[72px] rounded-full p-[3px] bg-gradient-to-tr from-secondary to-accent">
+<img alt="Sofia_99 Profile Picture" class="w-full h-full rounded-full object-cover border-2 border-background-dark" data-alt="Portrait of a young woman with curly hair" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDe2pEDtazq1FHZtmJE0QSyZYKRK34oDo6J8cV2aPV4PrlAZ9l2VgizFu4kJornpMLSxalhaRyDrTQ9ncKr1aRrWuHAxDycdnpfx7oD9eGEabXSJjEcSXoJd-54notjoTLBmC1wTXab51vSHQZQoOtqu1japXnRfL2GZIfSYtMBe5bYThu7qEbKH2hGR6v5vGU4IL37h-WTSl4lSYZHICIpgJTgiBoOzQzgbCVmE2i-Gu26DOBthOBghnzKvRL1h5cZhcqoo-oKqRk"/>
+</div>
+<div class="absolute bottom-0 right-0 bg-white text-background-dark rounded-full p-1 border-2 border-background-dark flex items-center justify-center w-6 h-6 shadow-lg z-10">
+<span class="material-symbols-outlined text-[14px] font-bold">mic</span>
+</div>
+</div>
+<span class="mt-2 text-sm font-bold text-white tracking-wide">Sofia_99</span>
+<div class="absolute -top-6 bg-secondary/90 text-white text-[10px] font-bold px-2 py-0.5 rounded-full opacity-0 group-hover:opacity-100 transition-opacity">Host</div>
+</div>
+<!-- Speaker 2 -->
+<div class="flex flex-col items-center group cursor-pointer">
+<div class="relative w-[72px] h-[72px]">
+<div class="w-full h-full rounded-full p-[2px] bg-surface-dark border border-white/10">
+<img alt="DJ_Kev Profile Picture" class="w-full h-full rounded-full object-cover" data-alt="Portrait of a young man with headphones" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBcbretelWrraJXALULq_3vncmkV6KeHUSZZacu1C2LIblAnp21znoGJexQZBrzIp1NgaLz7iqKjdIk6oYrXF9lv8MOKKRWeA7D1rUSSRGOMDiGuDe-4V0lnphqu90he-ps2_f25pTc6G1Pjrw7D2rzxCONV1u0mLRoOJP-IngJ2rqD0pUSvXSfb9EjFKmwB3c_fBS1bl4wACr0NMtOwjt2eOKjBwkgAzhyYG2hUs2moeQPPHLvbvBcxAy4vlEgSbQjFNMvtyxzI98"/>
+</div>
+<div class="absolute bottom-0 right-0 bg-black/60 backdrop-blur-sm text-white rounded-full p-1 border border-white/10 flex items-center justify-center w-6 h-6">
+<span class="material-symbols-outlined text-[14px]">mic_off</span>
+</div>
+</div>
+<span class="mt-2 text-sm font-medium text-white/70">DJ_Kev</span>
+</div>
+<!-- Speaker 3 -->
+<div class="flex flex-col items-center group cursor-pointer">
+<div class="relative w-[72px] h-[72px]">
+<!-- Soft glow for presence -->
+<div class="absolute inset-0 rounded-full bg-primary/20 blur-md scale-90"></div>
+<div class="w-full h-full rounded-full p-[2px] bg-surface-dark border border-primary/30 relative z-10">
+<img alt="MarcoPolo Profile Picture" class="w-full h-full rounded-full object-cover" data-alt="Portrait of a man with sunglasses" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBfiE7KaKrqalQcojGT9k5ZG4Sg5ANQ1OPhfkitgioZBqwF3v61AoY_ku5wW3v4hLVxCt2YlTg0OLjUvH1clGmnXeN2YZ4N0IediMHo904I2zwu98d2HrA48l9lywqVnbbTYBFCrQSP3KPreIBmlHo56U6wj44Da693p8v7JaksW-EGTsy0RNLeh1v7svGOEeCUGYuDcv0mhvaSMBpqpcMguEi77BDpzuyXS2SzZU0tmu6vZJFzhklp19-VYCGu-GTQfi-mRTC5JgY"/>
+</div>
+</div>
+<span class="mt-2 text-sm font-medium text-white/70">MarcoPolo</span>
+</div>
+<!-- Speaker 4 -->
+<div class="flex flex-col items-center group cursor-pointer">
+<div class="relative w-[72px] h-[72px]">
+<div class="w-full h-full rounded-full p-[2px] bg-surface-dark border border-white/10">
+<img alt="Luna_Vibes Profile Picture" class="w-full h-full rounded-full object-cover" data-alt="Portrait of a woman with blue hair" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD4Hje5B_G2JNq_Tz4sc_E9RdIQf2UZH8GdC5nza8aISIrdPdcoCUIXocT6jFZUDSGMLg2EGH05dq4rnQz77vNli5YgnlgzF1vDbkJ1PTQb31BsFxVyFHTrFNAAnQCZUx7dZCFpvrulg85IjPSaiwrfOLKevJz13HIDS5j1BsXy99ggRKKezeO-J0CCByVtMSrQoZ6lRxrjk0NykVr6CQW3-B-YZuBCMyp_wTPns8FJ0FI6uDX89WJVGEF5rQ5SdsD4Lori2oh5MnQ"/>
+</div>
+<div class="absolute bottom-0 right-0 bg-black/60 backdrop-blur-sm text-white rounded-full p-1 border border-white/10 flex items-center justify-center w-6 h-6">
+<span class="material-symbols-outlined text-[14px]">mic_off</span>
+</div>
+</div>
+<span class="mt-2 text-sm font-medium text-white/70">Luna_Vibes</span>
+</div>
+<!-- Speaker 5 (Muted Active) -->
+<div class="flex flex-col items-center group cursor-pointer">
+<div class="relative w-[72px] h-[72px]">
+<div class="w-full h-full rounded-full p-[2px] bg-surface-dark border border-white/10">
+<img alt="DannyG Profile Picture" class="w-full h-full rounded-full object-cover grayscale opacity-70" data-alt="Portrait of a smiling young man" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA58QG147I4GCzx1lAumfAI633ACsodpgU8pl8WMZpPavizl1WL1vDLx8ZlPGw1PAIGyuyJpbBJDpEGcUYf00EBmheD3UGFUn-DH8RpkZwHbG4SXACub13vbVe2lljacSdOZAjTR6_HsM_Onb4U1scncpXg6XUfnYqjzQHsuBo1YwznaMdht-rTCWa-geCH6cv66j_b93ut0_YG3jKDHolRCFZrCPMEGE1HWh0beeh9m4p-PgJgucbPebA191E4ten2cAuoZ52_5Pc"/>
+</div>
+</div>
+<span class="mt-2 text-sm font-medium text-white/50">DannyG</span>
+</div>
+<!-- Empty Slot / Invite -->
+<div class="flex flex-col items-center group cursor-pointer">
+<div class="w-[72px] h-[72px] rounded-full border-2 border-dashed border-white/10 flex items-center justify-center hover:bg-white/5 transition-colors">
+<span class="material-symbols-outlined text-white/30 text-2xl">add</span>
+</div>
+<span class="mt-2 text-sm font-medium text-white/30">Invite</span>
+</div>
+</div>
+</section>
+<!-- Audience Strip -->
+<section class="mt-6 w-full">
+<h3 class="px-6 text-xs font-bold text-white/40 uppercase tracking-widest mb-3">Audience (2.4k)</h3>
+<div class="flex items-center gap-4 px-6 overflow-x-auto no-scrollbar pb-4 mask-fade-right">
+<!-- Listener 1 -->
+<div class="flex-shrink-0 flex flex-col items-center gap-1">
+<div class="w-11 h-11 rounded-full p-[1.5px] bg-gradient-to-b from-white/20 to-transparent">
+<img alt="Audience Member" class="w-full h-full rounded-full object-cover border border-background-dark" data-alt="User avatar 1" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBXaeyfmudkEg-UclTaLtJeI3aaJNbeBiydGSpWy4juavP7i6dNLGoa9x0Syp_wfe95wd8D1VOh8WhbpRUmiu_sfS6mzN1IaO-Z9c64_HejBicfrGUEqZ-rA1CZgwEJSP_CKpKyOTbwy_B3jSHTT1DeqH_WfXhRFpbFo37_dpJbp40gTt3OqEECrXrfeuk9fsgW7EMud9sA756tqufVzHuBQIADdBh_MbFGp2gEkO8IpT6KSKAhsmD8XrmUsoywBeJC8bK5vclvWt4"/>
+</div>
+</div>
+<!-- Listener 2 -->
+<div class="flex-shrink-0 flex flex-col items-center gap-1">
+<div class="w-11 h-11 rounded-full p-[1.5px] bg-gradient-to-b from-white/20 to-transparent">
+<img alt="Audience Member" class="w-full h-full rounded-full object-cover border border-background-dark" data-alt="User avatar 2" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAsJBCiW6dNAwR7EflGTqe_M-SRGPg-97ftQ8FqpNH7rYJMpCTP60TWSaCwfMn6sZCWpImTdLKert8hAr5KCW9F68WvNHFBXCPVOiDvVM6OLpxeFC4pyzJd-PtoLAphrgQB5zFiXYyZFK5fJu7GrxD4JP_9LGu0jE9I19c7Cg2CuIf5ado6LOVnyfp_POg6ThKoI3TC30ZW4fnnGZ4XcB7vpxk6CWEEVEaPlN2qHx27lzMe8B8Qb6gpfQlm4HZRgZrnerIUpFt9sg0"/>
+</div>
+</div>
+<!-- Listener 3 -->
+<div class="flex-shrink-0 flex flex-col items-center gap-1">
+<div class="w-11 h-11 rounded-full p-[1.5px] bg-gradient-to-b from-white/20 to-transparent">
+<img alt="Audience Member" class="w-full h-full rounded-full object-cover border border-background-dark" data-alt="User avatar 3" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBCfY4KLLgSEpfxwRoGBQvbDbH1b0kHYU_ckzq5blhwCOgAXJ-fmynTcZOMsGEdOZwHuu5U6ls8onluh3JxvZOUpModafHd7jIQuE7cebdxpGI0vfWOVOD2n1TVpuWL1iWiP0kZRa0DZiy85Q2ZUaAXsi7FOQAqGs00-2w_Mm4NDkE8M_OK7z27-pECH4sMiW5bHpRxwnB7iuwoDw1NUNiL0jacegUwor_vuW_L-KIEP55de6BxIcQgF6sRBmU_2tvGjiFz9w-mwZc"/>
+</div>
+</div>
+<!-- Listener 4 -->
+<div class="flex-shrink-0 flex flex-col items-center gap-1">
+<div class="w-11 h-11 rounded-full p-[1.5px] bg-gradient-to-b from-primary/50 to-transparent">
+<img alt="Audience Member" class="w-full h-full rounded-full object-cover border border-background-dark" data-alt="User avatar 4" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAACmzq1SQXGQvTye9Q0EbHqWnc7xEBa6b1WY38f6SiGavrOZ39kyGIWXsgV7c2ySiMM7aEqR1TJ9dOHbBhyGne3aqoJyvkUoqkC66yhmiN94Ly3gDCFq9Q8wT-JDlXPNLFNgqHasgz3imN2rKeUEPZdgNciOSCw7ZSPF6ubi54eAbhuZ1rWf4eTOwUjePh82xOVW_lwTDoR23bR1BEpq439grClqM3lfmqeYT7R9h_IRO3vn2BEc-kWBlwSEw_Zv3efjSB-KdQeSw"/>
+</div>
+</div>
+<!-- Listener 5 -->
+<div class="flex-shrink-0 flex flex-col items-center gap-1">
+<div class="w-11 h-11 rounded-full p-[1.5px] bg-gradient-to-b from-white/20 to-transparent">
+<img alt="Audience Member" class="w-full h-full rounded-full object-cover border border-background-dark" data-alt="User avatar 5" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAmvA3ohv5QVweAt_0i9_Ac5hGNvYaNtQGxmRRygOphEiDLGomsFvqJ8D7nZ3P4rGddczql0L8IMwp6EuHEitSDQ2X2qGQz0W8zTC9aG4a-Gm8m2FW8j1piWyssde32-upkQySMw7d36a3vvXLYA3U7O9SgLLxOp_V2VChYSmCyiDXmvoCeqif-eHxGPkHIdMgwJEBvXp_GwqVQhgG3uMn-kwdVCA4C7dW0wZGBevenOVc809aqtB9b5Y0KunEVa2m8LYkTip9UNd0"/>
+</div>
+</div>
+<!-- Listener 6 -->
+<div class="flex-shrink-0 flex flex-col items-center gap-1">
+<div class="w-11 h-11 rounded-full p-[1.5px] bg-gradient-to-b from-white/20 to-transparent">
+<img alt="Audience Member" class="w-full h-full rounded-full object-cover border border-background-dark" data-alt="User avatar 6" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD0U-J-WdfLog5QKngfYNUrPnuqdnQimKsGzoE55ZfGQvb1uKsP8oTJSSQQ9-PSXmsAMdgcy5mWauOPTJosIHaoeDwRkafMi5fTWhGPl9C2Tc9wq8W9VPKDwmtL7jj9L2PbB_mSncqvvo5Hp0aiNtESuCK_ZrqnnZAOlLKXNWVTq80G_J2jeJBc0s0DyeSOUkdF9nDcOWEFDEow58xXOaZ5fIeLVBr8Al5Ya4V_ZnbIDMxRsPQU4HFAc7QZN7TbChk6IEEPrdshTzk"/>
+</div>
+</div>
+<!-- Listener 7 -->
+<div class="flex-shrink-0 flex flex-col items-center gap-1">
+<div class="w-11 h-11 rounded-full p-[1.5px] bg-gradient-to-b from-white/20 to-transparent">
+<img alt="Audience Member" class="w-full h-full rounded-full object-cover border border-background-dark" data-alt="User avatar 7" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCsW2agF9OCv74PwnSSA0zBLu7c0gVfAPrwHi4UbvKp8xMdPD65TL_6ruPJp15YCfcTUGu7IVbtTKR-Whvk5hb2mLHitfG8Zf2wsO4BFjrL0pgY0jhRtrTqbH9QfPH3Y_AryneTLBeJSyKOfbdd6zrl9p_LL_rIDbtXhf4_bImkPQzhG-_IAwVu4DD2GrgaRilVmDVXfeNVUUhguaVfedkqIRXwbcc4KJPALZdVLhpZB8SjcKkExKY7d2oDns2x5Ijs6b1XdkjBhnk"/>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- UI Overlay Layers (Chat, Reactions) -->
+<!-- Chat Overlay -->
+<div class="absolute bottom-[90px] left-0 w-full px-4 z-20 pointer-events-none flex flex-col justify-end h-48 bg-gradient-to-t from-background-dark via-background-dark/50 to-transparent">
+<div class="w-full max-w-[85%] space-y-2.5 pb-2">
+<!-- Message 1 -->
+<div class="flex items-start gap-2 opacity-60">
+<div class="bg-black/40 backdrop-blur-md rounded-2xl rounded-tl-sm px-3 py-2 border border-white/5 inline-block">
+<p class="text-[13px] text-white leading-snug"><span class="font-bold text-primary mr-1">Leo:</span>Leo joined the room.</p>
+</div>
+</div>
+<!-- Message 2 -->
+<div class="flex items-start gap-2">
+<img alt="User" class="w-6 h-6 rounded-full border border-white/10" data-alt="Small avatar of chatter" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAbWv8gmPXY7zTvk8cNUQrRw2EVQhCyofi8fu7oK4pNLT8_BzNn5FbEMS1wl8I-TkZF__-hnzXUz1HfgTC0kJtpz-eC59ulckZS2u2NSpIiuOdRHK-bXYtwt7CIzil0mzNAkpi-stuEQiwdTTjicjqa2yKHZM5oka2of2CcpvB_VimB3Vzu2GHI-i6dfaIyvtU9kEd0R54qpUCdwi9BbFmWE3GOqi38LPeWaO-jmEFdkovK_AdZsN2Vy29HlwAEIpCI_CeX6xFxlrc"/>
+<div class="bg-black/60 backdrop-blur-md rounded-2xl rounded-tl-sm px-3 py-2 border border-white/10 inline-block shadow-lg">
+<p class="text-[13px] text-white font-medium leading-snug"><span class="font-bold text-secondary mr-1">Maria:</span>Play that Bad Bunny track! 🔥</p>
+</div>
+</div>
+<!-- Message 3 -->
+<div class="flex items-start gap-2">
+<img alt="User" class="w-6 h-6 rounded-full border border-white/10" data-alt="Small avatar of chatter" src="https://lh3.googleusercontent.com/aida-public/AB6AXuClGwMTjE0lJyZ4G8JhfRtVjAE31T4I91BxjYyLuukdhZOzeSlZBtGdhDdUo3n_M5z4HTfswzZ-4kH0lNNaFUTajkoXM7saWsccLGJAlfs9Xx5RxVWvA-Ycx4H51xvRpKMcXkHMZHQSLz4EPI4citfIdQGI5-6W-YGDMq_3X-mLnigx5V50HH8egQ1zFvQBzvSY9YJhs7aEu_-3x5pcL2B5VR0I4fOeiDHDFWxigUW1BShjoZNuunRkkVes2VJyQiAzBMINbM18Efg"/>
+<div class="bg-black/60 backdrop-blur-md rounded-2xl rounded-tl-sm px-3 py-2 border border-white/10 inline-block shadow-lg">
+<p class="text-[13px] text-white font-medium leading-snug"><span class="font-bold text-accent mr-1">Javi:</span>This beat is sickkkk 🎧</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Floating Reactions (Visual Simulation) -->
+<div class="absolute bottom-[100px] right-4 w-12 h-64 z-20 pointer-events-none overflow-hidden">
+<!-- Heart floating up -->
+<div class="absolute bottom-10 right-2 text-2xl filter drop-shadow-md opacity-80" style="transform: translateY(-40px) scale(1.2) rotate(-10deg);">❤️</div>
+<!-- Fire floating up higher -->
+<div class="absolute bottom-24 right-4 text-3xl filter drop-shadow-md opacity-60" style="transform: translateY(-80px) scale(0.9) rotate(15deg);">🔥</div>
+<!-- 100 floating up -->
+<div class="absolute bottom-40 right-1 text-xl filter drop-shadow-md opacity-40" style="transform: translateY(-120px) scale(0.8);">💯</div>
+</div>
+<!-- Bottom Control Dock -->
+<footer class="absolute bottom-0 w-full z-30">
+<!-- Gradient Border Top -->
+<div class="h-[1px] w-full bg-gradient-to-r from-transparent via-white/10 to-transparent"></div>
+<div class="bg-[#121216]/80 backdrop-blur-xl w-full px-5 py-3 pb-6 flex items-center justify-between">
+<!-- Left Actions -->
+<div class="flex items-center gap-4">
+<!-- Games -->
+<button class="group flex flex-col items-center gap-1 text-white/60 hover:text-white transition-colors">
+<div class="p-2 rounded-full hover:bg-white/5 transition-colors">
+<span class="material-symbols-outlined text-[26px] group-hover:text-primary transition-colors">sports_esports</span>
+</div>
+</button>
+<!-- Gift -->
+<button class="group flex flex-col items-center gap-1 text-white/60 hover:text-white transition-colors">
+<div class="p-2 rounded-full hover:bg-white/5 transition-colors">
+<span class="material-symbols-outlined text-[26px] group-hover:text-accent transition-colors">card_giftcard</span>
+</div>
+</button>
+</div>
+<!-- Center Mic (Hero Button) -->
+<div class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2">
+<button class="relative group">
+<div class="absolute inset-0 bg-gradient-to-br from-secondary to-accent rounded-full blur-md opacity-70 group-hover:opacity-100 transition-opacity duration-300"></div>
+<div class="relative w-[60px] h-[60px] rounded-full bg-gradient-to-br from-secondary to-accent flex items-center justify-center shadow-2xl border border-white/20 transform group-active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-white text-[28px] drop-shadow-md">mic</span>
+</div>
+</button>
+</div>
+<!-- Right Actions -->
+<div class="flex items-center gap-3">
+<!-- Reactions Trigger -->
+<button class="p-2 rounded-full text-white/60 hover:text-white hover:bg-white/5 transition-colors">
+<span class="material-symbols-outlined text-[26px]">add_reaction</span>
+</button>
+<!-- Raised Hand CTA -->
+<button class="bg-primary hover:bg-primary-dark active:scale-95 text-background-dark font-bold text-sm px-4 py-2.5 rounded-full flex items-center gap-2 shadow-glow-primary transition-all">
+<span class="material-symbols-outlined text-[18px] font-bold">back_hand</span>
+<span class="hidden sm:inline">Request</span>
+</button>
+</div>
+</div>
+</footer>
+</body></html>

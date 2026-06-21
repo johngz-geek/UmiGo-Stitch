@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>UmiGo - Family Interests</title>
+<link href="https://fonts.googleapis.com/css2?family=Spline+Sans:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#00e5e6",
+                        "background-light": "#f5f8f8",
+                        "background-dark": "#1A1A1A","surface-dark": "#282828",
+                        "brand-purple": "#7A00FF",
+                        "brand-orange": "#FF6F00",
+                    },
+                    fontFamily: {
+                        "display": ["Spline Sans", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "1rem", 
+                        "lg": "1.5rem", 
+                        "xl": "2rem", 
+                        "2xl": "1.5rem","full": "9999px"
+                    },
+                    boxShadow: {
+                        'glow': '0 0 20px -5px rgba(122, 0, 255, 0.5)',
+                        'glow-primary': '0 0 15px -3px rgba(0, 229, 230, 0.3)',
+                    }
+                },
+            },
+        }
+    </script>
+<style>.no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }.text-gradient {
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-image: linear-gradient(to right, #7A00FF, #FF6F00);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display min-h-screen selection:bg-primary/30">
+<div class="relative flex flex-col w-full max-w-md mx-auto min-h-screen overflow-hidden pb-8">
+<header class="pt-8 px-6 pb-2 z-10">
+<h1 class="text-slate-900 dark:text-white text-[36px] font-bold leading-none tracking-tight mb-2">
+                What's your <span class="text-primary">vibe?</span>
+</h1>
+<p class="text-slate-500 dark:text-slate-400 text-lg font-normal leading-relaxed">
+                Pick at least 3 to find your crew.
+            </p>
+</header>
+<main class="flex-1 px-4 py-4">
+<div class="grid grid-cols-2 gap-4">
+<div class="group relative rounded-[24px] bg-gradient-to-br from-brand-purple to-brand-orange p-[2px] shadow-glow cursor-pointer transition-transform active:scale-95">
+<div class="h-full w-full bg-surface-dark rounded-[22px] flex flex-col items-center justify-center py-6 gap-3 relative overflow-hidden">
+<div class="absolute inset-0 bg-gradient-to-tr from-brand-purple/20 to-transparent opacity-50"></div>
+<span class="material-symbols-outlined text-4xl text-white z-10" style="font-variation-settings: 'FILL' 1, 'wght' 400;">sports_esports</span>
+<span class="text-white font-semibold text-lg z-10">Gaming</span>
+<div class="absolute top-3 right-3 h-5 w-5 bg-gradient-to-r from-brand-purple to-brand-orange rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined text-[14px] text-white font-bold">check</span>
+</div>
+</div>
+</div>
+<div class="group relative rounded-[24px] bg-surface-dark p-[2px] cursor-pointer transition-all hover:bg-surface-dark/80 active:scale-95 border border-transparent hover:border-white/10">
+<div class="h-full w-full rounded-[22px] flex flex-col items-center justify-center py-6 gap-3">
+<span class="material-symbols-outlined text-4xl text-primary transition-colors group-hover:text-white" style="font-variation-settings: 'FILL' 0, 'wght' 300;">music_note</span>
+<span class="text-slate-300 font-medium text-lg group-hover:text-white">Music</span>
+</div>
+</div>
+<div class="group relative rounded-[24px] bg-surface-dark p-[2px] cursor-pointer transition-all hover:bg-surface-dark/80 active:scale-95 border border-transparent hover:border-white/10">
+<div class="h-full w-full rounded-[22px] flex flex-col items-center justify-center py-6 gap-3">
+<span class="material-symbols-outlined text-4xl text-primary transition-colors group-hover:text-white" style="font-variation-settings: 'FILL' 0, 'wght' 300;">favorite</span>
+<span class="text-slate-300 font-medium text-lg group-hover:text-white">Dating</span>
+</div>
+</div>
+<div class="group relative rounded-[24px] bg-gradient-to-br from-brand-purple to-brand-orange p-[2px] shadow-glow cursor-pointer transition-transform active:scale-95">
+<div class="h-full w-full bg-surface-dark rounded-[22px] flex flex-col items-center justify-center py-6 gap-3 relative overflow-hidden">
+<div class="absolute inset-0 bg-gradient-to-tr from-brand-orange/20 to-transparent opacity-50"></div>
+<span class="material-symbols-outlined text-4xl text-white z-10" style="font-variation-settings: 'FILL' 1, 'wght' 400;">weekend</span>
+<span class="text-white font-semibold text-lg z-10">Chill</span>
+<div class="absolute top-3 right-3 h-5 w-5 bg-gradient-to-r from-brand-purple to-brand-orange rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined text-[14px] text-white font-bold">check</span>
+</div>
+</div>
+</div>
+<div class="group relative rounded-[24px] bg-surface-dark p-[2px] cursor-pointer transition-all hover:bg-surface-dark/80 active:scale-95 border border-transparent hover:border-white/10">
+<div class="h-full w-full rounded-[22px] flex flex-col items-center justify-center py-6 gap-3">
+<span class="material-symbols-outlined text-4xl text-primary transition-colors group-hover:text-white" style="font-variation-settings: 'FILL' 0, 'wght' 300;">sports_soccer</span>
+<span class="text-slate-300 font-medium text-lg group-hover:text-white">Sports</span>
+</div>
+</div>
+<div class="group relative rounded-[24px] bg-gradient-to-br from-brand-purple to-brand-orange p-[2px] shadow-glow cursor-pointer transition-transform active:scale-95">
+<div class="h-full w-full bg-surface-dark rounded-[22px] flex flex-col items-center justify-center py-6 gap-3 relative overflow-hidden">
+<div class="absolute inset-0 bg-gradient-to-tr from-brand-purple/20 to-transparent opacity-50"></div>
+<span class="material-symbols-outlined text-4xl text-white z-10" style="font-variation-settings: 'FILL' 1, 'wght' 400;">movie_filter</span>
+<span class="text-white font-semibold text-lg z-10">Anime</span>
+<div class="absolute top-3 right-3 h-5 w-5 bg-gradient-to-r from-brand-purple to-brand-orange rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined text-[14px] text-white font-bold">check</span>
+</div>
+</div>
+</div>
+<div class="group relative rounded-[24px] bg-surface-dark p-[2px] cursor-pointer transition-all hover:bg-surface-dark/80 active:scale-95 border border-transparent hover:border-white/10">
+<div class="h-full w-full rounded-[22px] flex flex-col items-center justify-center py-6 gap-3">
+<span class="material-symbols-outlined text-4xl text-primary transition-colors group-hover:text-white" style="font-variation-settings: 'FILL' 0, 'wght' 300;">memory</span>
+<span class="text-slate-300 font-medium text-lg group-hover:text-white">Tech</span>
+</div>
+</div>
+<div class="group relative rounded-[24px] bg-surface-dark p-[2px] cursor-pointer transition-all hover:bg-surface-dark/80 active:scale-95 border border-transparent hover:border-white/10">
+<div class="h-full w-full rounded-[22px] flex flex-col items-center justify-center py-6 gap-3">
+<span class="material-symbols-outlined text-4xl text-primary transition-colors group-hover:text-white" style="font-variation-settings: 'FILL' 0, 'wght' 300;">celebration</span>
+<span class="text-slate-300 font-medium text-lg group-hover:text-white">Party</span>
+</div>
+</div>
+</div>
+<div class="mt-8 mb-4">
+<label class="relative flex items-center w-full group">
+<input class="w-full h-14 pl-6 pr-14 bg-surface-dark border-2 border-transparent focus:border-primary rounded-full text-white placeholder-slate-500 focus:outline-none transition-all focus:shadow-glow-primary" placeholder="Add custom tags (e.g. #Trap)..." type="text"/>
+<button class="absolute right-2 h-10 w-10 bg-slate-700 hover:bg-primary rounded-full flex items-center justify-center transition-colors group-focus-within:bg-primary">
+<span class="material-symbols-outlined text-white" style="font-size: 24px;">add</span>
+</button>
+</label>
+</div>
+<div class="mt-6 mb-32">
+<div class="flex items-center gap-2 mb-4 px-2">
+<span class="material-symbols-outlined text-primary text-xl">auto_awesome</span>
+<h2 class="text-white text-lg font-bold">Recommended for you</h2>
+</div>
+<div class="flex gap-3 overflow-x-auto no-scrollbar pb-2 px-1 mask-linear">
+<button class="px-5 py-2.5 rounded-full bg-surface-dark text-primary border border-surface-dark hover:border-primary/50 transition-all whitespace-nowrap font-medium text-sm">
+                        #Reggaeton
+                    </button>
+<button class="px-5 py-2.5 rounded-full bg-surface-dark text-primary border border-surface-dark hover:border-primary/50 transition-all whitespace-nowrap font-medium text-sm">
+                        #LoL
+                    </button>
+<button class="px-5 py-2.5 rounded-full bg-surface-dark text-primary border border-surface-dark hover:border-primary/50 transition-all whitespace-nowrap font-medium text-sm">
+                        #Futbol
+                    </button>
+<button class="px-5 py-2.5 rounded-full bg-surface-dark text-primary border border-surface-dark hover:border-primary/50 transition-all whitespace-nowrap font-medium text-sm">
+                        #KPop
+                    </button>
+<button class="px-5 py-2.5 rounded-full bg-surface-dark text-primary border border-surface-dark hover:border-primary/50 transition-all whitespace-nowrap font-medium text-sm">
+                        #Streetwear
+                    </button>
+</div>
+</div>
+</main>
+<div class="fixed bottom-0 left-0 w-full p-6 bg-gradient-to-t from-background-dark via-background-dark/95 to-transparent z-50">
+<div class="w-full max-w-md mx-auto flex flex-col gap-4">
+<label class="flex items-center gap-3 cursor-pointer group px-2">
+<div class="relative flex items-center justify-center w-6 h-6 border-2 border-slate-500 rounded-md group-hover:border-primary transition-colors bg-surface-dark">
+<input class="opacity-0 w-0 h-0 peer" type="checkbox"/>
+<span class="material-symbols-outlined text-white text-sm opacity-0 peer-checked:opacity-100 absolute inset-0 flex items-center justify-center font-bold">check</span>
+<div class="absolute inset-0 bg-primary opacity-0 peer-checked:opacity-100 -z-10 rounded-sm"></div>
+</div>
+<span class="text-slate-300 font-medium group-hover:text-white transition-colors">Apply to join</span>
+</label>
+<button class="w-full py-4 rounded-full bg-gradient-to-r from-brand-purple to-brand-orange text-white font-bold text-lg shadow-[0_4px_20px_rgba(122,0,255,0.4)] hover:shadow-[0_4px_30px_rgba(255,111,0,0.5)] active:scale-[0.98] transition-all flex items-center justify-center gap-2">
+                    Finalize &amp; Create
+                    <span class="material-symbols-outlined text-2xl">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+</body></html>

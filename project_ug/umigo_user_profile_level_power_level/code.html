@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>UmiGo Power Level Hub</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#af25f4",
+                        "primary-dark": "#7a1aa8",
+                        "accent-gold": "#FFD700",
+                        "accent-red": "#FF4444",
+                        "background-light": "#f7f5f8",
+                        "background-dark": "#0f0f12", // Deep charcoal as requested
+                        "surface-dark": "#1d1023",
+                        "surface-card": "#261630",
+                    },
+                    fontFamily: {
+                        "display": ["Plus Jakarta Sans", "sans-serif"],
+                        "sans": ["Plus Jakarta Sans", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "1rem",
+                        "lg": "1.5rem", // 24px as requested
+                        "xl": "2rem",
+                        "2xl": "2.5rem",
+                        "full": "9999px",
+                    },
+                    backgroundImage: {
+                        'gradient-radial': 'radial-gradient(var(--tw-gradient-stops))',
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }::-webkit-scrollbar {
+            width: 4px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0f0f12;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #af25f4;
+            border-radius: 4px;
+        }
+        .glass-card {
+            background: rgba(38, 22, 48, 0.6);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(175, 37, 244, 0.15);
+        }
+        .glass-card-locked {
+            background: rgba(20, 20, 25, 0.6);
+            backdrop-filter: blur(4px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        .neon-shadow {
+            box-shadow: 0 0 15px rgba(175, 37, 244, 0.4);
+        }
+        .text-gradient-gold {
+            background: linear-gradient(135deg, #FFD700 0%, #FFA500 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-dark text-white font-display antialiased overflow-x-hidden selection:bg-primary selection:text-white">
+<div class="relative flex min-h-screen w-full flex-col max-w-md mx-auto shadow-2xl bg-background-dark pb-10">
+<div class="sticky top-0 z-50 bg-[#0f0f12]/95 backdrop-blur-md border-b border-white/5">
+<div class="flex items-center p-4 justify-between">
+<button class="text-white flex size-10 items-center justify-center rounded-full hover:bg-white/10 transition-colors">
+<span class="material-symbols-outlined">arrow_back</span>
+</button>
+<h2 class="text-white text-lg font-bold leading-tight tracking-tight">Member Center</h2>
+<button class="text-white flex size-10 items-center justify-center rounded-full hover:bg-white/10 transition-colors">
+<span class="material-symbols-outlined">more_horiz</span>
+</button>
+</div>
+<div class="grid grid-cols-2 px-4 pb-0">
+<button class="relative flex flex-col items-center justify-center pb-3 pt-2 group">
+<p class="text-white text-sm font-bold tracking-wide transition-colors group-hover:text-primary">Power Level</p>
+<div class="absolute bottom-0 h-[3px] w-full rounded-t-full bg-primary shadow-[0_-2px_8px_rgba(175,37,244,0.5)]"></div>
+</button>
+<button class="relative flex flex-col items-center justify-center pb-3 pt-2 group">
+<p class="text-white/50 text-sm font-bold tracking-wide transition-colors group-hover:text-white/80">Charm Level</p>
+<div class="absolute bottom-0 h-[3px] w-full rounded-t-full bg-transparent"></div>
+</button>
+</div>
+</div>
+<div class="relative flex flex-col items-center p-6 pt-8 w-full overflow-hidden">
+<div class="absolute top-10 left-1/2 -translate-x-1/2 w-64 h-64 bg-primary/20 rounded-full blur-[80px] pointer-events-none"></div>
+<div class="relative flex flex-col items-center z-10 w-full">
+<div class="relative mb-6">
+<div class="absolute inset-0 bg-gradient-to-tr from-primary/30 to-accent-gold/20 rounded-full blur-xl animate-pulse"></div>
+<div class="relative w-40 h-40 drop-shadow-2xl z-20 transition-transform hover:scale-105 duration-300">
+<div class="w-full h-full bg-contain bg-center bg-no-repeat" data-alt="3D shiny metallic shield emblem with glowing edges" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCvPVaxHp1KbkuK8QxPLzdQIpJBhn-u1sOytz4Hx_b87FIchLlkqEDGh8DJvBFcvGz5p0l9K_Sy4DUAw-8rNsj2jJj72cROVqxTlX8zFArfLz0SMmXr7T06B9xR6dwX96LZropdCC6c_2ymskDC197PabIFCpHxqa9bbaBv0qWRFwEl0ydnWWP2hZ65bMMMAvvFzIT7dDwRB6iqIjtUAN9B5_nWAyp-QM7uOcrLq9sQu8xjpRZNv5GMqLBV-Bf-r89_roZqB-QyjC4'); mask-image: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZD0iTTEyIDFMMyA1djZjMCA1LjU1IDMuODQgMTAuNzQgOSAxMnM5LTYuNDUgOS0xMlY1bC05LTR6Ii8+PC9zdmc+'); -webkit-mask-image: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZD0iTTEyIDFMMyA1djZjMCA1LjU1IDMuODQgMTAuNzQgOSAxMnM5LTYuNDUgOS0xMlY1bC05LTR6Ii8+PC9zdmc+'); -webkit-mask-repeat: no-repeat; -webkit-mask-size: contain; -webkit-mask-position: center;"></div>
+<div class="absolute -bottom-2 -right-2 bg-gradient-to-r from-accent-gold to-orange-500 rounded-full h-12 w-12 flex items-center justify-center border-4 border-[#0f0f12] shadow-lg">
+<span class="text-[#0f0f12] font-black text-sm">12</span>
+</div>
+</div>
+</div>
+<div class="text-center mb-6">
+<h1 class="text-3xl font-extrabold text-white mb-1 tracking-tight">Lv.12 Rising Star</h1>
+<p class="text-primary/80 text-sm font-medium">Keep going! You are unstoppable.</p>
+</div>
+<div class="w-full mb-6">
+<div class="flex justify-between text-xs font-bold tracking-wide mb-2 px-1">
+<span class="text-white">EXP 8,240</span>
+<span class="text-white/50">10,000</span>
+</div>
+<div class="h-4 bg-surface-card rounded-full overflow-hidden border border-white/5 relative shadow-inner">
+<div class="absolute top-0 left-0 h-full bg-gradient-to-r from-primary-dark to-primary w-[82%] rounded-full shadow-[0_0_10px_rgba(175,37,244,0.6)]">
+<div class="absolute top-0 left-0 w-full h-full bg-[url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0IiBoZWlnaHQ9IjQiPgo8cmVjdCB3aWR0aD0iNCIgaGVpZ2h0PSI0IiBmaWxsPSIjZmZmIiBmaWxsLW9wYWNpdHk9IjAuMSIvPgo8L3N2Zz4=')] opacity-50"></div>
+</div>
+</div>
+<div class="flex justify-end mt-1">
+<span class="text-[10px] text-white/40 font-semibold uppercase tracking-wider">1,760 to Lv.13</span>
+</div>
+</div>
+<button class="w-full max-w-sm h-12 rounded-full bg-gradient-to-r from-primary to-purple-500 text-white font-bold text-base shadow-[0_4px_20px_rgba(175,37,244,0.3)] hover:shadow-[0_4px_25px_rgba(175,37,244,0.5)] transition-all transform hover:-translate-y-0.5 active:scale-95 flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-[20px]">bolt</span>
+                    Upgrade Tips
+                </button>
+</div>
+</div>
+<div class="px-4 w-full mb-4">
+<div class="relative w-full rounded-[16px] overflow-hidden group hover:scale-[1.01] transition-transform duration-300 shadow-[0_4px_20px_rgba(255,68,68,0.2)]">
+<div class="absolute inset-0 bg-gradient-to-r from-purple-700 via-orange-500 to-red-600"></div>
+<div class="absolute inset-0 opacity-20 bg-[url('https://www.transparenttextures.com/patterns/carbon-fibre.png')] mix-blend-overlay"></div>
+<div class="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent"></div>
+<div class="relative flex items-center p-3 gap-3">
+<div class="flex-shrink-0 relative">
+<div class="absolute inset-0 bg-white/30 rounded-full blur-md"></div>
+<div class="relative w-12 h-12 bg-white/10 rounded-full border border-white/30 flex items-center justify-center backdrop-blur-sm">
+<span class="material-symbols-outlined text-yellow-300 text-3xl drop-shadow-[0_0_8px_rgba(253,224,71,0.8)]" style="font-variation-settings: 'FILL' 1, 'wght' 700;">bolt</span>
+<div class="absolute -bottom-1 -right-1 bg-red-600 text-[10px] font-black px-1.5 py-0.5 rounded border border-white/20 text-white transform -rotate-6 shadow-sm">2X</div>
+</div>
+</div>
+<div class="flex-1 min-w-0 flex flex-col justify-center">
+<h3 class="text-white font-black text-sm uppercase tracking-wide leading-none drop-shadow-sm italic">Double XP Weekend</h3>
+<p class="text-white/90 text-[10px] font-medium leading-tight mt-1 truncate">Earn 2x Power Points on all gifts sent!</p>
+</div>
+<div class="flex-shrink-0 flex flex-col items-end">
+<span class="text-[9px] text-white/80 uppercase font-bold tracking-wider mb-0.5">Ends in</span>
+<div class="bg-black/30 backdrop-blur-md rounded px-2 py-1 border border-white/10 shadow-inner">
+<span class="text-xs font-mono font-bold text-white drop-shadow-[0_0_4px_rgba(255,255,255,0.6)] animate-pulse">08:42:15</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="flex flex-col px-4 mt-2 gap-8">
+<div>
+<div class="flex items-center gap-2 mb-4 px-1">
+<div class="h-6 w-1 rounded-full bg-accent-gold"></div>
+<h3 class="text-white text-lg font-bold">Rookie Power <span class="text-white/40 text-sm font-normal ml-2">Lv.1-10</span></h3>
+<span class="ml-auto px-2 py-0.5 rounded text-[10px] font-bold bg-green-500/20 text-green-400 border border-green-500/30 uppercase tracking-wider">Unlocked</span>
+</div>
+<div class="grid grid-cols-1 gap-3">
+<div class="glass-card rounded-lg p-4 flex items-center gap-4 relative overflow-hidden group">
+<div class="absolute top-0 right-0 p-2 opacity-10 group-hover:opacity-20 transition-opacity">
+<span class="material-symbols-outlined text-6xl">military_tech</span>
+</div>
+<div class="h-12 w-12 rounded-full bg-gradient-to-br from-blue-500 to-cyan-400 flex items-center justify-center shadow-lg shrink-0">
+<span class="material-symbols-outlined text-white">military_tech</span>
+</div>
+<div class="flex-1 min-w-0">
+<h4 class="text-white font-bold truncate">Level Badge</h4>
+<p class="text-white/50 text-xs truncate">Show off your rookie status</p>
+</div>
+<span class="material-symbols-outlined text-primary">check_circle</span>
+</div>
+<div class="glass-card rounded-lg p-4 flex items-center gap-4 relative overflow-hidden group">
+<div class="h-12 w-12 rounded-full bg-gradient-to-br from-pink-500 to-rose-400 flex items-center justify-center shadow-lg shrink-0">
+<span class="material-symbols-outlined text-white">mic</span>
+</div>
+<div class="flex-1 min-w-0">
+<h4 class="text-white font-bold truncate">Front Mic Priority</h4>
+<p class="text-white/50 text-xs truncate">Jump the queue in chat rooms</p>
+</div>
+<span class="material-symbols-outlined text-primary">check_circle</span>
+</div>
+<div class="glass-card rounded-lg p-4 flex items-center gap-4 relative overflow-hidden group">
+<div class="h-12 w-12 rounded-full bg-gradient-to-br from-amber-400 to-orange-500 flex items-center justify-center shadow-lg shrink-0">
+<span class="material-symbols-outlined text-white">meeting_room</span>
+</div>
+<div class="flex-1 min-w-0">
+<h4 class="text-white font-bold truncate">Custom Room Card</h4>
+<p class="text-white/50 text-xs truncate">Create personalized spaces</p>
+</div>
+<span class="material-symbols-outlined text-primary">check_circle</span>
+</div>
+</div>
+</div>
+<div>
+<div class="flex items-center gap-2 mb-4 px-1">
+<div class="h-6 w-1 rounded-full bg-primary"></div>
+<h3 class="text-white text-lg font-bold">Elite Power <span class="text-white/40 text-sm font-normal ml-2">Lv.11-20</span></h3>
+<span class="ml-auto px-2 py-0.5 rounded text-[10px] font-bold bg-primary/20 text-primary border border-primary/30 uppercase tracking-wider">Current</span>
+</div>
+<div class="grid grid-cols-1 gap-3">
+<div class="relative p-[1px] rounded-lg bg-gradient-to-r from-primary to-accent-gold overflow-hidden">
+<div class="bg-[#1a1025] rounded-lg p-4 flex items-center gap-4 relative h-full">
+<div class="absolute -right-6 top-3 bg-accent-red text-white text-[9px] font-bold py-1 px-8 rotate-45 shadow-sm z-10">NEW!</div>
+<div class="h-14 w-14 rounded-full bg-gradient-to-br from-primary to-indigo-600 flex items-center justify-center shadow-lg shrink-0 ring-2 ring-primary/30 ring-offset-2 ring-offset-[#1a1025]">
+<span class="material-symbols-outlined text-white text-2xl">graphic_eq</span>
+</div>
+<div class="flex-1 min-w-0 pr-6">
+<h4 class="text-white font-bold text-lg truncate">Voice Effect Access</h4>
+<p class="text-primary text-xs font-semibold">Unlocked at Lv.12</p>
+</div>
+</div>
+</div>
+<div class="glass-card-locked rounded-lg p-4 flex items-center gap-4 relative opacity-80">
+<div class="h-12 w-12 rounded-full bg-white/5 flex items-center justify-center shrink-0 border border-white/10">
+<span class="material-symbols-outlined text-white/30">palette</span>
+</div>
+<div class="flex-1 min-w-0">
+<h4 class="text-white/60 font-bold truncate">Nickname Color</h4>
+<p class="text-white/30 text-xs truncate">Unlocks at Lv.15</p>
+</div>
+<span class="material-symbols-outlined text-white/20">lock</span>
+</div>
+<div class="glass-card-locked rounded-lg p-4 flex items-center gap-4 relative opacity-80">
+<div class="h-12 w-12 rounded-full bg-white/5 flex items-center justify-center shrink-0 border border-white/10">
+<span class="material-symbols-outlined text-white/30">animation</span>
+</div>
+<div class="flex-1 min-w-0">
+<h4 class="text-white/60 font-bold truncate">Entrance Animation</h4>
+<p class="text-white/30 text-xs truncate">Unlocks at Lv.20</p>
+</div>
+<span class="material-symbols-outlined text-white/20">lock</span>
+</div>
+</div>
+</div>
+<div class="pb-8">
+<div class="flex items-center gap-2 mb-4 px-1">
+<div class="h-6 w-1 rounded-full bg-white/20"></div>
+<h3 class="text-white/60 text-lg font-bold">Legend Power <span class="text-white/30 text-sm font-normal ml-2">Lv.21-30+</span></h3>
+</div>
+<div class="grid grid-cols-1 gap-3 opacity-60 grayscale-[0.3]">
+<div class="glass-card-locked rounded-lg p-4 flex items-center gap-4 relative">
+<div class="h-12 w-12 rounded-full bg-white/5 flex items-center justify-center shrink-0 border border-white/10">
+<span class="material-symbols-outlined text-white/30">mark_chat_read</span>
+</div>
+<div class="flex-1 min-w-0">
+<h4 class="text-white/60 font-bold truncate">Super Comment</h4>
+<p class="text-white/30 text-xs truncate">Stand out in every chat</p>
+</div>
+<div class="flex flex-col items-end">
+<span class="material-symbols-outlined text-white/20 text-sm mb-1">lock</span>
+<span class="text-[10px] font-bold text-white/20 bg-white/5 px-1.5 rounded">Lv.22</span>
+</div>
+</div>
+<div class="glass-card-locked rounded-lg p-4 flex items-center gap-4 relative">
+<div class="h-12 w-12 rounded-full bg-white/5 flex items-center justify-center shrink-0 border border-white/10">
+<span class="material-symbols-outlined text-white/30">visibility_off</span>
+</div>
+<div class="flex-1 min-w-0">
+<h4 class="text-white/60 font-bold truncate">Invisible Entry</h4>
+<p class="text-white/30 text-xs truncate">Enter rooms undetected</p>
+</div>
+<div class="flex flex-col items-end">
+<span class="material-symbols-outlined text-white/20 text-sm mb-1">lock</span>
+<span class="text-[10px] font-bold text-white/20 bg-white/5 px-1.5 rounded">Lv.25</span>
+</div>
+</div>
+<div class="glass-card-locked rounded-lg p-4 flex items-center gap-4 relative">
+<div class="h-12 w-12 rounded-full bg-white/5 flex items-center justify-center shrink-0 border border-white/10">
+<span class="material-symbols-outlined text-white/30">remove_moderator</span>
+</div>
+<div class="flex-1 min-w-0">
+<h4 class="text-white/60 font-bold truncate">Kick Protection</h4>
+<p class="text-white/30 text-xs truncate">Immune to moderation kicks</p>
+</div>
+<div class="flex flex-col items-end">
+<span class="material-symbols-outlined text-white/20 text-sm mb-1">lock</span>
+<span class="text-[10px] font-bold text-white/20 bg-white/5 px-1.5 rounded">Lv.30</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</body></html>

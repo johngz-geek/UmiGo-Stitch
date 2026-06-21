@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>UmiGo Bond Tracker</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Epilogue:ital,wght@0,100..900;1,100..900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Configuration -->
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#a600ff",
+                        "background-light": "#f3f1f4",
+                        "background-dark": "#1f1f2e",
+                        "card-glass": "rgba(61, 61, 80, 0.4)",
+                    },
+                    fontFamily: {
+                        "display": ["Epilogue", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.5rem", "lg": "1rem", "xl": "1.5rem", "2xl": "1.75rem", "3xl": "2rem", "full": "9999px"},
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'float-delayed': 'float 6s ease-in-out 3s infinite',
+                        'pulse-glow': 'pulse-glow 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'shimmer': 'shimmer 2s linear infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        },
+                        'pulse-glow': {
+                            '0%, 100%': { opacity: '0.6', transform: 'scale(1)' },
+                            '50%': { opacity: '1', transform: 'scale(1.05)' },
+                        },
+                        shimmer: {
+                            '0%': { transform: 'translateX(-100%)' },
+                            '100%': { transform: 'translateX(100%)' }
+                        }
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+        }
+        
+        .glass-panel-heavy {
+            background: linear-gradient(145deg, rgba(61, 61, 80, 0.4) 0%, rgba(31, 31, 46, 0.6) 100%);
+            backdrop-filter: blur(40px);
+            -webkit-backdrop-filter: blur(40px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: inset 0 0 20px rgba(255, 255, 255, 0.02), 0 20px 40px rgba(0,0,0,0.4);
+        }
+
+        .gradient-text {
+            background: linear-gradient(to right, #A600FF, #FF9900);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Sparkle particles */
+        .sparkle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: white;
+            border-radius: 50%;
+            opacity: 0;
+            animation: sparkle-anim 4s infinite;
+        }
+        
+        @keyframes sparkle-anim {
+            0% { transform: translate(0, 0) scale(0); opacity: 0; }
+            50% { opacity: 0.8; }
+            100% { transform: translate(var(--tx), var(--ty)) scale(0); opacity: 0; }
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-dark text-white font-display antialiased selection:bg-primary selection:text-white overflow-x-hidden">
+<!-- Background Ambient Glow -->
+<div class="fixed top-[-20%] left-[-20%] w-[140%] h-[80%] bg-primary/20 blur-[120px] rounded-full pointer-events-none z-0"></div>
+<div class="fixed bottom-[-10%] right-[-10%] w-[80%] h-[60%] bg-[#FF9900]/10 blur-[100px] rounded-full pointer-events-none z-0"></div>
+<div class="relative z-10 flex min-h-screen w-full flex-col max-w-md mx-auto">
+<!-- Header -->
+<div class="flex items-center p-4 pt-6 justify-between">
+<button class="text-white/70 hover:text-white flex items-center justify-center size-10 rounded-full hover:bg-white/10 transition-colors">
+<span class="material-symbols-outlined !text-[24px]">arrow_back</span>
+</button>
+<div class="flex items-center gap-2">
+<span class="text-white/60 text-sm font-medium tracking-wide uppercase">Bond Tracker</span>
+</div>
+<button class="text-white/70 hover:text-white flex items-center justify-center size-10 rounded-full hover:bg-white/10 transition-colors">
+<span class="material-symbols-outlined !text-[24px]">more_vert</span>
+</button>
+</div>
+<!-- Avatars Connection -->
+<div class="flex items-center justify-center pt-2 pb-6 relative">
+<!-- Connecting Line -->
+<div class="absolute h-[2px] w-24 bg-gradient-to-r from-primary/20 via-primary to-primary/20 top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-0"></div>
+<!-- User 1 -->
+<div class="relative z-10 mx-[-8px] transition-transform hover:scale-105 hover:z-20">
+<div class="w-14 h-14 rounded-full p-[3px] bg-gradient-to-br from-primary to-[#FF9900]">
+<div class="w-full h-full rounded-full bg-background-dark overflow-hidden relative border-2 border-background-dark">
+<div class="w-full h-full bg-center bg-cover" data-alt="Portrait of a young woman with pink hair smiling" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDNs36SAHb0-aBX1jOxhIwPqJLvzxL2W0j-rquH-iFcBerk0KLTAG2xATrP4w6bkDlF6jCCvialVYtC2jCxMOuDEVXaRWuLYc531JBi6FJrMvMf7qnFdF6jMBV9BhfAQUUZRGvdmDtoGFLQL86hLbOyQx0dxx_uvH3IXdwSePpZCOJ0G-2_4gSEmYcHNHh-ogxGupRAIBP5x8suNAlb2A4IUwQchLZSg6plTUP5uLJOfRsrDIGuBnx1ltiaA12r_lD0BB_CgmLi39w");'></div>
+</div>
+</div>
+</div>
+<!-- Heart Icon Small -->
+<div class="relative z-20 bg-background-dark p-1 rounded-full border border-white/10 shadow-lg mx-[-10px]">
+<span class="material-symbols-outlined text-red-500 fill-current !text-[16px]">favorite</span>
+</div>
+<!-- User 2 -->
+<div class="relative z-10 mx-[-8px] transition-transform hover:scale-105 hover:z-20">
+<div class="w-14 h-14 rounded-full p-[3px] bg-gradient-to-bl from-primary to-[#FF9900]">
+<div class="w-full h-full rounded-full bg-background-dark overflow-hidden relative border-2 border-background-dark">
+<div class="w-full h-full bg-center bg-cover" data-alt="Portrait of a young man with glasses looking cool" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBmU5MHsyrxbd_XVF6447dD3oqcQhkSIP2pBhPwYxCHZFQWCA6KQnbyOAj2J58eN1T62DGlWDpe_xL67SL_Ga4WDp4vPRkgQcAilwn0Dn8m90uwRyjPWizo9pgJw9_n5NlJH0oBs6GZ84t3DSKq1pxdpeELps43mDMHJ8UBdz62YsZvKsrXAIiq0bWXPXh9nLxjX5OwYkcki9Vb-O0my8Y7-J8D4wgUHDq9ISE5SnRARcXFFMwvi3HKnzsrLaiw8_u_6BGYzUxV1hw");'></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Main Hero Card -->
+<div class="px-4 pb-4">
+<div class="glass-panel-heavy rounded-3xl p-6 relative overflow-hidden group">
+<!-- Inner Glow Effect -->
+<div class="absolute top-0 left-1/2 -translate-x-1/2 w-full h-32 bg-primary/20 blur-[60px] rounded-full pointer-events-none"></div>
+<!-- 3D Heart Visual -->
+<div class="relative flex justify-center items-center py-6">
+<!-- Particle Sparks (Simulated with CSS) -->
+<div class="sparkle" style="top: 20%; left: 40%; --tx: -20px; --ty: -40px; animation-delay: 0s;"></div>
+<div class="sparkle" style="top: 60%; left: 70%; --tx: 30px; --ty: -30px; animation-delay: 1s;"></div>
+<div class="sparkle" style="top: 30%; right: 30%; --tx: 20px; --ty: -50px; animation-delay: 2s;"></div>
+<!-- Main 3D Image -->
+<div class="relative w-32 h-32 animate-float">
+<div class="absolute inset-0 bg-gradient-to-tr from-primary to-[#FF9900] blur-xl opacity-40 rounded-full animate-pulse-glow"></div>
+<img alt="3D rendered glowing red heart floating in space" class="w-full h-full object-cover mask-heart drop-shadow-2xl" data-alt="3D rendered glowing red heart floating in space" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAhJM8v1i9RCCWzGYQsZuVcXLH9_o0F-5mwekdQaoXdFCrvSeqzQunCI9AScBSeaOWWNZ7wsI8ljQXt_ruKlDxd2yClzbV2BO9FL1qzOXrwsQl4O8uqjTnOblXDUYnc3kYBH_QgMD7bmhcNoEZCSN57JPn9JSowf4l8pAoY0w14cQGsaeiK__5-QpU_N9HBSDKJrvCv-6p-GF8xLZXWLreOuGAkuczwyt6Jt4TeKg9_Bl21igfuO1OqTeLE5XXTMtWHTeINXyuFZbU" style="-webkit-mask-image: url('data:image/svg+xml;utf8,&lt;svg viewBox=\'0 0 24 24\' xmlns=\'http://www.w3.org/2000/svg\'&gt;&lt;path d=\'M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z\'/&gt;&lt;/svg&gt;'); mask-image: url('data:image/svg+xml;utf8,&lt;svg viewBox=\'0 0 24 24\' xmlns=\'http://www.w3.org/2000/svg\'&gt;&lt;path d=\'M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z\'/&gt;&lt;/svg&gt;'); -webkit-mask-repeat: no-repeat; -webkit-mask-position: center; -webkit-mask-size: contain;"/>
+</div>
+</div>
+<!-- Level & Title -->
+<div class="text-center space-y-1 mb-8">
+<h2 class="text-3xl font-bold tracking-tight text-white drop-shadow-md">Bond Level 3</h2>
+<p class="text-lg font-medium gradient-text uppercase tracking-widest text-shadow-sm">Vibing</p>
+</div>
+<!-- Progress Bar -->
+<div class="relative mb-8">
+<div class="flex justify-between text-xs font-semibold text-white/60 mb-2 px-1">
+<span>XP Progress</span>
+<span>450 / 600</span>
+</div>
+<!-- Bar Track -->
+<div class="h-4 w-full bg-black/40 rounded-full overflow-hidden shadow-inner border border-white/5 relative">
+<!-- Filled Bar -->
+<div class="h-full w-[75%] rounded-full bg-gradient-to-r from-[#A600FF] via-[#FF9900] to-[#FFD933] shadow-[0_0_15px_rgba(255,153,0,0.6)] relative overflow-hidden">
+<!-- Shimmer Effect on Bar -->
+<div class="absolute inset-0 w-full h-full bg-gradient-to-r from-transparent via-white/30 to-transparent animate-shimmer skew-x-[-20deg]"></div>
+</div>
+</div>
+</div>
+<!-- Stats Grid -->
+<div class="grid grid-cols-3 gap-3">
+<!-- Stat 1 -->
+<div class="flex flex-col items-center justify-center p-3 rounded-2xl bg-white/5 border border-white/5 hover:bg-white/10 transition-colors">
+<div class="mb-2 p-2 rounded-full bg-blue-500/20 text-blue-300">
+<span class="material-symbols-outlined !text-[20px]">chat_bubble</span>
+</div>
+<span class="text-lg font-bold text-white">142</span>
+<span class="text-[10px] uppercase tracking-wider text-white/50">Msgs</span>
+</div>
+<!-- Stat 2 -->
+<div class="flex flex-col items-center justify-center p-3 rounded-2xl bg-white/5 border border-white/5 hover:bg-white/10 transition-colors">
+<div class="mb-2 p-2 rounded-full bg-purple-500/20 text-purple-300">
+<span class="material-symbols-outlined !text-[20px]">call</span>
+</div>
+<span class="text-lg font-bold text-white">45m</span>
+<span class="text-[10px] uppercase tracking-wider text-white/50">Talk</span>
+</div>
+<!-- Stat 3 (Highlighted) -->
+<div class="flex flex-col items-center justify-center p-3 rounded-2xl bg-gradient-to-b from-[#FFD933]/10 to-transparent border border-[#FFD933]/20 hover:bg-[#FFD933]/20 transition-colors group/gift">
+<div class="mb-2 p-2 rounded-full bg-[#FFD933]/20 text-[#FFD933] group-hover/gift:scale-110 transition-transform">
+<span class="material-symbols-outlined !text-[20px]">featured_seasonal_and_gifts</span>
+</div>
+<span class="text-lg font-bold text-[#FFD933]">5</span>
+<span class="text-[10px] uppercase tracking-wider text-[#FFD933]/70">Gifts</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Next Milestone Teaser -->
+<div class="px-4 mb-8">
+<div class="glass-panel rounded-2xl p-4 flex items-center gap-4 relative overflow-hidden">
+<div class="absolute left-0 top-0 h-full w-1 bg-[#A600FF]"></div>
+<div class="size-12 rounded-xl bg-gradient-to-br from-[#1f1f2e] to-[#2d2d42] border border-white/10 flex items-center justify-center shrink-0 shadow-lg">
+<span class="material-symbols-outlined text-white/40 !text-[24px]">lock</span>
+</div>
+<div class="flex-1">
+<p class="text-xs font-bold text-primary uppercase tracking-wide mb-0.5">Next Milestone: Level 4</p>
+<p class="text-white text-sm font-medium">Unlocks: Exclusive Couple Emoji Set</p>
+</div>
+<div class="shrink-0">
+<span class="material-symbols-outlined text-white/30 !text-[20px]">chevron_right</span>
+</div>
+</div>
+</div>
+<!-- Shared Content/Memories Section -->
+<div class="flex-1 px-4 pb-8">
+<div class="flex items-center justify-between mb-4 px-1">
+<h3 class="text-white text-lg font-bold">Unlocked Memories</h3>
+<button class="text-xs text-primary font-bold uppercase hover:text-white transition-colors">View All</button>
+</div>
+<div class="grid grid-cols-2 gap-3">
+<!-- Memory 1 -->
+<div class="relative group cursor-pointer overflow-hidden rounded-xl aspect-[4/3] bg-[#2d2d42]">
+<div class="absolute inset-0 bg-center bg-cover transition-transform duration-500 group-hover:scale-110" data-alt="Two coffee cups on a wooden table, warm lighting" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuC5NHY1U7ZtZvWdyNXZNwT3E56SsBB3HkNqh8q-94-xWOkvlZz1T02VOlH4QJjP8U3P3ACenhrXzkjQwMFjp039_GA5kReWFfH0z__Tvho4Cf7G3laFopSdzEoAoCovjpjrG1rsZGRc0d1JJJF_SiA6zIoLe9kiVZ11dT9k5ga2yEdSOgwTAOoT8w55i3zkfhROVv0AHcHnpX642fOxi_SQrg0DVen8Lqis12W4FzSLZLEeNkkJXXjEhzEFywvHP7WsMIxsPttD_gQ");'>
+</div>
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex flex-col justify-end p-3">
+<span class="text-white text-xs font-medium">First Date</span>
+</div>
+<div class="absolute top-2 right-2 bg-black/40 backdrop-blur-md rounded-md px-1.5 py-0.5 border border-white/10">
+<span class="text-[10px] text-white/90 font-mono">Lvl 1</span>
+</div>
+</div>
+<!-- Memory 2 -->
+<div class="relative group cursor-pointer overflow-hidden rounded-xl aspect-[4/3] bg-[#2d2d42]">
+<div class="absolute inset-0 bg-center bg-cover transition-transform duration-500 group-hover:scale-110" data-alt="Sunset view over a city skyline with purple hues" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCm01YTYyVC0q52-JP1UGQUzH-yeXetN7jXJ4Q-3jALS6Y5E5Ao1bdfXSA8hMNrFtVlL6yYlcIESYKyN3s-k2JbqhfkOEPCDwBDPhCxn_P3IOQh66mnVdNQ2iQ49UVXnTMedtI61qPRU4EtzjXyfRrNz9OAh4FBCeGiub8-0ZdxVm_8Qnp7pD-rUMuPutp58YVrMH8poDriXRZ1cpFdCgEXUcQOJxLg1ZjUG3aPOwP5HwXvVmBHJAEFT6IC1EzQTewrTA4X_1urx2s");'>
+</div>
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex flex-col justify-end p-3">
+<span class="text-white text-xs font-medium">Late Night Chat</span>
+</div>
+<div class="absolute top-2 right-2 bg-black/40 backdrop-blur-md rounded-md px-1.5 py-0.5 border border-white/10">
+<span class="text-[10px] text-white/90 font-mono">Lvl 2</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</body></html>

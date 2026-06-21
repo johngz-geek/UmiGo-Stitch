@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>UmiGo - Hashtag Search Results</title>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#7f13ec",
+                        "accent-orange": "#f97316",
+                        "background-light": "#f7f6f8",
+                        "background-dark": "#191022",
+                    },
+                    fontFamily: {
+                        "display": ["Plus Jakarta Sans", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "1rem", "lg": "1.5rem", "xl": "2rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        /* Custom Scrollbar Hide */
+        .scrollbar-hide::-webkit-scrollbar {
+            display: none;
+        }
+        .scrollbar-hide {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        
+        /* Waveform Animation Simulation */
+        .waveform-bar {
+            animation: wave 1s infinite ease-in-out alternate;
+        }
+        .waveform-bar:nth-child(2) { animation-delay: 0.1s; }
+        .waveform-bar:nth-child(3) { animation-delay: 0.2s; }
+        .waveform-bar:nth-child(4) { animation-delay: 0.3s; }
+        
+        @keyframes wave {
+            0% { height: 40%; }
+            100% { height: 100%; }
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display text-white overflow-x-hidden antialiased pb-24">
+<!-- Background Gradient Mesh Effect -->
+<div class="fixed top-0 left-0 w-full h-96 bg-gradient-to-b from-primary/20 via-transparent to-transparent pointer-events-none z-0"></div>
+<div class="fixed top-[-100px] right-[-50px] w-64 h-64 bg-accent-orange/10 rounded-full blur-3xl pointer-events-none z-0"></div>
+<!-- Top App Bar -->
+<header class="relative z-10 flex items-center p-4 pt-6 justify-between bg-transparent backdrop-blur-sm sticky top-0">
+<button class="text-white flex size-10 items-center justify-center rounded-full bg-white/5 active:bg-white/10 transition-colors">
+<span class="material-symbols-outlined">arrow_back_ios_new</span>
+</button>
+<div class="flex-1 text-center px-4">
+<h2 class="text-white text-xl font-bold leading-tight tracking-tight">#TechnoNight</h2>
+</div>
+<button class="flex h-9 px-4 items-center justify-center rounded-full bg-primary text-white text-sm font-bold shadow-lg shadow-primary/30 active:scale-95 transition-transform">
+            Follow
+        </button>
+</header>
+<!-- Summary Stats -->
+<div class="relative z-10 px-4 pb-2">
+<div class="flex items-center justify-center gap-4 text-[#ad92c9] text-sm font-medium">
+<span class="flex items-center gap-1">
+<span class="material-symbols-outlined text-lg" style="font-variation-settings: 'FILL' 1;">podcasts</span>
+                24 Live
+            </span>
+<span class="w-1 h-1 rounded-full bg-[#ad92c9]/50"></span>
+<span class="flex items-center gap-1">
+<span class="material-symbols-outlined text-lg">graphic_eq</span>
+                1.5k Moments
+            </span>
+</div>
+</div>
+<!-- Live Now Section -->
+<section class="relative z-10 mt-6">
+<div class="flex items-center justify-between px-4 mb-3">
+<h3 class="text-white text-xl font-bold flex items-center gap-2">
+                Live Now 
+                <span class="flex h-2 w-2 relative">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-accent-orange opacity-75"></span>
+<span class="relative inline-flex rounded-full h-2 w-2 bg-accent-orange"></span>
+</span>
+</h3>
+<a class="text-primary text-sm font-bold" href="#">View all</a>
+</div>
+<!-- Horizontal Scroll Container -->
+<div class="flex overflow-x-auto gap-4 px-4 pb-4 scrollbar-hide snap-x snap-mandatory">
+<!-- Live Card 1 -->
+<div class="snap-center shrink-0 w-[280px] rounded-xl bg-[#261933] p-3 shadow-lg border border-white/5 group active:scale-95 transition-transform">
+<div class="relative w-full aspect-[16/9] rounded-lg overflow-hidden mb-3">
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent z-10"></div>
+<div class="w-full h-full bg-cover bg-center transition-transform duration-700 group-hover:scale-110" data-alt="DJ playing techno music in a dark club with neon lights" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAde4krt55_4cHeWKCrN2J3XI792oBmAWANfr4DW7RsNsBEcJILwQufDw-8mNrlm6roj-TqAd7XXIov-29JktvcHykWXDxVJwshMfd2t68Bzt8f52duDeia_h86CNzs8ch7hbrkUcvjTbwakZHaa_RthM-8pEjnx-kEnaUHYeJMP7OQuuykVLZEGq7_iMSQgScnxk0Ig77fkwdqYGd6DuQGCFVMhosO3UEUdusddoyY6zf7TCJZwNQeGHAG8Da7IDGVlTyIhCNp6xw');"></div>
+<div class="absolute top-2 left-2 z-20 bg-accent-orange/90 backdrop-blur-sm text-white text-[10px] font-bold px-2 py-0.5 rounded-full uppercase tracking-wider flex items-center gap-1">
+<span class="material-symbols-outlined text-[12px]">sensors</span> Live
+                    </div>
+<div class="absolute bottom-2 left-2 z-20 flex items-center gap-1 text-white/90 text-xs font-medium">
+<span class="material-symbols-outlined text-[14px]">headphones</span> 342 listening
+                    </div>
+</div>
+<div>
+<h4 class="text-white text-base font-bold leading-tight truncate">Techno Lovers Unite</h4>
+<div class="flex items-center gap-2 mt-2">
+<img alt="User Avatar" class="w-5 h-5 rounded-full border border-white/20" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAwThZmCYOn5uIAWx4tP0wDuehF5aupwFDqIbxj5mzoDHJOqzxbKjagYWZhfswEazKs4Ml6QNC44BWS8c6DA90wA0VoI_nY-sTmoA40fiD_GFHzVQbBAauhamYvHhJIGehGBBpxK6Jf7L02Jnl3iMzDeXIWx7srX-TFUurH_c3GS3ABjjUjdkMVNCKbMs7FFi8LmjyaVJbY1jiGQgtMX-r8232aLwtR32DFrdGesbIATrW_9kmNE17pMfgzxRTxDbIEuL58DK6cLNk"/>
+<p class="text-[#ad92c9] text-xs font-medium truncate">Host: @dj_sola</p>
+</div>
+</div>
+</div>
+<!-- Live Card 2 -->
+<div class="snap-center shrink-0 w-[280px] rounded-xl bg-[#261933] p-3 shadow-lg border border-white/5 active:scale-95 transition-transform group">
+<div class="relative w-full aspect-[16/9] rounded-lg overflow-hidden mb-3">
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent z-10"></div>
+<div class="w-full h-full bg-cover bg-center transition-transform duration-700 group-hover:scale-110" data-alt="Abstract purple and blue lights visualizer background" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCN5YlTADOhwnG76KUFasgx7gqGi30_QRs3w0BODdx9sFde7Wsg-5gbOqPbFEjeBg8nloRS2ka0E74h8DUpmm-7PUEje3TcXGcXCbmI0trSgRoswjdYa5icEY6QQ2QNnwFekwOHUkMseEemCvoKJpG60jXc3zmu7zk94WvxGWFAGzE9rdq7-FNCSMdLynrBgviXlE9Fe6xRUYr6sBM5TIcwtS7RKk9vjPDXpAYnaESmPdgkOut_79NbrmA1F7aT0wwrxFTh6BtZHBk');"></div>
+<div class="absolute top-2 left-2 z-20 bg-accent-orange/90 backdrop-blur-sm text-white text-[10px] font-bold px-2 py-0.5 rounded-full uppercase tracking-wider flex items-center gap-1">
+<span class="material-symbols-outlined text-[12px]">sensors</span> Live
+                    </div>
+<div class="absolute bottom-2 left-2 z-20 flex items-center gap-1 text-white/90 text-xs font-medium">
+<span class="material-symbols-outlined text-[14px]">headphones</span> 120 listening
+                    </div>
+</div>
+<div>
+<h4 class="text-white text-base font-bold leading-tight truncate">Late Night Beats</h4>
+<div class="flex items-center gap-2 mt-2">
+<img alt="User Avatar" class="w-5 h-5 rounded-full border border-white/20" src="https://lh3.googleusercontent.com/aida-public/AB6AXuATQlZ6whlFW15rGJsvbZjiXQ-12dg8cx8uKnRhwU1ARo3w9LVA__6g9n81bfEdYlDwm1ysML7LAcnIMnL4vT0fqg-sSgQFQ1503IxgA4rlZprqRdhMUDE6kAlzXouyTYSalOKiL5nlIUZymvN_seaYcLCXmWDSLyFy2hjUXrZIWbcRibVjYsYqMJnT2xTc_Cgk6vHBO8efPmf6vGuXiSKiy12fI0GfxV8t2dxdpYu0S0cmQaFjZkZEKV2YVeW-strL4Gyn4l-FV-g"/>
+<p class="text-[#ad92c9] text-xs font-medium truncate">Host: @beat_maker</p>
+</div>
+</div>
+</div>
+<!-- Live Card 3 -->
+<div class="snap-center shrink-0 w-[280px] rounded-xl bg-[#261933] p-3 shadow-lg border border-white/5 active:scale-95 transition-transform group">
+<div class="relative w-full aspect-[16/9] rounded-lg overflow-hidden mb-3">
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent z-10"></div>
+<div class="w-full h-full bg-cover bg-center transition-transform duration-700 group-hover:scale-110" data-alt="Crowd dancing at a rave with pink lighting" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCsIjUA_HKCPuIxJwUsHYVXlVkUJpeXEPAp_ABddwoGgDdj4yFDtjbOboYdqqLMhDyTKNhT_RZWuYXqcWUl2KoSAw09-JAK_k6c672DhRXwETJGjuOdpwkmWvcA-xJpkHyotgogqjVfdUUexWT98MYOyyFi5z0Xu7aqdHA0nxt2m55dk-xNwe1I-zapvQ502MYpsfZpl6OOcF_tRJTbHQycTMpcamHxsXoXgWCEnZ3XdoAU34mOTheuNplax7__fhQODBF9ByXVtgY');"></div>
+<div class="absolute top-2 left-2 z-20 bg-accent-orange/90 backdrop-blur-sm text-white text-[10px] font-bold px-2 py-0.5 rounded-full uppercase tracking-wider flex items-center gap-1">
+<span class="material-symbols-outlined text-[12px]">sensors</span> Live
+                    </div>
+<div class="absolute bottom-2 left-2 z-20 flex items-center gap-1 text-white/90 text-xs font-medium">
+<span class="material-symbols-outlined text-[14px]">headphones</span> 85 listening
+                    </div>
+</div>
+<div>
+<h4 class="text-white text-base font-bold leading-tight truncate">Underground Vibes</h4>
+<div class="flex items-center gap-2 mt-2">
+<img alt="User Avatar" class="w-5 h-5 rounded-full border border-white/20" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD_hjDXSQTn-dsQ1i0Bvpg04c-kXbmxqEOabw_nVBraaqlcZ0jOwPozIaZxeiuaMqaIlOcTsgOQbXEDP2O-bCG94IRf4jD2x-E0wqU2GlGnsN92-U2NP5Mg-rERNfIilLB-B7RQHuHbJeeXQ0Hgvy6LTELSK8oY267sfMYU1fCOEThsP5iJd80loLSGL4r50UcdmO7A2h4b2pg3mmYjvp3GrFIr6mtT6uAaOYDKlJvK0i5HWQQ-pPetJR8hxZXWy6a8G50F1-_AacE"/>
+<p class="text-[#ad92c9] text-xs font-medium truncate">Host: @techno_king</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Top Moments Section -->
+<section class="relative z-10 mt-4 px-4">
+<h3 class="text-white text-xl font-bold mb-4">Top Moments</h3>
+<!-- Masonry Grid -->
+<div class="columns-2 gap-4 space-y-4">
+<!-- Moment Card 1 -->
+<div class="break-inside-avoid relative rounded-2xl overflow-hidden bg-[#261933] group">
+<div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent z-10 opacity-90"></div>
+<img alt="Close up of DJ mixing console controls" class="w-full h-auto object-cover aspect-[3/4]" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCDRP4xmBQpEl6dM-U7JSOCNWM_PG2IX22BlRCg6RzKrDX6nyYxzw2Foj3xHOvrd2BPLTgBMKVzVyzNW5gB4QV4ZYa8dh4cL08LuLj5V_rkE4x5cF6CoxiHJC5GP47G_Myl5xngvXF940CCjSnlYei830xU1NnO6BO23gnqynoCRU-3UWKiHVv0V7ZUE7wjLL2VLbRSR5P7IG2e-_i8i82aXRjnV9uKdmRD-ok292MoXGASmXIRv1iK3h48e8zeDTaOnZcc5p__MDM"/>
+<!-- Play Button -->
+<button class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-20 w-12 h-12 bg-white/20 backdrop-blur-md rounded-full flex items-center justify-center text-white border border-white/30 active:scale-90 transition-transform">
+<span class="material-symbols-outlined text-3xl" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+</button>
+<!-- Content Overlay -->
+<div class="absolute bottom-0 left-0 w-full p-3 z-20">
+<div class="flex items-center gap-2 mb-2">
+<!-- Waveform -->
+<div class="flex items-end gap-[2px] h-4">
+<div class="w-1 bg-primary rounded-full waveform-bar" style="height: 60%"></div>
+<div class="w-1 bg-primary/80 rounded-full waveform-bar" style="height: 100%"></div>
+<div class="w-1 bg-accent-orange rounded-full waveform-bar" style="height: 40%"></div>
+<div class="w-1 bg-primary rounded-full waveform-bar" style="height: 80%"></div>
+</div>
+<span class="text-xs font-bold text-white/90">0:45</span>
+</div>
+<div class="flex items-center gap-2">
+<div class="relative">
+<img alt="User Avatar" class="w-6 h-6 rounded-full border border-white/50" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCB7zB1PJALKhATzmImlftAxn1rFareODrAQksTBkOAlY1mgo62MgUSGYn0pYoyC4bU60T4zS4ovoxAf0zLO5UPij6KNdRKehBXHgE59evX64gHSYr_qkFzHpoMjiYsUVbHUmIGCXodJJmoqtEc7pyrq1up9phqqJVEpPaTrbiGFTLPJ4AlnvS6cZulJn9nLFnGoFkSDeazq-wjWLklQijwmj0TffmeLt8nNr3kuQlkItij5He9O4ejJfIK9b-JGICNTgmWz3GByaA"/>
+</div>
+<span class="text-xs text-white/90 font-medium truncate">@musicman</span>
+</div>
+</div>
+</div>
+<!-- Moment Card 2 -->
+<div class="break-inside-avoid relative rounded-2xl overflow-hidden bg-[#261933] group">
+<div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent z-10 opacity-90"></div>
+<img alt="Neon geometric patterns in dark purple environment" class="w-full h-auto object-cover aspect-[4/5]" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBkAaC02MCSaTNDQ_X8V6H-QsKK6ESHE7TAmU8gaNOZ2qVH9JfkI15SwQrsasrKG2GtU_pqBjLiycKdTGO7sxz54aY-hP3nrDdjjG3_1v8CZPdxIbInUUSq7CnDziBCHxoz_3AOHxu5Igor9-9BXvGO3R2EY1qvI5H96cJj97XO7TYi6VPGg6iWYe_n5LhdwS4xe4f-qS1Nw14sziXz_QLXEnN-36HBA7k1hXvYi9CG45Bt_XRCek0Lt_bWnk5dJc3EE6O_3SES0W0"/>
+<!-- Play Button -->
+<button class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-20 w-12 h-12 bg-white/20 backdrop-blur-md rounded-full flex items-center justify-center text-white border border-white/30 active:scale-90 transition-transform">
+<span class="material-symbols-outlined text-3xl" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+</button>
+<div class="absolute bottom-0 left-0 w-full p-3 z-20">
+<div class="flex items-center gap-2 mb-2">
+<div class="flex items-end gap-[2px] h-4">
+<div class="w-1 bg-primary rounded-full waveform-bar"></div>
+<div class="w-1 bg-primary/80 rounded-full waveform-bar"></div>
+<div class="w-1 bg-primary rounded-full waveform-bar"></div>
+</div>
+<span class="text-xs font-bold text-white/90">1:20</span>
+</div>
+<div class="flex items-center gap-2">
+<img alt="User Avatar" class="w-6 h-6 rounded-full border border-white/50" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDNvhrkVD7lGa1SJB8lpyus830OZNuEuoHOQdRnCZ-dWom6iGgtpFE-El9aItZcGj0tqbc_xLmV7SmrWM4R2uDD5sD9PmoiKuVchl_xasMqdrPU47FLJO_T4davNtOgchljAgnJ9Qjnb0W3JpvY04rKKhOdslUOnn_6GtbijPiKnQo0nRqLL1cz9yz0tTFq8QtEVe6oQu7JetpTdDo1NQ7N9rLryuplqMBjrr9PoGCnUqtffj8Z62IeU50edva-Twp8W8d7OJmYkic"/>
+<span class="text-xs text-white/90 font-medium truncate">@party_girl</span>
+</div>
+</div>
+</div>
+<!-- Moment Card 3 -->
+<div class="break-inside-avoid relative rounded-2xl overflow-hidden bg-[#261933] group">
+<div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent z-10 opacity-90"></div>
+<img alt="Surfer looking at waves during sunset" class="w-full h-auto object-cover aspect-[4/5]" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDCZiEs2wzqr8-AiUcY1tQAAVU8CSN8RpLaJNi9PzloYG0TtQASMaNOfELs3jtrgAdvY24b2GO_DXZKAFRuHbS5zWS9l6Awnt4KAiq1Tl5K7KPgEANl2B4Js3HSboxldLD8-OkLseXjQWeMAXZGFeUt1IowdFlcp3yrhhiBxZR1VSUKJsrRMoAa9Nq2BI-bFzsT49_Uj8MAUBnupyGNOgWIPxPVLLIi668UzWkBVmCxGh1wRMPAm7_aX8iCXov1y51gzHxSrLupdog"/>
+<button class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-20 w-12 h-12 bg-white/20 backdrop-blur-md rounded-full flex items-center justify-center text-white border border-white/30 active:scale-90 transition-transform">
+<span class="material-symbols-outlined text-3xl" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+</button>
+<div class="absolute bottom-0 left-0 w-full p-3 z-20">
+<div class="flex items-center gap-2 mb-2">
+<div class="flex items-end gap-[2px] h-4">
+<div class="w-1 bg-accent-orange rounded-full waveform-bar"></div>
+<div class="w-1 bg-primary rounded-full waveform-bar"></div>
+<div class="w-1 bg-primary/80 rounded-full waveform-bar"></div>
+</div>
+<span class="text-xs font-bold text-white/90">0:30</span>
+</div>
+<div class="flex items-center gap-2">
+<img alt="User Avatar" class="w-6 h-6 rounded-full border border-white/50" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDly9HeDe3IODY1c-kZ9NjtmRLwvthYsij9nkEzJtCkS3yOcz2E4kOf8rLlQRAjcAC3SHYdYsEhxbSF39Vk1hRm7tAXBGm63RiA6E3YRHC7VladKsZhTRE0fDRuJZWHrj5voT2ahkQjFu-bajtz6raUXUkO0vdPozg2IMgKMgYpVh4FmCyTuMI_e8WNKqcPn5j1RcUv_Mlnmad_WH3X4N0kg0Dsag8DQkfGBa63sJdhGaTvoURe-dg7dK6QkOFtfJKoEHG9lwsjtNw"/>
+<span class="text-xs text-white/90 font-medium truncate">@surfer_dude</span>
+</div>
+</div>
+</div>
+<!-- Moment Card 4 -->
+<div class="break-inside-avoid relative rounded-2xl overflow-hidden bg-[#261933] group">
+<div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent z-10 opacity-90"></div>
+<img alt="Microphone on stand in recording studio" class="w-full h-auto object-cover aspect-[3/4]" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBXpSDoO-rbq__TFTY1OYaCHR8t3eRW-roTc8pp_O488PJLY5VGOmS9atXF9zlaGfHtX7tbp94fVCrUEXUJqBTK9QCgfcjM99821pUUboTTynP2Y_uEUXQSxjULQutXBWhvIabdFlFuTedMn_1aNIipD-FU-0gkGyJ4k6XWA05TnwAHuqwffBGr7gn-aegbnUP8jql7ueLc73ndMtrABweYm1SFifKmKMI5wB7--ArJ3HbZ95xMtTYuLkcntcDOdKA2P4_H6I5LIQU"/>
+<button class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-20 w-12 h-12 bg-white/20 backdrop-blur-md rounded-full flex items-center justify-center text-white border border-white/30 active:scale-90 transition-transform">
+<span class="material-symbols-outlined text-3xl" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+</button>
+<div class="absolute bottom-0 left-0 w-full p-3 z-20">
+<div class="flex items-center gap-2 mb-2">
+<div class="flex items-end gap-[2px] h-4">
+<div class="w-1 bg-primary rounded-full waveform-bar"></div>
+<div class="w-1 bg-accent-orange rounded-full waveform-bar"></div>
+<div class="w-1 bg-primary rounded-full waveform-bar"></div>
+<div class="w-1 bg-primary/80 rounded-full waveform-bar"></div>
+</div>
+<span class="text-xs font-bold text-white/90">2:15</span>
+</div>
+<div class="flex items-center gap-2">
+<img alt="User Avatar" class="w-6 h-6 rounded-full border border-white/50" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAJIxXwFLvzVPWTRlXJRksKCkvZ7D-4h0rr394eWu8sN8sz87fVmSu5JH4PyDiyKzTGhHq8GiNMziTaYuqobFsGN6sv2j4sTyHPJakeMYLFE-GPBvnGpM3wQEqSSSWeUEkoRupZgshmEAVaBERXPjc7urMdj3UCcf6qEbvez-6IQtN7xOoXJNYz1JQRCQQOZFs-dBFlDhKCZeyxHI5Rmsn0DCxzWs3Y7Q5wgxzTONK7mNXiFGMQL_YgcQwyTsjAhsfraLKZEaqb9yc"/>
+<span class="text-xs text-white/90 font-medium truncate">@vocalist_ana</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Bottom Navigation -->
+<nav class="fixed bottom-0 w-full z-50 pb-safe">
+<div class="absolute inset-0 bg-[#1a1122]/80 backdrop-blur-xl border-t border-white/5"></div>
+<div class="relative flex justify-around items-center h-16 px-2">
+<button class="flex flex-col items-center justify-center w-14 gap-1 text-[#ad92c9] hover:text-white transition-colors">
+<span class="material-symbols-outlined text-2xl">home</span>
+</button>
+<button class="flex flex-col items-center justify-center w-14 gap-1 text-primary relative">
+<span class="absolute -top-3 w-8 h-1 bg-primary rounded-b-full shadow-[0_4px_12px_rgba(127,19,236,0.5)]"></span>
+<span class="material-symbols-outlined text-2xl font-bold" style="font-variation-settings: 'wght' 700;">search</span>
+</button>
+<button class="flex items-center justify-center w-12 h-12 rounded-full bg-gradient-to-tr from-primary to-accent-orange shadow-lg shadow-primary/40 -mt-6 border-4 border-[#1a1122] active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-white text-2xl">mic</span>
+</button>
+<button class="flex flex-col items-center justify-center w-14 gap-1 text-[#ad92c9] hover:text-white transition-colors">
+<span class="material-symbols-outlined text-2xl">notifications</span>
+</button>
+<button class="flex flex-col items-center justify-center w-14 gap-1 text-[#ad92c9] hover:text-white transition-colors">
+<div class="w-6 h-6 rounded-full overflow-hidden border-2 border-transparent hover:border-white transition-colors">
+<img alt="My Profile" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCfGobWdNe_Dvhj9Ff7SoZv1rOINHb2_LQi_uv1dbiGleQQJU1Kq3Mbiofa32MDUp-oQ-UTtntZaNjN2W3Uzun9fVQ-pMNJPJQcx8oDxj_8E4wOlRa1RZTdUot65DQWxzRKBXV9gYJJApKp53kJm8ufF-V6eNVXUc2IfZpORGVUps9Bh_9ECklYOjOuUWdpi_e8tYYpopFG8h8Mjo9dwtKDZAXqPBht6S5rfPGu-jDU4VeVFS0FL57o9L9tpFx-YTrLmBqfxN7i9js"/>
+</div>
+</button>
+</div>
+</nav>
+</body></html>

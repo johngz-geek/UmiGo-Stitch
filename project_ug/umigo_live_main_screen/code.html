@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>UmiGo - Live Rooms</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,typography"></script>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet"/>
+<script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#8B5CF6",
+                        secondary: "#F97316",
+                        "background-light": "#F8FAFC",
+                        "background-dark": "#0F172A",
+                        "surface-dark": "#1E293B",
+                        "accent-purple": "#A855F7",
+                        "accent-orange": "#FB923C",
+                    },
+                    fontFamily: {
+                        display: ["Outfit", "sans-serif"],
+                    },
+                    borderRadius: {
+                        DEFAULT: "1rem",
+                    },
+                },
+            },
+        };
+    </script>
+<style>
+        .neon-border-purple {
+            box-shadow: 0 0 10px rgba(139, 92, 246, 0.3);
+            border: 1.5px solid rgba(139, 92, 246, 0.5);
+        }
+        .neon-border-orange {
+            box-shadow: 0 0 10px rgba(249, 115, 22, 0.3);
+            border: 1.5px solid rgba(249, 115, 22, 0.5);
+        }
+        .glass-effect {
+            backdrop-filter: blur(8px);
+            background: rgba(30, 41, 59, 0.7);
+        }
+        ::-webkit-scrollbar {
+            display: none;
+        }
+        body {
+            min-height: max(884px, 100dvh);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100 min-h-screen">
+<div class="h-12 w-full flex items-center justify-between px-6 sticky top-0 z-50 bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-md">
+<span class="text-sm font-semibold">9:41</span>
+<div class="flex items-center gap-1.5">
+<span class="material-icons-round text-lg">signal_cellular_alt</span>
+<span class="material-icons-round text-lg">wifi</span>
+<span class="material-icons-round text-lg">battery_full</span>
+</div>
+</div>
+<header class="px-5 pt-2 pb-4 space-y-4 sticky top-12 z-40 bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-md">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-3">
+<img alt="UmiGo Logo" class="w-10 h-10 rounded-xl shadow-lg" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAhfmlN4bCqwjQ3esB5vHb-BfHbAMSRP__q48tLZBK396BC1Sklu1VElt8d10Y5IowKBMrRRik5GF5jiawZy-ITjK8A_k2Sa4scVwdKLvOnyufyu04Xqs-_v0BU2D4i_OXaEbPostXvtOlFBuKYlxNEWTmDw608dxE0G9bkix01An_A2SXs3yqXmD1aRRc5HPoyZYV4rYVTeGhM4fZJInc6YfSQFTcRFNCKKQxVF2Nxb5FwATjGqLXpW4UtNcUOYRhWMCaX8bGrXkA"/>
+<h1 class="text-2xl font-bold bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">Live Rooms</h1>
+</div>
+<div class="flex gap-2">
+<button class="p-2 rounded-full bg-slate-200/50 dark:bg-surface-dark flex items-center justify-center">
+<span class="material-icons-round">search</span>
+</button>
+<button class="p-2 rounded-full bg-slate-200/50 dark:bg-surface-dark flex items-center justify-center">
+<span class="material-icons-round">notifications_none</span>
+</button>
+</div>
+</div>
+<div class="flex gap-6 border-b border-slate-200 dark:border-slate-800">
+<button class="pb-2 border-b-2 border-primary text-primary font-semibold">Trending</button>
+<button class="pb-2 border-b-2 border-transparent text-slate-500 dark:text-slate-400 font-medium hover:text-primary transition-colors">Nearby</button>
+<button class="pb-2 border-b-2 border-transparent text-slate-500 dark:text-slate-400 font-medium hover:text-primary transition-colors">Following</button>
+</div>
+</header>
+<main class="px-5 pb-24">
+<section class="flex gap-3 overflow-x-auto py-4 -mx-5 px-5 scroll-smooth">
+<button class="flex-shrink-0 px-5 py-2 rounded-full bg-primary text-white font-medium shadow-lg shadow-primary/20">🔥 All</button>
+<button class="flex-shrink-0 px-5 py-2 rounded-full bg-slate-200 dark:bg-surface-dark text-slate-700 dark:text-slate-300 font-medium">🎵 Music</button>
+<button class="flex-shrink-0 px-5 py-2 rounded-full bg-slate-200 dark:bg-surface-dark text-slate-700 dark:text-slate-300 font-medium">🎮 Gaming</button>
+<button class="flex-shrink-0 px-5 py-2 rounded-full bg-slate-200 dark:bg-surface-dark text-slate-700 dark:text-slate-300 font-medium">💬 Dating</button>
+<button class="flex-shrink-0 px-5 py-2 rounded-full bg-slate-200 dark:bg-surface-dark text-slate-700 dark:text-slate-300 font-medium">⚽ Sports</button>
+</section>
+<div class="grid grid-cols-2 gap-4 mt-2">
+<div class="relative group overflow-hidden rounded-3xl bg-surface-dark neon-border-purple aspect-[3/4] flex flex-col justify-end p-4">
+<img alt="Music room background" class="absolute inset-0 w-full h-full object-cover opacity-60 group-hover:scale-110 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBKtUCa4b3Uz-ArWykj55glRQiFORezoHEpQ20iy4Hs2UvgJIu9xJQkAuZ6JCRel0zxe5SoD674rKjMvUr8B0u21ZgbAPNV3zLvgetTDaxNQScX_K-RYChouCs24dwyzf4xrGDhUI2VqfhFHXMh727356jLat-5_1-nrAwDD4R89W7Jmo4kfQpYuUNLleR4K8LvlkBliuTDAeOAC1jSUvE4T76b6UVsd_-0h4fRVwwu9fzViiT0sSN3Zel3dp_oxCU4E-CX0m1swZY"/>
+<div class="absolute inset-0 bg-gradient-to-t from-slate-900 via-slate-900/20 to-transparent"></div>
+<div class="relative z-10">
+<div class="flex items-center gap-1.5 mb-2">
+<span class="w-2 h-2 rounded-full bg-red-500 animate-pulse"></span>
+<span class="text-[10px] font-bold tracking-wider uppercase text-white/80">Music Live</span>
+</div>
+<h3 class="font-bold text-white text-lg leading-tight mb-3">Reggaeton Vibes 2024 ⚡️</h3>
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-1 text-white/90">
+<span class="material-icons-round text-sm">headphones</span>
+<span class="text-xs font-medium">1.2k</span>
+</div>
+<button class="px-4 py-1.5 bg-primary hover:bg-primary/90 text-white rounded-full text-xs font-bold transition-all transform active:scale-95 shadow-lg shadow-primary/30">Join</button>
+</div>
+</div>
+</div>
+<div class="relative group overflow-hidden rounded-3xl bg-surface-dark neon-border-orange aspect-[3/4] flex flex-col justify-end p-4">
+<img alt="Gaming room background" class="absolute inset-0 w-full h-full object-cover opacity-60 group-hover:scale-110 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDtqkMkhQz0smfDHbV4EkwsQx8_PNq3BQ7vWCwAmb1GZwQ_-QGk2ZIDwJ4-1N3WTlDI4LssPfpvFugRz-2pwlvVPr5pLy_KY8IEk-IGSQwXWYgjiWjzZqmWYItWC453eM3BKBEld2Cs7_y4mRkoX-tPblrAPIM1n0KdKKCuno01yJahdclnAJXEPF6Vq4WO4aU18RI4B8ZkU0cen7R-TbcXWb0dskX1d91mRkp6aobX2s2p0kPOe63SJ3mn-Ip2yruHBPv_Dmpo2MA"/>
+<div class="absolute inset-0 bg-gradient-to-t from-slate-900 via-slate-900/20 to-transparent"></div>
+<div class="relative z-10">
+<div class="flex items-center gap-1.5 mb-2">
+<span class="w-2 h-2 rounded-full bg-orange-500 animate-pulse"></span>
+<span class="text-[10px] font-bold tracking-wider uppercase text-white/80">Gaming Zone</span>
+</div>
+<h3 class="font-bold text-white text-lg leading-tight mb-3">LoL Tournament: Gossip &amp; Plays</h3>
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-1 text-white/90">
+<span class="material-icons-round text-sm">headphones</span>
+<span class="text-xs font-medium">840</span>
+</div>
+<button class="px-4 py-1.5 bg-secondary hover:bg-secondary/90 text-white rounded-full text-xs font-bold transition-all transform active:scale-95 shadow-lg shadow-secondary/30">Join</button>
+</div>
+</div>
+</div>
+<div class="relative group overflow-hidden rounded-3xl bg-slate-200 dark:bg-surface-dark aspect-[3/4] flex flex-col justify-end p-4">
+<img alt="Social room background" class="absolute inset-0 w-full h-full object-cover opacity-40 dark:opacity-40 group-hover:scale-110 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCSHw3lohHTMpqitCXYPOUye7Xmta7wfj_Ee1PK7POb5QOpX9fe0ehIv983C7jPzJiG8PAHwKMlnzxY1lde43QkastlsFUTr2Y_xUVX2v0Aut0cadzKr6AE-be3M4OnEVm9twMnRuH9bIpyfFDnFD1qcYpLjRyEW88u1s3qMrel3kYa0i_8ytP9PAbXrAgzv5tP7QWmC_z6gjMSenY5NL4bbJtIsOiRvkAylKGcwfB8jrzqP_nnuzeuT3IynQIgcQaFoNjPxAF6NI8"/>
+<div class="absolute inset-0 bg-gradient-to-t from-slate-100 dark:from-slate-900 via-transparent to-transparent"></div>
+<div class="relative z-10">
+<div class="flex items-center gap-1.5 mb-2">
+<span class="text-[10px] font-bold tracking-wider uppercase text-slate-500 dark:text-slate-400">Dating</span>
+</div>
+<h3 class="font-bold text-slate-900 dark:text-white text-lg leading-tight mb-3">Midnight Confessions...</h3>
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-1 text-slate-600 dark:text-white/70">
+<span class="material-icons-round text-sm">headphones</span>
+<span class="text-xs font-medium">2.1k</span>
+</div>
+<button class="px-4 py-1.5 bg-slate-900 dark:bg-white text-white dark:text-slate-900 rounded-full text-xs font-bold transition-all transform active:scale-95">Join</button>
+</div>
+</div>
+</div>
+<div class="relative group overflow-hidden rounded-3xl bg-slate-200 dark:bg-surface-dark aspect-[3/4] flex flex-col justify-end p-4">
+<img alt="Sports room background" class="absolute inset-0 w-full h-full object-cover opacity-40 dark:opacity-40 group-hover:scale-110 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC5G02_sNXQQwQI0iFEAYmNLsFNAk4SkgBx23ifdEv9JDwjKoAxKye1VJT6k_HQdBcSRy8hMFZXXvb73SpT7cv1mrFe1J5HDC7yXZKVSE5MFUEHnNUC5fI8wdklzBXlLNd9RQCqZAaTHr-9yNsvT8rbxC9Qi7ex01aMCrkewzR8ysjMpISu8ja8rTdiwmKTASKK5caulPGedhJ78ODVxNQom9HwlnHXLTFT1nI1VwYYb9H3dHUc8hpj0pcU8Ocdll7NrO79bvag6gU"/>
+<div class="absolute inset-0 bg-gradient-to-t from-slate-100 dark:from-slate-900 via-transparent to-transparent"></div>
+<div class="relative z-10">
+<div class="flex items-center gap-1.5 mb-2">
+<span class="text-[10px] font-bold tracking-wider uppercase text-slate-500 dark:text-slate-400">Sports</span>
+</div>
+<h3 class="font-bold text-slate-900 dark:text-white text-lg leading-tight mb-3">Real Madrid vs Barcelona: Debate</h3>
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-1 text-slate-600 dark:text-white/70">
+<span class="material-icons-round text-sm">headphones</span>
+<span class="text-xs font-medium">456</span>
+</div>
+<button class="px-4 py-1.5 bg-slate-900 dark:bg-white text-white dark:text-slate-900 rounded-full text-xs font-bold transition-all transform active:scale-95">Join</button>
+</div>
+</div>
+</div>
+<div class="relative group overflow-hidden rounded-3xl bg-slate-200 dark:bg-surface-dark aspect-[3/4] flex flex-col justify-end p-4">
+<img alt="Study room background" class="absolute inset-0 w-full h-full object-cover opacity-40 dark:opacity-40 group-hover:scale-110 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuApsDPwINnDXioN58PBeoFwhckd9hrCRFIzO0hasOsFTmfBek33Soo7VlRwmxl04v2DMx5VmK9IBVGldsZwde5G03AYMofpIaEzq9dolepu6uyxLkOkI4JCfJixnoFuUeOuGj5ytwNajSVbPITfpkRjt6163UAhRANUbzO9bV55GFb-TLINkcwNwtQK_2OCX04CH4rimaxPc8q1KN4lBEu-wkLNASUH-9hDjlWg6F2qRJDLT6irvg-pXS8J8gcRf_CGTcx-zLR2AMI"/>
+<div class="absolute inset-0 bg-gradient-to-t from-slate-100 dark:from-slate-900 via-transparent to-transparent"></div>
+<div class="relative z-10">
+<div class="flex items-center gap-1.5 mb-2">
+<span class="text-[10px] font-bold tracking-wider uppercase text-slate-500 dark:text-slate-400">Education</span>
+</div>
+<h3 class="font-bold text-slate-900 dark:text-white text-lg leading-tight mb-3">Study with me: Lofi &amp; Focus</h3>
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-1 text-slate-600 dark:text-white/70">
+<span class="material-icons-round text-sm">headphones</span>
+<span class="text-xs font-medium">321</span>
+</div>
+<button class="px-4 py-1.5 bg-slate-900 dark:bg-white text-white dark:text-slate-900 rounded-full text-xs font-bold transition-all transform active:scale-95">Join</button>
+</div>
+</div>
+</div>
+<div class="relative group overflow-hidden rounded-3xl bg-slate-200 dark:bg-surface-dark aspect-[3/4] flex flex-col justify-end p-4">
+<img alt="Chill room background" class="absolute inset-0 w-full h-full object-cover opacity-40 dark:opacity-40 group-hover:scale-110 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBq_45iDK7fMq8tD2YjO5rw-bJePKNBWUv2oP8S20iUfiq6ir4e6b2KuNR3B3xwGr10MgMZxZEYU5Evr_2XEK3ciiqSs03HCABF2RwuAUuySnp2SJuAmp4dasNpcWOReHJHoRjCi30pcTxjltso0BXtFMT4mbm0P-RSIpKCV0Rou-4GJNvpyqOHIJVk285wz_4eRIkHnfF8qBve4nmcGveeeweFKw2yYmJ6BxeO005oPQWHemSy07azwiNJxVJIaXgRoa5IRPY9Ta0"/>
+<div class="absolute inset-0 bg-gradient-to-t from-slate-100 dark:from-slate-900 via-transparent to-transparent"></div>
+<div class="relative z-10">
+<div class="flex items-center gap-1.5 mb-2">
+<span class="text-[10px] font-bold tracking-wider uppercase text-slate-500 dark:text-slate-400">Music</span>
+</div>
+<h3 class="font-bold text-slate-900 dark:text-white text-lg leading-tight mb-3">Indie Spanish Only 🎸</h3>
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-1 text-slate-600 dark:text-white/70">
+<span class="material-icons-round text-sm">headphones</span>
+<span class="text-xs font-medium">1.5k</span>
+</div>
+<button class="px-4 py-1.5 bg-slate-900 dark:bg-white text-white dark:text-slate-900 rounded-full text-xs font-bold transition-all transform active:scale-95">Join</button>
+</div>
+</div>
+</div>
+</div>
+</main>
+<button class="fixed bottom-24 right-6 w-14 h-14 rounded-full bg-gradient-to-tr from-primary to-secondary text-white shadow-2xl flex items-center justify-center z-50 transform hover:scale-110 active:scale-90 transition-all">
+<span class="material-icons-round text-3xl">mic</span>
+</button>
+<nav class="fixed bottom-0 left-0 right-0 h-20 bg-white/80 dark:bg-slate-900/80 backdrop-blur-xl border-t border-slate-200 dark:border-slate-800 grid grid-cols-5 items-center z-50">
+<button class="flex flex-col items-center gap-1 text-slate-400 dark:text-slate-500 hover:text-slate-600 dark:hover:text-slate-300 transition-colors">
+<span class="material-icons-round text-2xl">explore</span>
+<span class="text-[10px] font-medium">Discover</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-slate-400 dark:text-slate-500 hover:text-slate-600 dark:hover:text-slate-300 transition-colors">
+<span class="material-icons-round text-2xl">slow_motion_video</span>
+<span class="text-[10px] font-medium">Moment</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-primary">
+<span class="material-icons-round text-2xl">sensors</span>
+<span class="text-[10px] font-bold">Live</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-slate-400 dark:text-slate-500 hover:text-slate-600 dark:hover:text-slate-300 transition-colors">
+<span class="material-icons-round text-2xl">chat_bubble_outline</span>
+<span class="text-[10px] font-medium">Message</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-slate-400 dark:text-slate-500 hover:text-slate-600 dark:hover:text-slate-300 transition-colors">
+<span class="material-icons-round text-2xl">person_outline</span>
+<span class="text-[10px] font-medium">Me</span>
+</button>
+</nav>
+<div class="fixed bottom-1.5 left-1/2 -translate-x-1/2 w-32 h-1 bg-slate-300 dark:bg-slate-700 rounded-full z-50"></div>
+</body></html>

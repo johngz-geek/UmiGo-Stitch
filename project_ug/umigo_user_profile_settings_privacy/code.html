@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>UmiGo Privacy Settings</title>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&amp;family=Noto+Sans:ital,wght@0,100..900;1,100..900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Config -->
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#7f13ec",
+                        "background-light": "#f7f6f8",
+                        "background-dark": "#191022",
+                        "card-dark": "#251c2e",
+                        "text-secondary": "#ad92c9",
+                    },
+                    fontFamily: {
+                        "display": ["Plus Jakarta Sans", "sans-serif"],
+                        "body": ["Noto Sans", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "1rem", 
+                        "lg": "1.5rem", 
+                        "xl": "2rem", 
+                        "2xl": "2.5rem",
+                        "3xl": "3rem", 
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        /* Custom scrollbar for better aesthetics */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #191022; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #362348; 
+            border-radius: 3px;
+        }
+        
+        /* Toggle Switch Animation */
+        .toggle-checkbox:checked {
+            right: 0;
+            border-color: #68D391;
+        }
+        .toggle-checkbox:checked + .toggle-label {
+            background-color: #68D391;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display text-white overflow-x-hidden antialiased selection:bg-primary selection:text-white">
+<div class="relative flex h-full min-h-screen w-full flex-col max-w-md mx-auto bg-background-light dark:bg-background-dark shadow-2xl overflow-hidden">
+<!-- Header -->
+<header class="sticky top-0 z-50 flex items-center justify-between px-4 py-3 bg-background-light/90 dark:bg-background-dark/90 backdrop-blur-md border-b border-gray-200/5 dark:border-white/5">
+<button class="flex size-10 shrink-0 items-center justify-center rounded-full active:bg-gray-200 dark:active:bg-white/10 transition-colors">
+<span class="material-symbols-outlined text-[28px] text-gray-900 dark:text-white">chevron_left</span>
+</button>
+<h1 class="text-lg font-bold leading-tight tracking-tight flex-1 text-center pr-10 text-gray-900 dark:text-white">Privacy</h1>
+</header>
+<!-- Main Content Scroll Area -->
+<main class="flex-1 flex flex-col gap-6 px-4 py-6 pb-12">
+<!-- Section: Visibility -->
+<section>
+<div class="flex items-center gap-2 mb-3 px-2">
+<span class="material-symbols-outlined text-primary text-[20px]">visibility</span>
+<h3 class="text-xs font-bold tracking-widest text-gray-500 dark:text-text-secondary uppercase">Visibility</h3>
+</div>
+<div class="flex flex-col overflow-hidden rounded-[24px] bg-white dark:bg-card-dark shadow-sm border border-gray-100 dark:border-white/5">
+<!-- Item 1 -->
+<div class="flex items-center justify-between p-4 min-h-[64px] border-b border-gray-100 dark:border-white/5 last:border-0">
+<span class="text-base font-medium text-gray-900 dark:text-white">Hide Online Status</span>
+<label class="relative inline-flex items-center cursor-pointer group">
+<input class="sr-only peer" type="checkbox"/>
+<div class="w-[52px] h-[32px] bg-gray-200 dark:bg-[#362348] peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-[28px] after:w-[28px] after:transition-all after:shadow-md peer-checked:bg-gradient-to-r peer-checked:from-primary peer-checked:to-[#ff9f00]"></div>
+</label>
+</div>
+<!-- Item 2 -->
+<div class="flex items-center justify-between p-4 min-h-[64px] border-b border-gray-100 dark:border-white/5 last:border-0">
+<span class="text-base font-medium text-gray-900 dark:text-white">Private Profile</span>
+<label class="relative inline-flex items-center cursor-pointer group">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-[52px] h-[32px] bg-gray-200 dark:bg-[#362348] peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-[28px] after:w-[28px] after:transition-all after:shadow-md peer-checked:bg-gradient-to-r peer-checked:from-primary peer-checked:to-[#ff9f00]"></div>
+</label>
+</div>
+<!-- Item 3 (Two lines) -->
+<div class="flex items-center justify-between p-4 min-h-[72px] last:border-0">
+<div class="flex flex-col mr-4">
+<span class="text-base font-medium text-gray-900 dark:text-white">Stealth Mode</span>
+<span class="text-sm text-gray-500 dark:text-text-secondary mt-0.5">You won't appear in visitor lists</span>
+</div>
+<label class="relative inline-flex items-center cursor-pointer shrink-0 group">
+<input class="sr-only peer" type="checkbox"/>
+<div class="w-[52px] h-[32px] bg-gray-200 dark:bg-[#362348] peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-[28px] after:w-[28px] after:transition-all after:shadow-md peer-checked:bg-gradient-to-r peer-checked:from-primary peer-checked:to-[#ff9f00]"></div>
+</label>
+</div>
+</div>
+</section>
+<!-- Section: Interactions -->
+<section>
+<div class="flex items-center gap-2 mb-3 px-2">
+<span class="material-symbols-outlined text-primary text-[20px]">chat_bubble</span>
+<h3 class="text-xs font-bold tracking-widest text-gray-500 dark:text-text-secondary uppercase">Interactions</h3>
+</div>
+<div class="flex flex-col overflow-hidden rounded-[24px] bg-white dark:bg-card-dark shadow-sm border border-gray-100 dark:border-white/5">
+<!-- Selection Row 1 -->
+<button class="flex items-center justify-between p-4 min-h-[64px] border-b border-gray-100 dark:border-white/5 active:bg-gray-50 dark:active:bg-white/5 transition-colors w-full text-left">
+<span class="text-base font-medium text-gray-900 dark:text-white">Who can message me</span>
+<div class="flex items-center gap-2">
+<span class="text-primary font-medium text-sm">Everyone</span>
+<span class="material-symbols-outlined text-gray-400 text-[20px]">chevron_right</span>
+</div>
+</button>
+<!-- Selection Row 2 -->
+<button class="flex items-center justify-between p-4 min-h-[64px] border-b border-gray-100 dark:border-white/5 active:bg-gray-50 dark:active:bg-white/5 transition-colors w-full text-left">
+<span class="text-base font-medium text-gray-900 dark:text-white">Who can call me</span>
+<div class="flex items-center gap-2">
+<span class="text-gray-500 dark:text-text-secondary text-sm">Friends</span>
+<span class="material-symbols-outlined text-gray-400 text-[20px]">chevron_right</span>
+</div>
+</button>
+<!-- Item 3 -->
+<div class="flex items-center justify-between p-4 min-h-[64px] last:border-0">
+<div class="flex flex-col mr-4">
+<span class="text-base font-medium text-gray-900 dark:text-white">Show location on Map</span>
+</div>
+<label class="relative inline-flex items-center cursor-pointer shrink-0 group">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-[52px] h-[32px] bg-gray-200 dark:bg-[#362348] peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-[28px] after:w-[28px] after:transition-all after:shadow-md peer-checked:bg-gradient-to-r peer-checked:from-primary peer-checked:to-[#ff9f00]"></div>
+</label>
+</div>
+</div>
+</section>
+<!-- Section: Content -->
+<section>
+<div class="flex items-center gap-2 mb-3 px-2">
+<span class="material-symbols-outlined text-primary text-[20px]">photo_library</span>
+<h3 class="text-xs font-bold tracking-widest text-gray-500 dark:text-text-secondary uppercase">Content</h3>
+</div>
+<div class="flex flex-col overflow-hidden rounded-[24px] bg-white dark:bg-card-dark shadow-sm border border-gray-100 dark:border-white/5">
+<!-- Item 1 -->
+<div class="flex items-center justify-between p-4 min-h-[64px] border-b border-gray-100 dark:border-white/5 last:border-0">
+<span class="text-base font-medium text-gray-900 dark:text-white pr-4">Hide my Moments from strangers</span>
+<label class="relative inline-flex items-center cursor-pointer shrink-0 group">
+<input class="sr-only peer" type="checkbox"/>
+<div class="w-[52px] h-[32px] bg-gray-200 dark:bg-[#362348] peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-[28px] after:w-[28px] after:transition-all after:shadow-md peer-checked:bg-gradient-to-r peer-checked:from-primary peer-checked:to-[#ff9f00]"></div>
+</label>
+</div>
+<!-- Item 2 -->
+<div class="flex items-center justify-between p-4 min-h-[64px] last:border-0">
+<span class="text-base font-medium text-gray-900 dark:text-white pr-4">Block sensitive content</span>
+<label class="relative inline-flex items-center cursor-pointer shrink-0 group">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-[52px] h-[32px] bg-gray-200 dark:bg-[#362348] peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-[28px] after:w-[28px] after:transition-all after:shadow-md peer-checked:bg-gradient-to-r peer-checked:from-primary peer-checked:to-[#ff9f00]"></div>
+</label>
+</div>
+</div>
+</section>
+<!-- Section: Safety & Data -->
+<section>
+<div class="flex items-center gap-2 mb-3 px-2">
+<span class="material-symbols-outlined text-primary text-[20px]">shield_lock</span>
+<h3 class="text-xs font-bold tracking-widest text-gray-500 dark:text-text-secondary uppercase">Safety &amp; Data</h3>
+</div>
+<div class="flex flex-col overflow-hidden rounded-[24px] bg-white dark:bg-card-dark shadow-sm border border-gray-100 dark:border-white/5">
+<!-- Blocked Users -->
+<button class="flex items-center justify-between p-4 min-h-[64px] border-b border-gray-100 dark:border-white/5 active:bg-gray-50 dark:active:bg-white/5 transition-colors w-full text-left group">
+<div class="flex items-center gap-3">
+<div class="flex items-center justify-center size-8 rounded-full bg-red-500/10 text-red-500">
+<span class="material-symbols-outlined text-[18px]">block</span>
+</div>
+<span class="text-base font-medium text-gray-900 dark:text-white">Blocked Users</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="text-gray-400 text-sm">12</span>
+<span class="material-symbols-outlined text-gray-400 text-[20px] group-hover:text-white transition-colors">chevron_right</span>
+</div>
+</button>
+<!-- Personal Data -->
+<button class="flex items-center justify-between p-4 min-h-[64px] active:bg-gray-50 dark:active:bg-white/5 transition-colors w-full text-left group">
+<div class="flex items-center gap-3">
+<div class="flex items-center justify-center size-8 rounded-full bg-blue-500/10 text-blue-500">
+<span class="material-symbols-outlined text-[18px]">folder_shared</span>
+</div>
+<span class="text-base font-medium text-gray-900 dark:text-white">Personal Data &amp; Permissions</span>
+</div>
+<span class="material-symbols-outlined text-gray-400 text-[20px] group-hover:text-white transition-colors">chevron_right</span>
+</button>
+</div>
+</section>
+<div class="text-center mt-4 mb-2">
+<p class="text-xs text-gray-500 dark:text-white/20">Version 2.4.0 (Build 412)</p>
+</div>
+</main>
+</div>
+</body></html>

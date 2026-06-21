@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>UmiGo Special ID Store</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#af25f4",
+                        "accent-gold": "#FFD700",
+                        "accent-orange": "#FF8C00",
+                        "obsidian": "#0A0A0A",
+                        "obsidian-light": "#1A1A1A",
+                        "background-light": "#f7f5f8",
+                        "background-dark": "#0A0A0A", 
+                    },
+                    fontFamily: {
+                        "display": ["Plus Jakarta Sans", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "1rem", "lg": "1.5rem", "xl": "2rem", "full": "9999px"},
+                    boxShadow: {
+                        'glow-gold': '0 0 20px rgba(255, 215, 0, 0.3)',
+                        'glow-primary': '0 0 15px rgba(175, 37, 244, 0.4)',
+                        'neon-text': '0 0 10px rgba(175, 37, 244, 0.8), 0 0 20px rgba(175, 37, 244, 0.4)',
+                    },
+                    animation: {
+                        'strike': 'strike 1s ease-out forwards',
+                        'shockwave': 'shockwave 1s ease-out 0.4s forwards',
+                        'pop-in': 'popIn 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275) 0.5s forwards',
+                        'float': 'float 3s ease-in-out infinite',
+                        'pulse-neon': 'pulseNeon 2s infinite',
+                        'particle-1': 'flyOut1 1s ease-out 0.4s forwards',
+                        'particle-2': 'flyOut2 1s ease-out 0.4s forwards',
+                        'particle-3': 'flyOut3 1s ease-out 0.4s forwards',
+                        'particle-4': 'flyOut4 1s ease-out 0.4s forwards',
+                        'spin-slow': 'spin 12s linear infinite',
+                    },
+                    keyframes: {
+                        strike: {
+                            '0%': { transform: 'rotate(-45deg) scale(0.8)', opacity: '0' },
+                            '30%': { transform: 'rotate(20deg) scale(1.1)', opacity: '1' },
+                            '40%': { transform: 'rotate(-10deg) scale(1)' },
+                            '100%': { transform: 'rotate(0deg) scale(1)' },
+                        },
+                        shockwave: {
+                            '0%': { transform: 'scale(0.5)', opacity: '0.8', borderWidth: '20px' },
+                            '100%': { transform: 'scale(3)', opacity: '0', borderWidth: '0px' },
+                        },
+                        popIn: {
+                            '0%': { transform: 'scale(0.5) translateY(20px)', opacity: '0' },
+                            '100%': { transform: 'scale(1) translateY(0)', opacity: '1' },
+                        },
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        },
+                        pulseNeon: {
+                            '0%, 100%': { textShadow: '0 0 10px rgba(175, 37, 244, 0.6)' },
+                            '50%': { textShadow: '0 0 20px rgba(175, 37, 244, 1), 0 0 30px rgba(255, 140, 0, 0.5)' },
+                        },
+                        flyOut1: { '0%': { transform: 'translate(0,0) scale(1)', opacity: 1 }, '100%': { transform: 'translate(-100px, -100px) scale(0)', opacity: 0 } },
+                        flyOut2: { '0%': { transform: 'translate(0,0) scale(1)', opacity: 1 }, '100%': { transform: 'translate(100px, -80px) scale(0)', opacity: 0 } },
+                        flyOut3: { '0%': { transform: 'translate(0,0) scale(1)', opacity: 1 }, '100%': { transform: 'translate(-80px, 80px) scale(0)', opacity: 0 } },
+                        flyOut4: { '0%': { transform: 'translate(0,0) scale(1)', opacity: 1 }, '100%': { transform: 'translate(90px, 90px) scale(0)', opacity: 0 } },
+                    }
+                },
+            },
+        }
+    </script>
+<style>.gold-shimmer {
+            background: linear-gradient(135deg, #FFD700 0%, #FFA500 50%, #FFD700 100%);
+            background-size: 200% 200%;
+            animation: shimmer 4s ease infinite;
+        }
+        @keyframes shimmer {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        .ray-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            overflow: hidden;
+            border-radius: 2rem;
+            pointer-events: none;
+        }
+        .ray {
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 60%);
+            animation: rotate 10s linear infinite;
+        }
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }.text-metallic {
+            background: linear-gradient(to bottom, #ffffff 0%, #dcdcdc 50%, #888888 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }.text-gold-gradient {
+            background: linear-gradient(to bottom, #FFD700 0%, #B8860B 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }.gavel-gradient {
+             background: radial-gradient(circle at 30% 30%, #FFD700, #DAA520, #8B4513);
+             -webkit-background-clip: text;
+             background-clip: text;
+             color: transparent;
+             filter: drop-shadow(0 4px 6px rgba(0,0,0,0.5));
+        }
+        body {
+            min-height: max(884px, 100dvh);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display antialiased text-white selection:bg-primary selection:text-white">
+<div class="relative flex h-full min-h-screen w-full flex-col overflow-x-hidden max-w-md mx-auto border-x border-obsidian-light/50 shadow-2xl">
+<div class="fixed inset-0 z-[100] flex flex-col items-center justify-center overflow-hidden max-w-md mx-auto">
+<div class="absolute inset-0 bg-obsidian/90 backdrop-blur-xl transition-all duration-1000"></div>
+<div class="absolute top-1/4 left-1/2 -translate-x-1/2 w-80 h-80 bg-primary/20 rounded-full blur-[100px] animate-pulse"></div>
+<div class="absolute bottom-1/4 left-1/2 -translate-x-1/2 w-80 h-80 bg-accent-orange/10 rounded-full blur-[80px]"></div>
+<div class="relative z-10 w-full px-6 flex flex-col items-center h-full pt-16 pb-8">
+<div class="mb-6 text-center opacity-0 animate-pop-in" style="animation-delay: 0.2s">
+<h1 class="text-4xl font-black italic tracking-tighter text-metallic animate-pulse-neon drop-shadow-lg">
+                        BID<br/>SUCCESSFUL!
+                    </h1>
+</div>
+<div class="relative flex items-center justify-center size-64 mb-4">
+<div class="absolute inset-0 flex items-center justify-center opacity-50">
+<div class="w-[200%] h-[200%] bg-[conic-gradient(from_0deg_at_50%_50%,transparent_0deg,rgba(255,215,0,0.1)_30deg,transparent_60deg)] animate-spin-slow"></div>
+</div>
+<div class="absolute size-24 rounded-full border-4 border-primary opacity-0 animate-shockwave"></div>
+<div class="absolute size-24 rounded-full border-2 border-accent-orange opacity-0 animate-shockwave" style="animation-delay: 0.5s"></div>
+<div class="absolute size-3 bg-primary rounded-full opacity-0 animate-particle-1"></div>
+<div class="absolute size-2 bg-accent-orange rounded-full opacity-0 animate-particle-2"></div>
+<div class="absolute size-4 bg-accent-gold rotate-45 opacity-0 animate-particle-3"></div> 
+<div class="absolute size-2 bg-purple-400 rounded-full opacity-0 animate-particle-4"></div>
+<div class="relative z-20 animate-strike origin-bottom-right">
+<span class="material-symbols-outlined text-[140px] gavel-gradient transform rotate-[-10deg]">gavel</span>
+</div>
+<div class="absolute bottom-6 w-32 h-8 bg-obsidian rounded-[100%] border-t border-white/20 shadow-[0_0_30px_rgba(175,37,244,0.6)] z-10"></div>
+</div>
+<div class="w-full opacity-0 animate-pop-in shadow-2xl" style="animation-delay: 0.6s">
+<div class="relative bg-gradient-to-br from-obsidian-light to-black border-2 border-accent-gold rounded-2xl p-6 flex flex-col items-center gap-4 overflow-hidden group">
+<div class="absolute inset-0 bg-gradient-to-r from-transparent via-white/5 to-transparent -skew-x-12 translate-x-[-200%] animate-[shimmer_3s_infinite_1s]"></div>
+<div class="bg-accent-gold/20 border border-accent-gold/50 rounded-full px-3 py-1 flex items-center gap-1">
+<span class="material-symbols-outlined text-accent-gold text-sm">verified</span>
+<span class="text-[10px] font-bold text-accent-gold uppercase tracking-widest">Highest Bidder</span>
+</div>
+<h2 class="text-5xl font-extrabold text-white tracking-tight drop-shadow-md">88888</h2>
+<div class="flex flex-col items-center border-t border-white/10 w-full pt-3">
+<span class="text-white/50 text-xs font-semibold uppercase">Current Bid</span>
+<div class="flex items-center gap-1 text-accent-gold text-2xl font-bold">
+                                50,000 <span class="material-symbols-outlined">monetization_on</span>
+</div>
+</div>
+</div>
+</div>
+<p class="mt-6 text-center text-white/70 font-medium opacity-0 animate-pop-in" style="animation-delay: 0.8s">
+                    Your bid of <span class="text-white">50,000 Coins</span> is now leading!<br/>Good luck!
+                </p>
+<div class="mt-auto w-full flex flex-col gap-3 opacity-0 animate-pop-in" style="animation-delay: 1s">
+<button class="w-full h-14 rounded-xl bg-gradient-to-r from-primary to-accent-orange text-white font-bold text-lg shadow-lg shadow-primary/30 flex items-center justify-center gap-2 hover:scale-[1.02] active:scale-95 transition-all">
+<span class="material-symbols-outlined">ios_share</span> Share the News
+                    </button>
+<button class="w-full h-12 rounded-xl text-white/50 font-semibold text-sm hover:text-white hover:bg-white/5 transition-all">
+                        Continue to Store
+                    </button>
+</div>
+</div>
+</div>
+<header class="sticky top-0 z-0 flex items-center justify-between px-4 py-3 bg-obsidian/90 backdrop-blur-md border-b border-white/5 blur-[2px]">
+<button class="flex size-10 items-center justify-center rounded-full text-white hover:bg-white/10 active:scale-95 transition-all">
+<span class="material-symbols-outlined">arrow_back</span>
+</button>
+<h1 class="text-white text-lg font-bold leading-tight tracking-tight">Special ID Store</h1>
+<button class="flex size-10 items-center justify-center rounded-full text-white hover:bg-white/10 active:scale-95 transition-all relative">
+<span class="material-symbols-outlined">gavel</span>
+<span class="absolute top-2 right-2 size-2 bg-primary rounded-full ring-2 ring-obsidian"></span>
+</button>
+</header>
+<main class="flex-1 flex flex-col p-4 gap-6 pb-8 blur-[2px] pointer-events-none select-none">
+<section class="flex flex-col gap-3">
+<div class="flex items-center justify-between px-1">
+<span class="text-xs font-bold uppercase tracking-wider text-accent-gold flex items-center gap-1">
+<span class="material-symbols-outlined text-sm">star</span> Featured ID of the Day
+                    </span>
+<span class="text-xs text-white/40">Ends in 04:22:10</span>
+</div>
+<div class="relative w-full aspect-[4/3] rounded-xl overflow-hidden shadow-glow-gold group cursor-pointer transition-transform duration-500 hover:scale-[1.02]">
+<div class="absolute inset-0 gold-shimmer opacity-90"></div>
+<div class="ray-container">
+<div class="ray"></div>
+</div>
+<div class="relative h-full flex flex-col items-center justify-center p-6 text-center z-10">
+<div class="mb-2 px-3 py-1 bg-black/20 backdrop-blur-sm rounded-full border border-white/10">
+<span class="text-[10px] font-bold text-white uppercase tracking-widest">Legendary Tier</span>
+</div>
+<h2 class="text-6xl font-extrabold text-obsidian tracking-tighter drop-shadow-sm mb-1">88888</h2>
+<div class="mt-auto w-full flex flex-col gap-3">
+<div class="flex flex-col items-center">
+<span class="text-obsidian/70 text-sm font-semibold">Current Bid</span>
+<span class="text-obsidian text-2xl font-bold flex items-center gap-1">
+                                    50,000 <span class="material-symbols-outlined text-[20px]">monetization_on</span>
+</span>
+</div>
+<button class="w-full h-12 bg-obsidian text-white rounded-full font-bold text-sm shadow-lg flex items-center justify-center gap-2 hover:bg-obsidian-light active:scale-95 transition-all">
+<span class="material-symbols-outlined text-[18px] text-primary">bolt</span> Quick Bid
+                            </button>
+</div>
+</div>
+</div>
+</section>
+<div class="flex p-1 bg-obsidian-light rounded-full border border-white/5">
+<button class="flex-1 py-2 px-4 rounded-full bg-primary text-white text-sm font-bold shadow-sm transition-all">Buy Now</button>
+<button class="flex-1 py-2 px-4 rounded-full text-white/50 text-sm font-medium hover:text-white transition-all">Live Auctions</button>
+</div>
+<section class="flex flex-col gap-4">
+<h3 class="text-white text-lg font-bold px-1">Fixed Price</h3>
+<div class="flex flex-col gap-3">
+<div class="group flex items-center justify-between p-4 bg-obsidian-light rounded-xl border border-white/5 hover:border-primary/50 transition-colors">
+<div class="flex items-center gap-4">
+<div class="size-14 rounded-lg bg-gradient-to-br from-gray-800 to-black flex items-center justify-center border border-white/10 shadow-inner">
+<span class="text-xl font-bold text-white/90">#</span>
+</div>
+<div class="flex flex-col">
+<span class="text-xl font-bold text-white tracking-tight group-hover:text-primary transition-colors">7777</span>
+<span class="text-sm text-primary flex items-center gap-1">
+                                    25,000 <span class="material-symbols-outlined text-[14px]">monetization_on</span>
+</span>
+</div>
+</div>
+<button class="h-9 px-5 bg-white/10 hover:bg-white/20 text-white rounded-full text-sm font-semibold transition-all active:scale-95">
+                            Buy
+                        </button>
+</div>
+</div>
+</section>
+</main>
+</div>
+
+</body></html>

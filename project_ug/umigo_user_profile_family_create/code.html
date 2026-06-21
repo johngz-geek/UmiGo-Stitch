@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Create Family Identity Setup</title>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Spline+Sans:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Config -->
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#7d3fe9",
+                        "background-light": "#f2f2f2",
+                        "background-dark": "#1a1a1a",
+                        "surface-dark": "#2C2C2C",
+                        "brand-violet": "#7C3AED",
+                        "brand-orange": "#FF7A00",
+                    },
+                    fontFamily: {
+                        "display": ["Spline Sans", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.5rem",
+                        "lg": "1rem",
+                        "xl": "1.5rem",
+                        "2xl": "1.75rem",
+                        "3xl": "1.5rem", // Matching the desired 24px look
+                        "full": "9999px"
+                    },
+                    boxShadow: {
+                        "glow": "0 0 20px rgba(124, 58, 237, 0.3)",
+                        "glow-strong": "0 0 30px rgba(124, 58, 237, 0.5)",
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        /* Custom scrollbar hiding for cleaner mobile look */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display antialiased text-slate-900 dark:text-white selection:bg-brand-violet selection:text-white h-screen overflow-hidden">
+<!-- Main Mobile Container -->
+<div class="relative flex h-full w-full max-w-md mx-auto flex-col overflow-hidden bg-background-light dark:bg-background-dark shadow-2xl">
+<!-- Header -->
+<header class="flex items-center justify-between px-6 pt-12 pb-4 z-20 bg-background-light dark:bg-background-dark">
+<button class="group flex h-10 w-10 items-center justify-center rounded-full bg-transparent hover:bg-white/10 transition-colors duration-200">
+<span class="material-symbols-outlined text-slate-900 dark:text-white text-2xl group-hover:-translate-x-0.5 transition-transform">arrow_back</span>
+</button>
+<h2 class="text-slate-900 dark:text-white text-lg font-extrabold tracking-tight">Create Your Family</h2>
+<div class="w-10"></div> <!-- Spacer for centering -->
+</header>
+<!-- Content Scroll Area -->
+<main class="flex-1 overflow-y-auto no-scrollbar px-6 pb-32 pt-4">
+<!-- Hero / Uploader Section -->
+<div class="flex flex-col items-center justify-center mb-10">
+<div class="relative group cursor-pointer">
+<!-- Glow Effect Background -->
+<div class="absolute -inset-1 rounded-full bg-gradient-to-tr from-brand-violet to-brand-orange blur-lg opacity-40 group-hover:opacity-60 transition duration-500"></div>
+<!-- Avatar Circle Container with Gradient Border -->
+<div class="relative h-36 w-36 rounded-full p-[3px] bg-gradient-to-tr from-brand-violet to-brand-orange shadow-glow">
+<div class="h-full w-full rounded-full bg-surface-dark flex items-center justify-center overflow-hidden relative">
+<!-- Default State Icon -->
+<span class="material-symbols-outlined text-5xl text-gray-500/50 group-hover:text-gray-400 transition-colors duration-300">groups</span>
+<!-- Overlay for hover hint -->
+<div class="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+<span class="material-symbols-outlined text-white text-3xl">photo_camera</span>
+</div>
+</div>
+</div>
+<!-- Camera Action Badge -->
+<div class="absolute bottom-1 right-1 h-10 w-10 bg-white rounded-full flex items-center justify-center shadow-lg transform group-hover:scale-110 transition-transform duration-200 z-10 border-2 border-background-dark">
+<span class="material-symbols-outlined text-brand-violet text-xl font-bold">add_a_photo</span>
+</div>
+</div>
+<p class="mt-4 text-sm font-medium text-gray-400">Set your clan's emblem</p>
+</div>
+<!-- Form Section -->
+<form class="space-y-6" onsubmit="event.preventDefault();">
+<!-- Family Name Input -->
+<div class="relative group/field">
+<label class="block text-sm font-medium text-gray-300 mb-2 pl-1 transition-colors group-focus-within/field:text-brand-violet" for="family-name">Family Name</label>
+<div class="relative">
+<input class="block w-full rounded-3xl border-0 bg-surface-dark py-4 pl-5 pr-16 text-white placeholder:text-gray-500 focus:ring-2 focus:ring-brand-violet/50 focus:bg-[#363636] transition-all duration-300 sm:text-base shadow-inner" id="family-name" maxlength="25" placeholder="e.g., Los Lobos" type="text"/>
+<!-- Character Count -->
+<div class="absolute bottom-0 right-5 top-0 flex items-center pointer-events-none">
+<span class="text-xs font-medium text-gray-500 bg-surface-dark px-1 rounded">0/25</span>
+</div>
+</div>
+</div>
+<!-- Family Motto Input -->
+<div class="relative group/field">
+<label class="block text-sm font-medium text-gray-300 mb-2 pl-1 transition-colors group-focus-within/field:text-brand-orange" for="family-motto">Family Motto</label>
+<textarea class="block w-full resize-none rounded-3xl border-0 bg-surface-dark py-4 px-5 text-white placeholder:text-gray-500 focus:ring-2 focus:ring-brand-orange/50 focus:bg-[#363636] transition-all duration-300 sm:text-base shadow-inner" id="family-motto" placeholder="e.g., Talk together, grow together" rows="3"></textarea>
+</div>
+</form>
+<!-- Contextual Info / Safe Area Spacer -->
+<div class="h-6"></div>
+</main>
+<!-- Bottom Action Area -->
+<div class="absolute bottom-0 left-0 right-0 p-6 bg-gradient-to-t from-[#1a1a1a] via-[#1a1a1a] to-transparent z-10">
+<button class="relative w-full group overflow-hidden rounded-3xl shadow-glow-strong">
+<!-- Button Gradient Background -->
+<div class="absolute inset-0 bg-gradient-to-r from-brand-violet to-brand-orange transition-transform duration-300 group-hover:scale-105"></div>
+<!-- Shine Effect -->
+<div class="absolute inset-0 opacity-0 group-hover:opacity-20 bg-gradient-to-r from-transparent via-white to-transparent -skew-x-12 translate-x-[-100%] group-hover:animate-shine transition-opacity"></div>
+<!-- Button Text -->
+<div class="relative flex items-center justify-center py-4 px-8 text-white">
+<span class="text-lg font-bold tracking-wide mr-2">Next Step</span>
+<span class="material-symbols-outlined text-xl group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</div>
+</button>
+</div>
+</div>
+</body></html>

@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>UmiGo My Room Management</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#9333ea", // Vibrant Purple
+                        secondary: "#f97316", // Vibrant Orange
+                        "background-light": "#f8fafc",
+                        "background-dark": "#0f172a", // Deep Charcoal
+                        "card-light": "#ffffff",
+                        "card-dark": "#1e293b",
+                    },
+                    fontFamily: {
+                        display: ["Plus Jakarta Sans", "sans-serif"],
+                    },
+                    borderRadius: {
+                        DEFAULT: "1.5rem", // 24px
+                        '3xl': "1.5rem",
+                    },
+                },
+            },
+        };
+    </script>
+<style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; -webkit-tap-highlight-color: transparent; }
+        .custom-scrollbar::-webkit-scrollbar { display: none; }
+        .glass-card {
+            background: linear-gradient(135deg, rgba(30, 41, 59, 0.7) 0%, rgba(15, 23, 42, 0.8) 100%);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+        }
+        .glow-icon-container {
+            position: relative;
+        }
+        .glow-icon-container::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 50%;
+            background: currentColor;
+            opacity: 0.2;
+            filter: blur(8px);
+            z-index: 0;
+        }
+        body {
+            min-height: max(884px, 100dvh);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-dark text-slate-100 min-h-screen flex justify-center">
+<div class="w-full max-w-[430px] min-h-screen bg-background-dark relative flex flex-col shadow-2xl overflow-hidden">
+<div class="h-12 px-8 flex items-center justify-between sticky top-0 bg-background-dark/95 backdrop-blur-md z-40 pt-2">
+<span class="font-bold text-sm text-white">9:41</span>
+<div class="flex items-center space-x-2 text-white">
+<span class="material-symbols-outlined text-[18px]">signal_cellular_alt</span>
+<span class="material-symbols-outlined text-[18px]">wifi</span>
+<span class="material-symbols-outlined text-[18px] rotate-90">battery_full</span>
+</div>
+</div>
+<header class="flex justify-between items-center px-6 py-3 z-30 sticky top-12 bg-background-dark/95 backdrop-blur-sm border-b border-white/5">
+<button class="p-2 -ml-2 rounded-full hover:bg-slate-800 transition-colors">
+<span class="material-symbols-outlined text-white">arrow_back</span>
+</button>
+<h1 class="text-lg font-bold text-white tracking-wide">My Room</h1>
+<button class="p-2 -mr-2 rounded-full hover:bg-slate-800 transition-colors text-primary">
+<span class="material-symbols-outlined">visibility</span>
+</button>
+</header>
+<main class="flex-grow px-6 pb-12 overflow-y-auto custom-scrollbar pt-4">
+<div class="relative w-full h-[380px] rounded-3xl overflow-hidden mb-4 shadow-2xl group border border-white/5">
+<img alt="Room Cover" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" src="https://lh3.googleusercontent.com/aida-public/AB6AXuARGxpdaLcyLI2LbBHL8ySiI-e9Pdef7dx5zEJj4Umv63GvF1MnJUPbmsEpWKtXAd-N_djnuCfPOq7edxLue_mg0Ng_ZMMZ_q4QYeaqx56NQcs8CnkwlgWRXvHbxxaoO28tG26d-Lf61b0utZMPD0NZcvU-gB1Oj6M0XH4nmZkOf_AV1NPkHqLVyqEONt5g2oYqz5QLMA6nyFv7U-Lxr2-Ffd4jn-kekON-F5BwqTgobAgyCk4h2S4xGEDbyv2ZPYzPKaGnLK1GqxY"/>
+<div class="absolute inset-0 bg-gradient-to-t from-background-dark via-background-dark/60 to-transparent"></div>
+<div class="absolute inset-x-0 bottom-0 p-6 flex flex-col justify-end h-full">
+<div class="flex justify-between items-start mb-auto pt-4">
+<div class="px-3 py-1 rounded-full bg-black/40 backdrop-blur-md border border-white/10 flex items-center gap-1">
+<span class="material-symbols-outlined text-yellow-400 text-[16px] fill-1">verified</span>
+<span class="text-xs font-bold text-white">Lv. 15</span>
+</div>
+<div class="px-3 py-1 rounded-full bg-black/40 backdrop-blur-md border border-white/10">
+<span class="text-xs font-mono text-slate-300">RID: 88291</span>
+</div>
+</div>
+<div class="mb-5">
+<div class="flex items-center gap-2 mb-2">
+<span class="relative flex h-2.5 w-2.5">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-slate-400 opacity-75"></span>
+<span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-slate-500"></span>
+</span>
+<span class="text-xs font-semibold text-slate-300 uppercase tracking-wider">Offline</span>
+</div>
+<h2 class="text-3xl font-extrabold text-white leading-tight mb-1">Late Night Vibes</h2>
+<p class="text-sm text-slate-300 line-clamp-1">Chill beats and good conversation only 🌙✨</p>
+</div>
+<button class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-primary to-secondary text-white font-bold text-sm shadow-lg shadow-primary/25 hover:shadow-primary/40 active:scale-[0.98] transition-all flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-[20px]">mic</span>
+                        Open My Room
+                    </button>
+</div>
+</div>
+<div class="glass-card rounded-2xl p-4 mb-8 flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-blue-500/10 flex items-center justify-center">
+<span class="material-symbols-outlined text-blue-400">leaderboard</span>
+</div>
+<div class="flex flex-col">
+<span class="text-[10px] uppercase font-bold text-slate-400 tracking-wider">Weekly Rank</span>
+<span class="text-lg font-bold text-white">#42</span>
+</div>
+</div>
+<div class="w-px h-8 bg-white/10"></div>
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-secondary/10 flex items-center justify-center">
+<span class="material-symbols-outlined text-secondary">group</span>
+</div>
+<div class="flex flex-col items-end">
+<span class="text-[10px] uppercase font-bold text-slate-400 tracking-wider">Total Members</span>
+<span class="text-lg font-bold text-white">1.2K</span>
+</div>
+</div>
+</div>
+<div class="mb-8">
+<h3 class="text-sm font-bold text-slate-400 uppercase tracking-wider mb-4 px-1">Room Design</h3>
+<div class="grid grid-cols-2 gap-3">
+<button class="bg-card-dark border border-slate-800 p-5 rounded-3xl flex flex-col items-center justify-center gap-3 hover:bg-slate-800 transition-colors group">
+<div class="w-12 h-12 rounded-2xl bg-slate-900 flex items-center justify-center text-pink-500 glow-icon-container group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-2xl relative z-10">wallpaper</span>
+</div>
+<span class="text-xs font-semibold text-slate-200">Cover &amp; Name</span>
+</button>
+<button class="bg-card-dark border border-slate-800 p-5 rounded-3xl flex flex-col items-center justify-center gap-3 hover:bg-slate-800 transition-colors group">
+<div class="w-12 h-12 rounded-2xl bg-slate-900 flex items-center justify-center text-primary glow-icon-container group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-2xl relative z-10">palette</span>
+</div>
+<span class="text-xs font-semibold text-slate-200">Lounge Themes</span>
+</button>
+<button class="bg-card-dark border border-slate-800 p-5 rounded-3xl flex flex-col items-center justify-center gap-3 hover:bg-slate-800 transition-colors group">
+<div class="w-12 h-12 rounded-2xl bg-slate-900 flex items-center justify-center text-amber-400 glow-icon-container group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-2xl relative z-10">auto_awesome</span>
+</div>
+<span class="text-xs font-semibold text-slate-200">Entrance Effects</span>
+</button>
+<button class="bg-card-dark border border-slate-800 p-5 rounded-3xl flex flex-col items-center justify-center gap-3 hover:bg-slate-800 transition-colors group">
+<div class="w-12 h-12 rounded-2xl bg-slate-900 flex items-center justify-center text-cyan-400 glow-icon-container group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-2xl relative z-10">music_note</span>
+</div>
+<span class="text-xs font-semibold text-slate-200">Room Music</span>
+</button>
+</div>
+</div>
+<div class="mb-8">
+<h3 class="text-sm font-bold text-slate-400 uppercase tracking-wider mb-4 px-1">Management</h3>
+<div class="bg-card-dark border border-slate-800 rounded-3xl overflow-hidden shadow-lg">
+<button class="w-full p-4 flex items-center justify-between border-b border-slate-800 hover:bg-slate-800/50 transition-colors group">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center text-indigo-400 group-hover:text-indigo-300 transition-colors">
+<span class="material-symbols-outlined text-[20px]">admin_panel_settings</span>
+</div>
+<div class="flex flex-col items-start">
+<span class="text-sm font-semibold text-slate-200">Admin Management</span>
+<div class="flex -space-x-2 mt-1">
+<img alt="Admin 1" class="w-5 h-5 rounded-full border border-card-dark object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAqVRM-Y4CleN8YcfbwtPH1MtlQvbCoLSWxSkhJX-TdclepflfqwalR0lwtqCtsHUq9h2ypnEx12v_v0o07YBJhx_on02F7l99AC7hEuHZ12lIY05QDfHuI30_jRCTYaWd-mFg5znKnXT-s6Z8JPXgb8vSBE6HbRpJVhtWRN2XTzDRZhSoBx_agjMjGC7iS-9btkpY5I6-xaHfBmWrIp7oPaAF6RKjPdKvYZUnbFysx3Xe67IZGogl4b_aNrpPekDL-HTh45bXLX0U"/>
+<div class="w-5 h-5 rounded-full border border-card-dark bg-purple-500 flex items-center justify-center text-[8px] font-bold text-white">L</div>
+<div class="w-5 h-5 rounded-full border border-card-dark bg-slate-700 flex items-center justify-center text-[8px] font-bold text-white">+2</div>
+</div>
+</div>
+</div>
+<span class="material-symbols-outlined text-slate-600 text-sm group-hover:translate-x-1 transition-transform">arrow_forward_ios</span>
+</button>
+<button class="w-full p-4 flex items-center justify-between border-b border-slate-800 hover:bg-slate-800/50 transition-colors group">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center text-green-400 group-hover:text-green-300 transition-colors">
+<span class="material-symbols-outlined text-[20px]">campaign</span>
+</div>
+<span class="text-sm font-semibold text-slate-200">Edit Notice</span>
+</div>
+<span class="material-symbols-outlined text-slate-600 text-sm group-hover:translate-x-1 transition-transform">arrow_forward_ios</span>
+</button>
+<button class="w-full p-4 flex items-center justify-between hover:bg-slate-800/50 transition-colors group">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center text-red-400 group-hover:text-red-300 transition-colors">
+<span class="material-symbols-outlined text-[20px]">person_off</span>
+</div>
+<span class="text-sm font-semibold text-slate-200">Blacklist</span>
+</div>
+<span class="material-symbols-outlined text-slate-600 text-sm group-hover:translate-x-1 transition-transform">arrow_forward_ios</span>
+</button>
+</div>
+</div>
+</main>
+<div class="absolute bottom-2 left-1/2 -translate-x-1/2 w-32 h-1.5 bg-slate-700/80 rounded-full z-[60]"></div>
+</div>
+
+</body></html>

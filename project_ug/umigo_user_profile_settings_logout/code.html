@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>UmiGo Logout Confirmation</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#7f13ec",
+                        "secondary": "#ff9900",
+                        "background-light": "#f7f6f8",
+                        "background-dark": "#191022",
+                    },
+                    fontFamily: {
+                        "display": ["Plus Jakarta Sans", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "1rem", 
+                        "lg": "2rem", 
+                        "xl": "3rem", 
+                        "full": "9999px"
+                    },
+                    backgroundImage: {
+                        'gradient-radial': 'radial-gradient(var(--tw-gradient-stops))',
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .glass-panel {
+            background: rgba(25, 16, 34, 0.75);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 0 60px -10px rgba(127, 19, 236, 0.4);
+        }
+        .text-glow {
+            text-shadow: 0 0 20px rgba(127, 19, 236, 0.5);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-dark font-display text-white overflow-hidden h-screen w-full relative selection:bg-primary selection:text-white">
+<!-- Mock Background Layer (Settings Screen Simulation) -->
+<!-- This layer exists solely to provide visual context for the glassmorphism blur effect -->
+<div class="absolute inset-0 z-0 flex flex-col px-6 py-12 gap-6 opacity-30 select-none pointer-events-none transform scale-105 origin-center blur-[2px]">
+<div class="flex items-center gap-4 mb-4">
+<span class="material-symbols-outlined text-3xl">arrow_back</span>
+<h1 class="text-3xl font-bold">Settings</h1>
+</div>
+<!-- Mock List Items -->
+<div class="space-y-4">
+<div class="h-20 w-full bg-white/5 rounded-2xl flex items-center px-4 gap-4">
+<div class="w-10 h-10 rounded-full bg-white/10"></div>
+<div class="flex-1 h-3 bg-white/10 rounded w-1/3"></div>
+</div>
+<div class="h-20 w-full bg-white/5 rounded-2xl flex items-center px-4 gap-4">
+<div class="w-10 h-10 rounded-full bg-white/10"></div>
+<div class="flex-1 h-3 bg-white/10 rounded w-2/3"></div>
+</div>
+<div class="h-20 w-full bg-white/5 rounded-2xl flex items-center px-4 gap-4">
+<div class="w-10 h-10 rounded-full bg-white/10"></div>
+<div class="flex-1 h-3 bg-white/10 rounded w-1/2"></div>
+</div>
+<div class="h-20 w-full bg-white/5 rounded-2xl flex items-center px-4 gap-4">
+<div class="w-10 h-10 rounded-full bg-white/10"></div>
+<div class="flex-1 h-3 bg-white/10 rounded w-3/4"></div>
+</div>
+<div class="h-20 w-full bg-white/5 rounded-2xl flex items-center px-4 gap-4">
+<div class="w-10 h-10 rounded-full bg-white/10"></div>
+<div class="flex-1 h-3 bg-white/10 rounded w-1/4"></div>
+</div>
+</div>
+</div>
+<!-- Dark Overlay for extra focus -->
+<div class="absolute inset-0 bg-[#0a0510]/60 z-10 backdrop-blur-sm"></div>
+<!-- Main Modal Container -->
+<div class="relative z-20 flex h-full w-full items-center justify-center p-4">
+<!-- Glassmorphic Card -->
+<div class="glass-panel w-full max-w-[340px] flex flex-col items-center rounded-[24px] overflow-hidden relative animate-in fade-in zoom-in duration-300">
+<!-- Top Light Reflection (Aesthetic Detail) -->
+<div class="absolute top-0 inset-x-0 h-[1px] bg-gradient-to-r from-transparent via-white/30 to-transparent opacity-50"></div>
+<!-- Hero Illustration Area -->
+<div class="pt-10 pb-2 relative w-full flex justify-center">
+<!-- Background Glow for Image -->
+<div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-32 h-32 bg-primary/40 rounded-full blur-3xl pointer-events-none"></div>
+<!-- 3D Character/Icon Placeholder -->
+<div class="w-32 h-32 relative z-10 rounded-2xl overflow-hidden shadow-2xl shadow-primary/20 transform hover:scale-105 transition-transform duration-500">
+<div class="w-full h-full bg-cover bg-center" data-alt="3D friendly character waving goodbye" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDQmC3gCf8RtRquQpQLECPH0XZ45Icn56RjuMa8HsHnM1yx5neXkOZ5sRi3WmKYqlC9VyjRIjXNhV4uITb10LrITEP_zQGgokFfi8J52XuFwprSvev04ZH059HORLEIcwueqZTxoJs2B80NZXTp4wjLc-CLULCjw93feshMbI1pL3Rsy4a_rnrJeYrbsVu2XiihJQSdDlXCixesux9gLaBHORCHQPHfh0rqiajzi-Hn2TWu2AG7hV48D-x9fK6x04Ozkd6qylYcQKQ");'>
+<!-- Overlay gradient to make it look more like a 3D object/icon cutout -->
+<div class="absolute inset-0 bg-gradient-to-b from-transparent to-[#1a1122]/50 mix-blend-multiply"></div>
+</div>
+</div>
+</div>
+<!-- Content Container -->
+<div class="px-6 flex flex-col items-center text-center w-full">
+<!-- Headline -->
+<h2 class="text-white tracking-tight text-[26px] font-bold leading-tight pt-5 pb-2">
+                    Are you sure you<br/>want to log out?
+                </h2>
+<!-- Body Text -->
+<p class="text-white/70 text-[15px] font-medium leading-relaxed px-2 pb-6">
+                    Your voice community will miss you!<br/>Stay connected to keep the fun going.
+                </p>
+<!-- Action Buttons -->
+<div class="w-full space-y-3 pb-8 pt-2">
+<!-- Primary Action: Stay -->
+<!-- Vibrant gradient as requested -->
+<button class="relative group w-full cursor-pointer overflow-hidden rounded-full h-14 transition-all active:scale-95 shadow-[0_4px_20px_rgba(127,19,236,0.4)] hover:shadow-[0_8px_30px_rgba(127,19,236,0.6)]">
+<div class="absolute inset-0 bg-gradient-to-r from-[#7f13ec] to-[#ff9900] transition-transform duration-300 group-hover:scale-105"></div>
+<span class="relative z-10 flex items-center justify-center gap-2 text-white text-[17px] font-bold tracking-wide">
+                            Stay
+                            <span class="material-symbols-outlined text-[20px] font-bold">favorite</span>
+</span>
+</button>
+<!-- Secondary Action: Logout -->
+<!-- Subtle outline as requested -->
+<button class="w-full cursor-pointer flex items-center justify-center rounded-full h-14 border border-white/10 bg-white/5 text-white/60 text-[16px] font-semibold tracking-wide hover:bg-white/10 hover:text-white hover:border-white/30 transition-all active:scale-95">
+                        Logout
+                    </button>
+</div>
+</div>
+<!-- Bottom decorative fade (optional, adds depth to glass) -->
+<div class="absolute bottom-0 inset-x-0 h-1/4 bg-gradient-to-t from-primary/5 to-transparent pointer-events-none"></div>
+</div>
+</div>
+</body></html>

@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>UmiGo - Moment Preview &amp; Edit</title>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Config -->
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#7f13ec",
+                        "brand-orange": "#ff8c00",
+                        "background-light": "#f7f6f8",
+                        "background-dark": "#191022",
+                        "surface-dark": "#2d1f3f",
+                        "surface-light": "#ffffff",
+                    },
+                    fontFamily: {
+                        "display": ["Plus Jakarta Sans", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "1rem", "lg": "2rem", "xl": "3rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        /* Custom scrollbar hiding for clean UI */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        /* Animation for the waveform bars to look alive */
+        @keyframes pulse-height {
+            0%, 100% { transform: scaleY(1); }
+            50% { transform: scaleY(0.7); }
+        }
+        .animate-wave {
+            animation: pulse-height 1.2s ease-in-out infinite;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-white antialiased selection:bg-primary selection:text-white">
+<div class="relative flex h-full min-h-screen w-full flex-col overflow-hidden pb-24">
+<!-- Top App Bar -->
+<header class="flex items-center justify-between p-4 pt-6 sticky top-0 z-20 bg-background-light/90 dark:bg-background-dark/90 backdrop-blur-md">
+<button class="flex size-10 items-center justify-center rounded-full text-slate-900 dark:text-white hover:bg-black/5 dark:hover:bg-white/10 transition-colors">
+<span class="material-symbols-outlined text-[28px]">chevron_left</span>
+</button>
+<h2 class="text-lg font-bold leading-tight flex-1 text-center opacity-0 sm:opacity-100 transition-opacity">Preview Moment</h2>
+<button class="flex h-10 px-6 items-center justify-center rounded-full bg-gradient-to-r from-primary to-brand-orange shadow-lg shadow-primary/20 hover:shadow-primary/40 transition-all active:scale-95">
+<span class="text-white text-sm font-bold tracking-wide">Share</span>
+</button>
+</header>
+<!-- Main Content -->
+<main class="flex-1 flex flex-col gap-6 px-4">
+<!-- Audio Player Visualization -->
+<section class="mt-2 w-full">
+<div class="relative flex flex-col items-center justify-center rounded-3xl bg-surface-light dark:bg-surface-dark p-6 shadow-sm ring-1 ring-black/5 dark:ring-white/5">
+<!-- Waveform -->
+<div class="flex h-32 w-full items-center justify-center gap-1.5 px-2">
+<!-- Simulated Waveform Bars -->
+<div class="w-1.5 h-12 bg-primary/40 rounded-full"></div>
+<div class="w-1.5 h-16 bg-primary/60 rounded-full"></div>
+<div class="w-1.5 h-8 bg-primary/40 rounded-full"></div>
+<div class="w-1.5 h-20 bg-primary rounded-full animate-wave" style="animation-delay: 0.1s"></div>
+<div class="w-1.5 h-14 bg-primary rounded-full animate-wave" style="animation-delay: 0.2s"></div>
+<div class="w-1.5 h-24 bg-primary rounded-full animate-wave" style="animation-delay: 0s"></div>
+<div class="w-1.5 h-16 bg-primary rounded-full animate-wave" style="animation-delay: 0.3s"></div>
+<div class="w-1.5 h-28 bg-primary rounded-full animate-wave" style="animation-delay: 0.1s"></div>
+<div class="w-1.5 h-12 bg-primary rounded-full animate-wave" style="animation-delay: 0.4s"></div>
+<div class="w-1.5 h-20 bg-primary rounded-full animate-wave" style="animation-delay: 0.2s"></div>
+<div class="w-1.5 h-10 bg-slate-300 dark:bg-white/20 rounded-full"></div>
+<div class="w-1.5 h-16 bg-slate-300 dark:bg-white/20 rounded-full"></div>
+<div class="w-1.5 h-8 bg-slate-300 dark:bg-white/20 rounded-full"></div>
+<div class="w-1.5 h-14 bg-slate-300 dark:bg-white/20 rounded-full"></div>
+<div class="w-1.5 h-6 bg-slate-300 dark:bg-white/20 rounded-full"></div>
+</div>
+<!-- Player Controls -->
+<div class="mt-6 flex w-full items-center justify-between px-2">
+<span class="text-xs font-medium text-slate-500 dark:text-slate-400">0:15</span>
+<button class="flex size-16 items-center justify-center rounded-full bg-primary text-white shadow-xl shadow-primary/30 hover:scale-105 active:scale-95 transition-all">
+<span class="material-symbols-outlined text-[32px] fill-1">play_arrow</span>
+</button>
+<span class="text-xs font-medium text-slate-500 dark:text-slate-400">0:45</span>
+</div>
+</div>
+</section>
+<!-- Voice Filters -->
+<section class="flex flex-col gap-3">
+<h3 class="text-slate-900 dark:text-white text-lg font-bold px-1">Voice Filters</h3>
+<div class="w-full overflow-x-auto no-scrollbar -mx-4 px-4 pb-2">
+<div class="flex gap-4 min-w-min">
+<!-- Active Item -->
+<div class="flex flex-col items-center gap-2 group cursor-pointer">
+<div class="relative size-16 rounded-full p-[2px] bg-gradient-to-tr from-primary to-brand-orange">
+<div class="size-full rounded-full bg-surface-dark flex items-center justify-center overflow-hidden relative">
+<div class="absolute inset-0 bg-primary/20"></div>
+<div class="size-full bg-cover bg-center" data-alt="Microphone icon representing studio sound" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDp3BYxtO5qY8zER9RK7GAWIrfY5ICagCPT4MeURvT9YRyZ7bPBCPsaifFlUDajWk14-c17WZt3eqA2stTt_6H66n1u6ERR401UaxBozkIXMJgTUXdd-ohX_l40yH8_cZfiXbJxFLnTUdbV6uOHWyjPMACIXx5tTBlbIfgnGC7urbuY1awKjkXDR53PV6zhbd3M79QAXzT2bMJFWrjPd0xpDzLTSPYJegaGxSADXg6hinlqpTJplEn-6PF5py36jWffCD7HZBRuQpM');"></div>
+</div>
+</div>
+<span class="text-sm font-bold text-primary">Studio</span>
+</div>
+<!-- Inactive Items -->
+<div class="flex flex-col items-center gap-2 group cursor-pointer opacity-70 hover:opacity-100 transition-opacity">
+<div class="size-16 rounded-full bg-slate-200 dark:bg-surface-dark flex items-center justify-center overflow-hidden ring-1 ring-black/5 dark:ring-white/10">
+<div class="size-full bg-cover bg-center" data-alt="Cartoon chipmunk representing high pitch voice" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDQGS9vDOUDHaHlFMWZuI7nxOdG243XSJazuTKLXrmWy9WgBRE2sYf3Puk3TjsW3-XqNONXuipcCCoDS3Z7ebydni2uhYYQS4nUz5YPnMfGRZQxMzTBv1tyujJS6oBu7LMG1Vf89pG2xKOxnT4tSAhHRXtAT5fBm8sYAdvKBMY-CznVyoLKdVNLM1NCgbjbDCqMRwa5JaAowWsv843owJAjY7f7qWAsUp6Dct4IwW6_4AFcAmmW592_5MqINuAcyrrQNTeWi6yrY9Q');"></div>
+</div>
+<span class="text-sm font-medium text-slate-600 dark:text-slate-400">Chipmunk</span>
+</div>
+<div class="flex flex-col items-center gap-2 group cursor-pointer opacity-70 hover:opacity-100 transition-opacity">
+<div class="size-16 rounded-full bg-slate-200 dark:bg-surface-dark flex items-center justify-center overflow-hidden ring-1 ring-black/5 dark:ring-white/10">
+<div class="size-full bg-cover bg-center" data-alt="Deep ocean waves representing deep voice" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDJaeGQLm4SzZNJ0JxP9ASd9ciOojL7T6BZjCA9Fr5_dn6g0f-A6imjAfLMpKYlM_psb5478dHFSIR34BZ55CjRxPv2NosGNrLgyny4TUJIcEZFl-c9-7BDjYwFB9wrhkuALxMXB9tDoZ7Ztmam90Z7yKDiVSMZ2vyQONqYGHZ1zNr4_HUfIzsOLFrtc01rTasHnADIkulUWb9bmJDcATpIcLJrG_nSwr2SigtqurcNI11GUiO_Kp0_HgI02COd09-xBZTB3KituTc');"></div>
+</div>
+<span class="text-sm font-medium text-slate-600 dark:text-slate-400">Deep</span>
+</div>
+<div class="flex flex-col items-center gap-2 group cursor-pointer opacity-70 hover:opacity-100 transition-opacity">
+<div class="size-16 rounded-full bg-slate-200 dark:bg-surface-dark flex items-center justify-center overflow-hidden ring-1 ring-black/5 dark:ring-white/10">
+<div class="size-full bg-cover bg-center" data-alt="Robot head representing robotic voice" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAM6ayBwGYHG5Cuc7Bm5I4NaVYMuZP1TIf3Sgx8uRqf7ZtW-bJxLqFm8EtgdA__Z8MQcdqPVO4WGiIsWUFzcPJO9y3F2cAC-vCiwGJPZDculNQH6pMxj7IuGAl-j8oJppYCvq5GkNDKSyP3m1NgHFfzyljVnHyCGJB5Hxva2snxVHXfwBmAnu_Yb-SbKyUcvLgqoNqkraS2Ih98La5Z7l6leNhastNQBf1huQadhQFEs_fiInCkQEXZMParKmXHC_ujuMGm6e5eeS4');"></div>
+</div>
+<span class="text-sm font-medium text-slate-600 dark:text-slate-400">Robot</span>
+</div>
+<div class="flex flex-col items-center gap-2 group cursor-pointer opacity-70 hover:opacity-100 transition-opacity">
+<div class="size-16 rounded-full bg-slate-200 dark:bg-surface-dark flex items-center justify-center overflow-hidden ring-1 ring-black/5 dark:ring-white/10">
+<div class="size-full bg-cover bg-center" data-alt="Concentric circles representing echo effect" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCBLt4NF5wkmRoTdWMvnTz3RrEla7hdECeX11ODM3zzfrMrIWneKVbJa5Of4nJS-uFEIGI5LsgEEJyoSttX4J70zxe_DwMxSAuCOswEepyfdyqa-35aeBD1l1J15z5ghak-ddWLvoujW_HUxoEEFcpbpVTnzPJsFssGiDVoHeUlrsC-p0NrD9E4uVmLQrtNIgzLfN-ArTvhXcKreTjWVCaqJ6W-nbdPt4ODPHLfTL6vo4FI-jD-WR5o60MxGRYEITKBgYBZic9J1d4');"></div>
+</div>
+<span class="text-sm font-medium text-slate-600 dark:text-slate-400">Echo</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Visuals & Context -->
+<section class="flex flex-col gap-4">
+<div class="flex items-center justify-between px-1">
+<h3 class="text-slate-900 dark:text-white text-lg font-bold">Add Visuals</h3>
+</div>
+<div class="flex gap-4 overflow-x-auto no-scrollbar pb-2">
+<button class="relative flex h-24 w-24 shrink-0 flex-col items-center justify-center gap-2 rounded-2xl border-2 border-dashed border-slate-300 dark:border-white/20 bg-transparent text-slate-400 dark:text-slate-500 hover:bg-slate-100 dark:hover:bg-surface-dark transition-colors">
+<span class="material-symbols-outlined">add_a_photo</span>
+<span class="text-[10px] font-bold uppercase tracking-wider">Camera</span>
+</button>
+<div class="relative h-24 w-24 shrink-0 overflow-hidden rounded-2xl bg-surface-dark">
+<div class="absolute inset-0 bg-cover bg-center opacity-60" data-alt="Abstract gradient purple and orange background" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBlI_YFt3j4kdf4WUisCsCeip6O8uwNaf5Go6ujElT_Vqdxrqe61dHujZJYgAgBLq6W0VkGIx_7iLGLDy8Ba1WAauM_MM_aXhoNLuxez-IyN6VwLZYOnFGgOVDvg2bN5r4MtbgiTkD-VqpA_GgA4NO7YCj7hfFe9GQFiu5CWHxcrUcipdJnWhT_Bvvy48XIjXoVtEKxmHLbzey9m5IEetKIgMKz9qhEqjp7S3kSnk2WQI5tYllY3uZlwwQdnmfJ0VWOcpCaTiXoNOA');"></div>
+<div class="absolute bottom-2 left-2 rounded-full bg-black/40 px-2 py-0.5 text-[10px] font-bold text-white backdrop-blur-sm">Default</div>
+</div>
+</div>
+</section>
+<!-- Caption Input -->
+<section class="mt-2">
+<div class="relative rounded-2xl bg-surface-light dark:bg-surface-dark p-4 ring-1 ring-black/5 dark:ring-white/5">
+<textarea class="w-full resize-none bg-transparent border-0 p-0 text-base text-slate-900 dark:text-white placeholder:text-slate-400 focus:ring-0" placeholder="What's on your mind? #vibes #music" rows="3"></textarea>
+<div class="mt-2 flex items-center justify-between border-t border-slate-200 dark:border-white/10 pt-3">
+<div class="flex gap-3 text-slate-400 dark:text-slate-500">
+<span class="material-symbols-outlined text-[20px] cursor-pointer hover:text-primary">tag</span>
+<span class="material-symbols-outlined text-[20px] cursor-pointer hover:text-primary">alternate_email</span>
+</div>
+<span class="text-xs font-medium text-slate-400">0/140</span>
+</div>
+</div>
+</section>
+<!-- Toggle Settings -->
+<section class="mb-4 rounded-2xl bg-surface-light dark:bg-surface-dark px-4 py-3 ring-1 ring-black/5 dark:ring-white/5">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="flex size-10 items-center justify-center rounded-full bg-slate-100 dark:bg-white/5 text-primary">
+<span class="material-symbols-outlined">public</span>
+</div>
+<div class="flex flex-col">
+<span class="text-sm font-bold text-slate-900 dark:text-white">Post to Global Feed</span>
+<span class="text-xs text-slate-500 dark:text-slate-400">Make visible to everyone</span>
+</div>
+</div>
+<!-- Toggle Switch -->
+<label class="relative inline-flex cursor-pointer items-center">
+<input checked="" class="peer sr-only" type="checkbox" value=""/>
+<div class="peer h-6 w-11 rounded-full bg-slate-200 dark:bg-white/10 after:absolute after:start-[2px] after:top-[2px] after:h-5 after:w-5 after:rounded-full after:border after:border-gray-300 after:bg-white after:transition-all after:content-[''] peer-checked:bg-gradient-to-r peer-checked:from-primary peer-checked:to-brand-orange peer-checked:after:translate-x-full peer-checked:after:border-white peer-focus:outline-none"></div>
+</label>
+</div>
+</section>
+</main>
+<!-- Bottom Navigation -->
+<nav class="fixed bottom-0 left-0 w-full bg-background-light/95 dark:bg-background-dark/95 backdrop-blur-lg border-t border-black/5 dark:border-white/5 pb-5 pt-3 z-50">
+<div class="flex w-full items-center justify-around px-2">
+<a class="flex flex-col items-center gap-1 p-2 text-slate-400 hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined">home</span>
+<span class="text-[10px] font-medium">Home</span>
+</a>
+<a class="flex flex-col items-center gap-1 p-2 text-slate-400 hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined">explore</span>
+<span class="text-[10px] font-medium">Explore</span>
+</a>
+<a class="group relative -top-5" href="#">
+<div class="flex size-14 items-center justify-center rounded-full bg-primary text-white shadow-lg shadow-primary/40 group-hover:scale-105 transition-transform">
+<span class="material-symbols-outlined text-[28px]">mic</span>
+</div>
+</a>
+<a class="flex flex-col items-center gap-1 p-2 text-slate-400 hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined">chat_bubble</span>
+<span class="text-[10px] font-medium">Inbox</span>
+</a>
+<a class="flex flex-col items-center gap-1 p-2 text-white" href="#">
+<div class="size-6 rounded-full overflow-hidden border border-white/20">
+<div class="size-full bg-cover bg-center" data-alt="User profile picture thumbnail" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuC83I8rbdC6Bh4NjpqtxvtnDRRzpwIln0arHMdWCGUscpNmyBnX2Qh9NYEYvYdNYC0CWaivnL8ep4lPZtpAJy1pF1w7sdi-gAU0jfgprKxvOAWU6N4sneh7hFRFdFVPxSbz97o16otxVNAEI8YukX_HRivFZ46m456w-9ZvBRapxsg-EqDrIm8SH85DFcf5Z596s3hv3x0D7GRc43Ppe0rDHeOem83xq-23MJmvy_p_aMUhTAIaDBBuuqK0NyFS9SMvOpKoyVMDcBM');"></div>
+</div>
+<span class="text-[10px] font-medium">Profile</span>
+</a>
+</div>
+</nav>
+</div>
+</body></html>

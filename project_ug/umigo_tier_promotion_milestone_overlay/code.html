@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#930df2",
+                        "background-light": "#f7f5f8",
+                        "background-dark": "#1b1022",
+                    },
+                    fontFamily: {
+                        "display": ["Space Grotesk", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "1rem",
+                        "lg": "2rem",
+                        "xl": "3rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glow-aura {
+            box-shadow: 0 0 60px 20px rgba(147, 13, 242, 0.4), 0 0 100px 40px rgba(242, 141, 13, 0.2);
+        }
+        .metallic-text {
+            background: linear-gradient(to bottom, #ffffff 0%, #a1a1a1 50%, #ffffff 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0px 2px 4px rgba(0,0,0,0.5));
+        }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display text-white overflow-hidden">
+<!-- Main Immersive Overlay Container -->
+<div class="relative flex h-screen w-full flex-col bg-background-light dark:bg-background-dark overflow-hidden">
+<!-- Background Energy Particles & Rays -->
+<div class="absolute inset-0 z-0 pointer-events-none">
+<div class="absolute inset-0 bg-gradient-to-t from-background-dark via-transparent to-background-dark opacity-80"></div>
+<!-- Radial Glow behind center -->
+<div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full h-full bg-[radial-gradient(circle,_rgba(147,13,242,0.15)_0%,_transparent_70%)]"></div>
+<!-- Animated light beams (represented via static gradients) -->
+<div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-1 h-[200%] bg-primary/20 rotate-45 blur-xl"></div>
+<div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-1 h-[200%] bg-orange-500/10 -rotate-45 blur-xl"></div>
+</div>
+<!-- Top Navigation / Header -->
+<div class="relative z-10 flex items-center bg-transparent p-4 pb-2 justify-between">
+<div class="text-white flex size-12 shrink-0 items-center justify-center rounded-full glass-panel" data-icon="close">
+<span class="material-symbols-outlined">close</span>
+</div>
+<h2 class="metallic-text text-2xl font-bold leading-tight tracking-widest flex-1 text-center pr-12">TIER PROMOTED!</h2>
+</div>
+<!-- Tier Achievement Visuals -->
+<div class="relative z-10 flex flex-col items-center justify-center flex-1 px-6">
+<!-- Massive Aura Icon -->
+<div class="relative @container mb-8">
+<div class="relative size-64 flex items-center justify-center">
+<!-- Explosion Glow Background -->
+<div class="absolute inset-0 glow-aura rounded-full scale-110 opacity-60"></div>
+<!-- Main Icon Hex/Aura Frame -->
+<div class="relative z-20 size-48 bg-gradient-to-br from-primary via-[#6c00cc] to-orange-500 rounded-[2rem] flex items-center justify-center shadow-2xl rotate-3 border-4 border-white/20">
+<span class="material-symbols-outlined text-8xl text-white drop-shadow-lg" style="font-variation-settings: 'FILL' 1;">workspace_premium</span>
+</div>
+<!-- Floating Particles/Energy Nodes -->
+<div class="absolute -top-4 -right-2 size-6 bg-orange-400 rounded-full blur-sm opacity-80"></div>
+<div class="absolute -bottom-6 left-4 size-4 bg-primary rounded-full blur-xs opacity-90"></div>
+<div class="absolute top-10 -left-8 size-3 bg-white rounded-full blur-[1px] opacity-70"></div>
+</div>
+</div>
+<!-- Achievement Text -->
+<div class="text-center space-y-2 mb-10">
+<h1 class="text-white tracking-tight text-[36px] font-bold leading-tight">LEVEL 4 ACHIEVED</h1>
+<p class="text-primary font-semibold tracking-[0.2em] uppercase text-sm">Legendary Status</p>
+</div>
+<!-- Privileges List -->
+<div class="w-full max-w-md space-y-3">
+<h4 class="text-[#ad9cba] text-xs font-bold leading-normal tracking-[0.15em] uppercase px-4 py-2 text-center">New Privileges Unlocked</h4>
+<!-- Privilege 1 -->
+<div class="flex items-center gap-4 glass-panel rounded-xl px-4 min-h-[64px] justify-between">
+<div class="flex items-center gap-4">
+<div class="text-primary flex items-center justify-center rounded-full bg-primary/10 shrink-0 size-10 border border-primary/20">
+<span class="material-symbols-outlined">frame_person</span>
+</div>
+<p class="text-white text-base font-medium leading-normal flex-1 truncate">Premium Avatar Frame</p>
+</div>
+<div class="shrink-0">
+<div class="text-primary flex size-7 items-center justify-center">
+<span class="material-symbols-outlined">check_circle</span>
+</div>
+</div>
+</div>
+<!-- Privilege 2 -->
+<div class="flex items-center gap-4 glass-panel rounded-xl px-4 min-h-[64px] justify-between border-l-2 border-primary">
+<div class="flex items-center gap-4">
+<div class="text-primary flex items-center justify-center rounded-full bg-primary/10 shrink-0 size-10 border border-primary/20">
+<span class="material-symbols-outlined">mic_external_on</span>
+</div>
+<p class="text-white text-base font-medium leading-normal flex-1 truncate">Neon Mic Glow</p>
+</div>
+<div class="shrink-0">
+<div class="text-primary flex size-7 items-center justify-center">
+<span class="material-symbols-outlined">check_circle</span>
+</div>
+</div>
+</div>
+<!-- Privilege 3 -->
+<div class="flex items-center gap-4 glass-panel rounded-xl px-4 min-h-[64px] justify-between">
+<div class="flex items-center gap-4">
+<div class="text-primary flex items-center justify-center rounded-full bg-primary/10 shrink-0 size-10 border border-primary/20">
+<span class="material-symbols-outlined">bolt</span>
+</div>
+<p class="text-white text-base font-medium leading-normal flex-1 truncate">Exclusive Entry Effect</p>
+</div>
+<div class="shrink-0">
+<div class="text-primary flex size-7 items-center justify-center">
+<span class="material-symbols-outlined">check_circle</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Footer Actions -->
+<div class="relative z-10 p-6 pt-0 mt-auto">
+<button class="w-full bg-gradient-to-r from-primary to-orange-500 text-white font-bold py-5 px-8 rounded-full shadow-[0_10px_40px_-10px_rgba(147,13,242,0.6)] flex items-center justify-center gap-3 active:scale-95 transition-transform">
+<span class="material-symbols-outlined">share</span>
+                CLAIM &amp; SHARE
+            </button>
+<p class="text-center text-white/40 text-xs mt-4 tracking-wide">UMI.GO IDENTITY HUB • v2.4</p>
+</div>
+<!-- Bottom Safe Area Spacer -->
+<div class="h-6 bg-transparent"></div>
+</div>
+</body></html>

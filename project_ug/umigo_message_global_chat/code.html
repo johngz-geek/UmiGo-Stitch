@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>UmiGo Global Chat Interface</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#8B5CF6", // Vibrant Purple
+                        secondary: "#F97316", // Vibrant Orange
+                        "background-light": "#F9FAFB",
+                        "background-dark": "#0F172A", // Deep Charcoal
+                        "card-dark": "#1E293B",
+                        "surface-dark": "#334155",
+                    },
+                    fontFamily: {
+                        display: ["Plus Jakarta Sans", "sans-serif"],
+                    },
+                    borderRadius: {
+                        DEFAULT: "1rem",
+                    },
+                    backgroundImage: {
+                        'gradient-brand': 'linear-gradient(135deg, #8B5CF6 0%, #F97316 100%)',
+                    }
+                },
+            },
+        };
+    </script>
+<style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+        .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }.floating-reaction {
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            pointer-events: none;
+            opacity: 0;
+            animation: floatUp 3s ease-out forwards;
+        }
+        @keyframes floatUp {
+            0% { transform: translateY(0) scale(0.5); opacity: 0; }
+            20% { opacity: 1; }
+            100% { transform: translateY(-120px) scale(1.2); opacity: 0; }
+        }
+    </style>
+<style>
+        body {
+            min-height: max(884px, 100dvh);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-dark text-slate-100 min-h-screen flex justify-center items-center font-display">
+<div class="relative w-full max-w-[400px] h-[844px] bg-background-dark shadow-2xl overflow-hidden border border-slate-800 rounded-[3rem] flex flex-col">
+<div class="px-8 pt-10 pb-2 flex justify-between items-center w-full z-20 bg-background-dark/90 backdrop-blur-sm">
+<span class="text-sm font-semibold">9:41</span>
+<div class="flex gap-1.5 items-center">
+<span class="material-icons-round text-[18px]">signal_cellular_alt</span>
+<span class="material-icons-round text-[18px]">wifi</span>
+<span class="material-icons-round text-[18px]">battery_full</span>
+</div>
+</div>
+<header class="px-6 py-3 pb-4 flex justify-between items-center border-b border-slate-800/50 bg-background-dark/95 backdrop-blur z-20 shadow-sm shadow-black/20">
+<div class="flex items-center gap-3">
+<button class="material-icons-round text-slate-400 hover:text-white transition-colors">arrow_back</button>
+<div>
+<div class="flex items-center gap-2">
+<h1 class="text-xl font-bold tracking-tight text-white">Global Chat</h1>
+<span class="px-1.5 py-0.5 rounded-[4px] bg-red-500 text-white text-[10px] font-bold tracking-wide animate-pulse">LIVE</span>
+</div>
+<div class="flex items-center gap-1.5 mt-0.5">
+<span class="w-2 h-2 rounded-full bg-green-500 shadow-[0_0_8px_rgba(34,197,94,0.6)]"></span>
+<p class="text-slate-400 text-xs font-medium">1,204 members vibing</p>
+</div>
+</div>
+</div>
+<div class="flex -space-x-3">
+<img alt="User 1" class="w-8 h-8 rounded-full border-2 border-background-dark object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAp1cM53db7qPPKJmR9FplGDoWpz3dVaUQFWF20nRZxGGa3t6WUxcpq9ze-8UMW7UezZYbAiYxHO5j3u3cQZ89gBjPF4uVLqrFoIgz0zRK_wBxVU6VQR6OZLhJOAmPxksRxNRCKL_ekTvqQW3kwXMr0I7VG1tFRBdLaJiQsWQiy-JaB1OYXrKdGH9KFo_zdZSVud4BqYEbFx2-m-YDySWwkIs34aqMpoxnpfgQOhZu_T6Rwivxsyp80EAAgIcQ1LkXA7i7D2uR4Us4"/>
+<img alt="User 2" class="w-8 h-8 rounded-full border-2 border-background-dark object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAVGIMOeOENzP96Da-pVdd_YHJkqG5xNwKHgNKKcO-tpg-YEDT_rQDYkEkW8N2EpV6h78o2XlgC11TLjJ0INWE_iJJql1ERIei24U9EABkZpo6ijptivJJCSFI-R_mKyWIW2BfFuqMVKdSN_IebQopuXhvdm9mTGED4uk-9iDTakwPSlvP_yv2C3CuwVgEYUZyV1cvJx32dIBsDO9X9Y522TrfH7eK-Wf3fqDUwcN_kO4BGmOCGKheR5RdBMoYbsxaO-VPSb_NAr_8"/>
+<div class="w-8 h-8 rounded-full bg-card-dark border-2 border-background-dark flex items-center justify-center text-[10px] font-bold text-slate-300">
+                    +1k
+                </div>
+</div>
+</header>
+<div class="flex-1 overflow-y-auto hide-scrollbar px-4 pt-4 pb-2 relative bg-gradient-to-b from-background-dark to-[#131b2e]">
+<div class="flex justify-center mb-6">
+<span class="bg-slate-800/50 text-slate-400 text-[10px] font-medium px-3 py-1 rounded-full backdrop-blur-sm">Today, 9:28 AM</span>
+</div>
+<div class="flex items-end gap-3 mb-5 group">
+<img alt="Sofia" class="w-9 h-9 rounded-full object-cover border border-slate-700" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAVGIMOeOENzP96Da-pVdd_YHJkqG5xNwKHgNKKcO-tpg-YEDT_rQDYkEkW8N2EpV6h78o2XlgC11TLjJ0INWE_iJJql1ERIei24U9EABkZpo6ijptivJJCSFI-R_mKyWIW2BfFuqMVKdSN_IebQopuXhvdm9mTGED4uk-9iDTakwPSlvP_yv2C3CuwVgEYUZyV1cvJx32dIBsDO9X9Y522TrfH7eK-Wf3fqDUwcN_kO4BGmOCGKheR5RdBMoYbsxaO-VPSb_NAr_8"/>
+<div class="flex flex-col gap-1 max-w-[75%]">
+<span class="text-[11px] text-slate-400 font-medium ml-1">Sofía López</span>
+<div class="bg-card-dark p-3 rounded-2xl rounded-bl-none shadow-md border border-slate-700/50">
+<p class="text-sm text-slate-200 leading-relaxed">Anyone heading to the electronic fest downtown later? 🎵</p>
+</div>
+</div>
+</div>
+<div class="flex items-end gap-3 mb-5">
+<img alt="Mateo" class="w-9 h-9 rounded-full object-cover border border-slate-700" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAp1cM53db7qPPKJmR9FplGDoWpz3dVaUQFWF20nRZxGGa3t6WUxcpq9ze-8UMW7UezZYbAiYxHO5j3u3cQZ89gBjPF4uVLqrFoIgz0zRK_wBxVU6VQR6OZLhJOAmPxksRxNRCKL_ekTvqQW3kwXMr0I7VG1tFRBdLaJiQsWQiy-JaB1OYXrKdGH9KFo_zdZSVud4BqYEbFx2-m-YDySWwkIs34aqMpoxnpfgQOhZu_T6Rwivxsyp80EAAgIcQ1LkXA7i7D2uR4Us4"/>
+<div class="flex flex-col gap-1 w-[85%]">
+<span class="text-[11px] text-slate-400 font-medium ml-1">Mateo García</span>
+<div class="bg-gradient-to-br from-card-dark to-slate-800 p-3 rounded-2xl rounded-bl-none shadow-lg border border-slate-700/50 flex items-center gap-3">
+<button class="w-10 h-10 rounded-full bg-primary flex items-center justify-center shadow-lg shadow-primary/30 shrink-0">
+<span class="material-icons-round text-white text-xl">play_arrow</span>
+</button>
+<div class="flex-1 space-y-1">
+<div class="flex items-center gap-0.5 h-8 w-full opacity-80">
+<div class="w-1 h-3 bg-secondary rounded-full"></div>
+<div class="w-1 h-5 bg-secondary rounded-full"></div>
+<div class="w-1 h-8 bg-secondary rounded-full"></div>
+<div class="w-1 h-4 bg-secondary rounded-full"></div>
+<div class="w-1 h-6 bg-secondary rounded-full"></div>
+<div class="w-1 h-3 bg-secondary rounded-full"></div>
+<div class="w-1 h-7 bg-secondary rounded-full"></div>
+<div class="w-1 h-4 bg-secondary rounded-full"></div>
+<div class="w-1 h-2 bg-slate-600 rounded-full"></div>
+<div class="w-1 h-2 bg-slate-600 rounded-full"></div>
+<div class="w-1 h-2 bg-slate-600 rounded-full"></div>
+<div class="w-1 h-2 bg-slate-600 rounded-full"></div>
+</div>
+<div class="flex justify-between text-[10px] text-slate-400 font-medium">
+<span>0:08</span>
+<span>Voice Snippet</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="flex items-end justify-end gap-3 mb-5">
+<div class="flex flex-col items-end gap-1 max-w-[75%]">
+<div class="bg-gradient-brand p-3 rounded-2xl rounded-br-none shadow-lg shadow-orange-500/20 text-white">
+<p class="text-sm leading-relaxed font-medium">Totally! Group of us are meeting at 8pm near the plaza 🔥</p>
+</div>
+<span class="text-[10px] text-slate-500 font-medium mr-1">Read 9:32 AM</span>
+</div>
+</div>
+<div class="flex items-end gap-3 mb-16">
+<img alt="Camila" class="w-9 h-9 rounded-full object-cover border border-slate-700" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBP2KeAsBrWE4nsn4aed2Tu-renswMqre_BXa8b_R6z_05Nv9sU5Es809JwQ_xijMGlILwGSLFBxWjCOL7QORS0fO8-etRuSyYuJCmcpfG4VAZ6c9noa0NCm1hR3UhXZoV5zw85xsemQZlCdF9FMpO9dUhnoT8adqY69hsRCijUWiPjOxGTpLpPIE0VHkpq81ifUZcZhPf3YIA-lyYwbnKmg8vZSukdCWJ5fl7gIR2yXFJ24vL-wZNpjkrRGc0OpLzXXvQVRID-93c"/>
+<div class="flex flex-col gap-1 max-w-[75%]">
+<span class="text-[11px] text-slate-400 font-medium ml-1">Camila Rojas</span>
+<div class="bg-card-dark p-3 rounded-2xl rounded-bl-none shadow-md border border-slate-700/50">
+<p class="text-sm text-slate-200">Count me in! 🙋‍♀️</p>
+</div>
+</div>
+</div>
+<div class="absolute bottom-10 right-6 pointer-events-none w-20 h-40 overflow-visible z-10">
+<div class="absolute bottom-0 right-4 text-2xl animate-[floatUp_2.5s_ease-out_infinite] opacity-0" style="animation-delay: 0.2s">🔥</div>
+<div class="absolute bottom-0 right-0 text-xl animate-[floatUp_3s_ease-out_infinite] opacity-0" style="animation-delay: 1.2s">❤️</div>
+<div class="absolute bottom-0 right-8 text-xl animate-[floatUp_2.8s_ease-out_infinite] opacity-0" style="animation-delay: 0.8s">🔥</div>
+<div class="absolute bottom-0 right-2 text-2xl animate-[floatUp_3.2s_ease-out_infinite] opacity-0" style="animation-delay: 2s">💜</div>
+</div>
+</div>
+<div class="bg-background-dark/95 backdrop-blur-xl border-t border-slate-800 px-4 py-3 pb-4">
+<div class="flex items-center gap-3">
+<button class="text-slate-400 hover:text-secondary transition-colors">
+<span class="material-symbols-outlined text-[28px]">card_giftcard</span>
+</button>
+<div class="flex-1 bg-slate-800/80 rounded-full h-12 flex items-center px-4 border border-slate-700/50 focus-within:border-primary/50 transition-colors">
+<input class="bg-transparent border-none focus:ring-0 text-sm text-white w-full placeholder-slate-500 font-medium" placeholder="Say something to everyone..." type="text"/>
+<button class="text-slate-400 hover:text-yellow-400 transition-colors ml-2">
+<span class="material-symbols-outlined text-[24px]">sentiment_satisfied</span>
+</button>
+</div>
+<button class="w-12 h-12 rounded-full bg-gradient-brand flex items-center justify-center shadow-lg shadow-secondary/30 active:scale-95 transition-transform hover:shadow-secondary/50 relative overflow-hidden group">
+<div class="absolute inset-0 bg-white/20 translate-y-full group-hover:translate-y-0 transition-transform duration-300"></div>
+<span class="material-icons-round text-white text-2xl">mic</span>
+</button>
+</div>
+</div>
+<nav class="bg-card-dark/90 backdrop-blur-xl border-t border-slate-800 px-5 py-3 pb-8 flex justify-between items-center z-30">
+<button class="flex flex-col items-center gap-1 text-slate-500 hover:text-slate-300 transition-colors">
+<span class="material-icons-round text-[26px]">explore</span>
+<span class="text-[10px] font-semibold uppercase tracking-tighter">Discover</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-slate-500 hover:text-slate-300 transition-colors">
+<span class="material-icons-round text-[26px]">auto_awesome_mosaic</span>
+<span class="text-[10px] font-semibold uppercase tracking-tighter">Moment</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-slate-500 hover:text-slate-300 transition-colors">
+<span class="material-icons-round text-[26px]">graphic_eq</span>
+<span class="text-[10px] font-semibold uppercase tracking-tighter">Live</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-primary">
+<div class="relative">
+<span class="material-icons-round text-[26px]">chat_bubble</span>
+<span class="absolute -top-1 -right-1 w-2 h-2 bg-secondary rounded-full border-2 border-card-dark shadow-sm"></span>
+</div>
+<span class="text-[10px] font-semibold uppercase tracking-tighter">Message</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-slate-500 hover:text-slate-300 transition-colors">
+<span class="material-icons-round text-[26px]">person</span>
+<span class="text-[10px] font-semibold uppercase tracking-tighter">Me</span>
+</button>
+</nav>
+<div class="absolute bottom-2 left-1/2 -translate-x-1/2 w-32 h-1.5 bg-slate-700 rounded-full z-40"></div>
+</div>
+
+</body></html>

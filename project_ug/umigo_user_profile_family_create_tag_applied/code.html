@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Clan Tag Reveal Animation</title>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;700;800&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Theme Configuration -->
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#ff00ff",
+                        "accent-orange": "#ea590b",
+                        "accent-gold": "#d4ac0d",
+                        "background-light": "#f2f2f3",
+                        "background-dark": "#232529",
+                    },
+                    fontFamily: {
+                        "display": ["Space Grotesk", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "1rem", "lg": "2rem", "xl": "3rem", "full": "9999px"},
+                    backgroundImage: {
+                        'grid-pattern': "linear-gradient(to right, rgba(255,255,255,0.05) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.05) 1px, transparent 1px)",
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        /* Custom glow utilities */
+        .glow-text-gold {
+            text-shadow: 0 0 20px rgba(212, 172, 13, 0.5), 0 0 10px rgba(212, 172, 13, 0.8);
+        }
+        .glow-box-purple {
+            box-shadow: 0 0 30px rgba(255, 0, 255, 0.25);
+        }
+        .particle {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(1px);
+        }
+        .mini-tag {
+            position: absolute;
+            width: 40px;
+            height: 24px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 4px;
+            transform-origin: center;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display antialiased overflow-x-hidden">
+<div class="relative flex min-h-screen w-full flex-col items-center justify-between overflow-hidden bg-[#232529]">
+<!-- Background Ambient Effects -->
+<div class="absolute inset-0 z-0 bg-[size:4rem_4rem] bg-grid-pattern opacity-20 pointer-events-none"></div>
+<div class="absolute top-0 left-0 w-full h-1/2 bg-gradient-to-b from-[#ff00ff]/10 to-transparent pointer-events-none"></div>
+<div class="absolute bottom-0 right-0 w-full h-1/2 bg-gradient-to-t from-[#ea590b]/10 to-transparent pointer-events-none"></div>
+<!-- Header -->
+<div class="relative z-20 pt-16 px-6 w-full text-center animate-fade-in-down">
+<h1 class="text-white text-[32px] md:text-[40px] font-bold leading-none tracking-widest uppercase drop-shadow-[0_2px_10px_rgba(0,0,0,0.5)]">
+                New Identity<br/><span class="text-transparent bg-clip-text bg-gradient-to-r from-primary to-accent-orange">Applied!</span>
+</h1>
+</div>
+<!-- Main Content / Hero Area -->
+<div class="relative z-10 flex-1 flex flex-col items-center justify-center w-full max-w-lg p-4">
+<!-- Simulated Particles / Explosion (Decorations) -->
+<!-- These simulate the frozen moment of explosion -->
+<div class="absolute inset-0 z-0 pointer-events-none overflow-visible flex items-center justify-center">
+<!-- Top Left Cluster -->
+<div class="particle w-2 h-2 bg-primary top-[30%] left-[20%] opacity-60"></div>
+<div class="particle w-1 h-1 bg-accent-orange top-[25%] left-[25%] opacity-80"></div>
+<!-- Top Right Cluster -->
+<div class="particle w-3 h-3 bg-accent-gold top-[28%] right-[22%] opacity-50 blur-sm"></div>
+<div class="particle w-1 h-1 bg-primary top-[35%] right-[15%] opacity-70"></div>
+<!-- Bottom Areas -->
+<div class="particle w-2 h-2 bg-accent-orange bottom-[35%] left-[25%] opacity-60"></div>
+<div class="particle w-1 h-1 bg-white bottom-[30%] right-[30%] opacity-40"></div>
+<!-- Radiant Glow behind shield -->
+<div class="absolute w-64 h-64 bg-gradient-to-r from-primary/30 to-accent-orange/30 rounded-full blur-[60px]"></div>
+<!-- Mini Tags shooting out -->
+<div class="mini-tag top-[20%] left-[10%] -rotate-12 opacity-30 blur-[1px]"></div>
+<div class="mini-tag top-[15%] right-[15%] rotate-12 opacity-20"></div>
+<div class="mini-tag bottom-[25%] left-[8%] rotate-45 opacity-20 blur-[1px]"></div>
+<div class="mini-tag bottom-[30%] right-[5%] -rotate-12 opacity-30"></div>
+</div>
+<!-- Central Hero Shield -->
+<div class="relative z-10 group scale-100 hover:scale-105 transition-transform duration-500 ease-out">
+<!-- Outer Glow Ring (Pulse) -->
+<div class="absolute -inset-[2px] bg-gradient-to-tr from-accent-gold via-accent-orange to-primary rounded-[2rem] opacity-75 blur-sm animate-pulse"></div>
+<!-- Card Body -->
+<div class="relative w-72 aspect-[4/5] bg-[#1a181a] rounded-[2rem] flex flex-col items-center justify-center p-6 border border-white/10 shadow-2xl overflow-hidden">
+<!-- Inner Grid Texture -->
+<div class="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/carbon-fibre.png')] opacity-20 mix-blend-overlay"></div>
+<!-- Shield Icon / Image -->
+<div class="relative w-32 h-32 mb-6">
+<!-- Abstract Shield Gradient Shape -->
+<div class="absolute inset-0 bg-gradient-to-b from-accent-gold/20 to-transparent clip-path-shield rounded-b-full"></div>
+<img class="w-full h-full object-cover rounded-full border-4 border-accent-gold shadow-[0_0_30px_rgba(212,172,13,0.4)]" data-alt="Abstract golden liquid texture representing the wolf spirit" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDAkDao1WKtamt6Boi-o4Q4yuTcHRMdQugeD422GeY9un9s2QMugAV3fJicJnEss389se5Ac6Cm88L3yZpmPzaZ_bEeLZzHl7W4NTzz0_eolI8udscLaOfMWZd4Mi7gdJJ0kKXnDwurXtpYK73mtYIqU_higDJreKJnPEzD3dWc83shAFcKSDZY58QxX6ke-jlql-TQfFDlL6Yp__PPabVbAh9yMMMiFFmQ2EArPdK6RImyGsO96D4OMKm9PGpbqDjqm86ZLeh-f9o" style="clip-path: circle(50% at 50% 50%);"/>
+</div>
+<!-- Text -->
+<div class="relative z-10 flex flex-col items-center">
+<h2 class="text-6xl font-bold text-white glow-text-gold tracking-tighter">WOLF</h2>
+<div class="h-0.5 w-16 bg-gradient-to-r from-transparent via-accent-gold to-transparent my-3"></div>
+<p class="text-gray-400 text-sm font-medium tracking-[0.2em] uppercase">Clan Tag</p>
+</div>
+<!-- Shine Effect overlay -->
+<div class="absolute inset-0 bg-gradient-to-tr from-transparent via-white/5 to-transparent skew-x-12 pointer-events-none"></div>
+</div>
+</div>
+<!-- Status Indicator -->
+<div class="relative mt-12 animate-bounce-slight">
+<div class="flex items-center gap-3 px-6 py-3 bg-[#3a273a]/80 backdrop-blur-md rounded-full border border-white/10 shadow-[0_4px_20px_rgba(0,0,0,0.3)]">
+<div class="flex items-center justify-center w-6 h-6 rounded-full bg-green-500/20 text-green-400">
+<span class="material-symbols-outlined text-[18px]">check</span>
+</div>
+<span class="text-gray-200 text-sm font-medium tracking-wide">All 108 members have been updated!</span>
+</div>
+</div>
+</div>
+<!-- Bottom Actions -->
+<div class="relative z-20 w-full p-6 pb-10 flex flex-col gap-4 max-w-md mx-auto">
+<!-- Primary Action -->
+<button class="group relative w-full h-14 cursor-pointer overflow-hidden rounded-full shadow-[0_0_25px_rgba(255,0,255,0.4)] transition-all hover:shadow-[0_0_35px_rgba(255,0,255,0.6)] active:scale-[0.98]">
+<!-- Gradient Background -->
+<div class="absolute inset-0 bg-gradient-to-r from-primary via-[#d946ef] to-accent-orange transition-transform duration-300 group-hover:scale-105"></div>
+<!-- Content -->
+<div class="relative flex items-center justify-center gap-2 h-full px-5 text-white">
+<span class="material-symbols-outlined text-[20px]">ios_share</span>
+<span class="text-base font-bold tracking-wide uppercase">Share with the Clan</span>
+</div>
+</button>
+<!-- Secondary Action -->
+<button class="w-full h-14 cursor-pointer flex items-center justify-center rounded-full border border-white/20 bg-transparent text-white text-base font-bold tracking-wide uppercase hover:bg-white/5 active:scale-[0.98] transition-all">
+                Continue
+            </button>
+</div>
+</div>
+</body></html>

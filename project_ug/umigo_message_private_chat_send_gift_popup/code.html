@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>UmiGo Gift Overlay</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;family=Noto+Sans:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "primary": "#d000ff",
+              "background-light": "#f8f5f8",
+              "background-dark": "#1f0f23",
+              "glass": "rgba(23, 16, 24, 0.85)",
+            },
+            fontFamily: {
+              "display": ["Space Grotesk", "sans-serif"],
+              "body": ["Noto Sans", "sans-serif"],
+            },
+            backgroundImage: {
+               'brand-gradient': 'linear-gradient(90deg, #DC00FF 0%, #FF8C00 100%)',
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        /* Hide scrollbar for clean UI */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        
+        /* Deep Glassmorphism Effect */
+        .glass-panel {
+            background: linear-gradient(180deg, rgba(30, 25, 35, 0.96) 0%, rgba(20, 15, 25, 0.99) 100%);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border-top: 1px solid rgba(255, 255, 255, 0.12);
+            box-shadow: 0 -20px 60px rgba(0,0,0,0.6);
+        }
+        
+        /* Neon Glow for selected items */
+        .gift-glow {
+            box-shadow: 0 0 25px rgba(208, 0, 255, 0.25), inset 0 0 0 1px #d000ff;
+            background: linear-gradient(145deg, rgba(208, 0, 255, 0.1) 0%, rgba(20, 15, 25, 0) 100%);
+        }
+        
+        /* Unselected gift card style */
+        .gift-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .gift-card:active {
+            transform: scale(0.96);
+        }
+        
+        /* Text Glow for premium items */
+        .text-glow {
+            text-shadow: 0 0 10px rgba(208, 0, 255, 0.5);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-[#0a0a0c] text-white h-screen w-full overflow-hidden flex flex-col font-display relative">
+<!-- Background: Contextual Chat (Blurred) -->
+<div class="absolute inset-0 w-full h-full flex flex-col p-4 space-y-4 select-none pointer-events-none z-0">
+<!-- Mock Chat Content to be blurred -->
+<div class="flex flex-col h-full w-full opacity-30 filter blur-[8px] transform scale-105">
+<!-- Top Bar Mock -->
+<div class="flex items-center gap-4 py-4 mb-4 border-b border-white/10">
+<div class="h-6 w-6 rounded-full bg-white/20"></div>
+<div class="h-10 w-10 rounded-full bg-cover bg-center bg-gray-600" data-alt="Chat partner avatar blur" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCzYXqvV8m97ZciK81pMJHhJh1142eEbw7xGbr7Q-r0blRt66mv4ie7xbIE464QWtQIiWgelbE3fEpvB3I7AOzEweY05WfMpkSSuRH8_zlz4H5b4cblutEVaIBIMu819q3CgCwmHpmYgDq87AyYSbS7j4BAeBp42nwAenI9We99cAVlLgCOZqCif7qmAiNLzt45qMVxIUK2dTAo6pUDWZsy6l8AIKiB9-2hQQrbKq9mBP7WYq1DUsnBgsOzTjWiCa3TJerCISqBOfk')"></div>
+<div class="flex-1">
+<div class="h-3 w-32 bg-white/30 rounded mb-2"></div>
+<div class="h-2 w-20 bg-primary/40 rounded"></div>
+</div>
+</div>
+<!-- Messages -->
+<div class="flex justify-start mb-6">
+<div class="bg-[#2a2430] p-4 rounded-2xl rounded-tl-none max-w-[75%] border border-white/5">
+<div class="h-2 w-48 bg-white/20 rounded mb-2"></div>
+<div class="h-2 w-32 bg-white/10 rounded"></div>
+</div>
+</div>
+<div class="flex justify-end mb-6">
+<div class="bg-primary/20 p-4 rounded-2xl rounded-tr-none max-w-[75%] border border-primary/10">
+<div class="h-2 w-40 bg-white/30 rounded mb-2"></div>
+<div class="h-2 w-24 bg-white/20 rounded"></div>
+</div>
+</div>
+<div class="flex justify-start mb-6">
+<div class="bg-[#2a2430] p-4 rounded-2xl rounded-tl-none max-w-[60%] border border-white/5">
+<div class="h-2 w-full bg-white/20 rounded"></div>
+</div>
+</div>
+<div class="flex justify-end mt-auto mb-32">
+<div class="bg-primary/30 p-4 rounded-2xl rounded-tr-none max-w-[80%] border border-primary/20">
+<div class="h-2 w-56 bg-white/40 rounded mb-2"></div>
+<div class="h-2 w-32 bg-white/30 rounded"></div>
+</div>
+</div>
+</div>
+<!-- Dark Overlay tint -->
+<div class="absolute inset-0 bg-background-dark/60 backdrop-blur-sm z-0"></div>
+</div>
+<!-- UI: Bottom Sheet Overlay -->
+<div class="absolute bottom-0 left-0 w-full h-[88vh] glass-panel rounded-t-[2rem] flex flex-col z-10 shadow-2xl animate-[slideUp_0.4s_ease-out]">
+<!-- Drag Handle -->
+<div class="w-full flex justify-center pt-3 pb-1 cursor-grab active:cursor-grabbing">
+<div class="w-10 h-1 rounded-full bg-white/20"></div>
+</div>
+<!-- Header -->
+<div class="px-6 py-4 flex justify-between items-center shrink-0">
+<div>
+<h1 class="text-[22px] font-bold tracking-tight text-white uppercase drop-shadow-lg">Send a Vibe</h1>
+<p class="text-xs text-gray-400 font-body">Make their day special</p>
+</div>
+<!-- Wallet/Balance -->
+<div class="flex items-center gap-2 bg-[#171719]/80 border border-white/10 pl-2 pr-3 py-1.5 rounded-full shadow-inner">
+<div class="bg-gradient-to-br from-yellow-200 to-yellow-600 rounded-full w-5 h-5 flex items-center justify-center text-[10px] text-black font-bold border border-yellow-100">$</div>
+<span class="text-sm font-bold text-gray-200 tracking-wide">1,250</span>
+</div>
+</div>
+<!-- Tabs -->
+<div class="w-full shrink-0 border-b border-white/5 bg-white/[0.02]">
+<div class="flex justify-between items-end px-2 overflow-x-auto no-scrollbar">
+<button class="flex-1 min-w-[80px] pb-3 pt-2 text-sm font-medium text-gray-400 hover:text-white transition-colors relative">Popular</button>
+<button class="flex-1 min-w-[80px] pb-3 pt-2 text-sm font-bold text-white relative">
+                    Couple
+                    <!-- Active Indicator -->
+<div class="absolute inset-x-4 bottom-0 h-[3px] bg-primary rounded-t-full shadow-[0_0_15px_#d000ff]"></div>
+</button>
+<button class="flex-1 min-w-[80px] pb-3 pt-2 text-sm font-medium text-gray-400 hover:text-white transition-colors relative">Fun</button>
+<button class="flex-1 min-w-[80px] pb-3 pt-2 text-sm font-bold text-[#FFD700] hover:text-white transition-colors relative flex items-center justify-center gap-1">
+<span class="material-symbols-outlined text-[14px]">stars</span> VIP
+                </button>
+</div>
+</div>
+<!-- Grid Content Area -->
+<div class="flex-1 overflow-y-auto no-scrollbar p-5 pb-0 relative">
+<!-- Fade at top of scroll -->
+<div class="fixed top-[180px] left-0 right-0 h-6 bg-gradient-to-b from-[rgba(23,16,24,0.95)] to-transparent pointer-events-none z-20"></div>
+<div class="grid grid-cols-2 gap-4 pb-4">
+<!-- Item 1: Selected State -->
+<div class="group relative aspect-[4/5] rounded-2xl gift-glow flex flex-col items-center justify-between p-4 cursor-pointer overflow-hidden">
+<!-- Selection Checkmark -->
+<div class="absolute top-3 right-3 bg-primary text-white w-5 h-5 rounded-full flex items-center justify-center shadow-lg z-10">
+<span class="material-symbols-outlined text-[14px] font-bold">check</span>
+</div>
+<!-- Image -->
+<div class="flex-1 w-full flex items-center justify-center relative z-0">
+<div class="absolute inset-0 bg-primary/20 blur-xl rounded-full transform scale-75"></div>
+<div class="w-24 h-24 bg-center bg-contain bg-no-repeat relative z-10 transition-transform duration-300 transform group-hover:scale-110" data-alt="Glowing neon pink rose 3D object" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCXDkSOIHyl9Ffd_usb2Ssr05X4vpTD264nusWD_OeRHcQB1cNwRXdYLy4_eEnKzzi5rF_9_VB6eUKo7MnlcFiJhjpELmK_OsEEQw0tPFOg4VKhQB6FrnGEzx9Mxx9aW5cd2N2v9iMpOZ5l8VkkO-7U7FtCNiPwCMc02U6AZ32bCbfareB3fa3RBITlF-XTutpklXsJZU4utEcfOYFtE4rLudl0yhydtLckgG6oweHH02rfMP-QFw0m7dj4yVzFJI5BE2IfPS1x2Yw');"></div>
+</div>
+<!-- Info -->
+<div class="text-center w-full relative z-10 pt-2">
+<p class="font-bold text-white text-lg leading-tight tracking-tight">Neon Rose</p>
+<div class="flex justify-center items-center gap-1 mt-1">
+<div class="w-3 h-3 rounded-full bg-yellow-500"></div>
+<p class="text-sm font-bold text-primary">50c</p>
+</div>
+</div>
+</div>
+<!-- Item 2 -->
+<div class="group relative aspect-[4/5] rounded-2xl gift-card flex flex-col items-center justify-between p-4 cursor-pointer overflow-hidden hover:bg-white/5">
+<div class="flex-1 w-full flex items-center justify-center">
+<div class="w-24 h-24 bg-center bg-contain bg-no-repeat opacity-80 grayscale-[0.4] group-hover:grayscale-0 group-hover:opacity-100 transition-all duration-300 group-hover:-translate-y-1" data-alt="Golden infinity loop 3D object" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBkaNRAkAgOqyVHeNuuAiFRdaR_tYju4yvdEQfVrOVF-IMMvFAxBpiKIPra-iXeqlW0gtHlqIgI68V0vsYS0o-hYDa9VnkT73Oxej8HT2_wxBrSZDGFBeKTFTRzv9NMBW8Xx1wZwmPhicq0jOtIHHdKAmHPBIewrdb_qlx7nv-1olzBPrAonMJ9IU2wau_Z6roKm1euWOmUK0vjZTMwhfIL2m3jOgVHTKLY66omwsniFuQjWw2EA7G1OHHvZ99YoZJ0EJBdLCj6UEs');"></div>
+</div>
+<div class="text-center w-full">
+<p class="font-medium text-gray-300 group-hover:text-white text-base leading-tight">Infinity Bond</p>
+<p class="text-sm font-medium text-gray-500 group-hover:text-white mt-1">100c</p>
+</div>
+</div>
+<!-- Item 3 -->
+<div class="group relative aspect-[4/5] rounded-2xl gift-card flex flex-col items-center justify-between p-4 cursor-pointer overflow-hidden hover:bg-white/5">
+<div class="flex-1 w-full flex items-center justify-center">
+<div class="w-24 h-24 bg-center bg-contain bg-no-repeat opacity-80 grayscale-[0.4] group-hover:grayscale-0 group-hover:opacity-100 transition-all duration-300 group-hover:-translate-y-1" data-alt="Pixelated red heart 3D object" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuC8efrzXRXB5JfEUiDySXNTDVJmXQPohUlVIt-C0NS1zMwinQ26RgASXs3Gohp-Cryg7Xv86OyWQGThwP0awIbZUkN-DjhLX0Yra46ixhB9BdYu5GIN3t-wIaKqCxY6_wH9cSrW_xZ2YTIIFWdWesoOmPa2ggcQknmDDzVe1XHa-PSyTmDtBxUV4OGJTMt3hpewB_zVUjYkXPhB5VF50zoib7JLTKvkAwh637Lv52Yg9tcSORo1dqq7C2kgaN6HS-mrS2OERKZKvZk');"></div>
+</div>
+<div class="text-center w-full">
+<p class="font-medium text-gray-300 group-hover:text-white text-base leading-tight">Digital Heart</p>
+<p class="text-sm font-medium text-gray-500 group-hover:text-white mt-1">25c</p>
+</div>
+</div>
+<!-- Item 4 -->
+<div class="group relative aspect-[4/5] rounded-2xl gift-card flex flex-col items-center justify-between p-4 cursor-pointer overflow-hidden hover:bg-white/5">
+<!-- Popular Badge -->
+<div class="absolute top-0 left-0 bg-gradient-to-r from-orange-500 to-red-500 text-[9px] font-bold text-white px-2 py-0.5 rounded-br-lg z-10 uppercase tracking-wider">Hot</div>
+<div class="flex-1 w-full flex items-center justify-center">
+<div class="w-24 h-24 bg-center bg-contain bg-no-repeat opacity-80 grayscale-[0.4] group-hover:grayscale-0 group-hover:opacity-100 transition-all duration-300 group-hover:-translate-y-1" data-alt="Sparkling diamond ring 3D object" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuD_WYCx1ufN4OGVKGHSgtG_d5Hv-OWFjYfFIaSo6Boro2oLyFznFzVk1LfWINFn3yXIyDAfuPAnnImgmC3Xax9IhaHacfrj4aV1licK2xTYVWewhGFMZyLRan_tLp2xlhk8GL6YC1T4dIOUL0_OI-Yo97hKrgTShaL41RMytQj1gD8z8vDKCwnDmt8i4Vbh2f4na_tBmipida4nZJFTnPRKp0SwFodGb8Ydx-zaCyPZ3N4fxVL9GfdYoXyEdhuFj3N3N5s1OV1voBA');"></div>
+</div>
+<div class="text-center w-full">
+<p class="font-medium text-gray-300 group-hover:text-white text-base leading-tight">Sparkling Ring</p>
+<p class="text-sm font-medium text-gray-500 group-hover:text-white mt-1">500c</p>
+</div>
+</div>
+<!-- Item 5 -->
+<div class="group relative aspect-[4/5] rounded-2xl gift-card flex flex-col items-center justify-between p-4 cursor-pointer overflow-hidden hover:bg-white/5">
+<div class="flex-1 w-full flex items-center justify-center">
+<div class="w-24 h-24 bg-center bg-contain bg-no-repeat opacity-80 grayscale-[0.4] group-hover:grayscale-0 group-hover:opacity-100 transition-all duration-300 group-hover:-translate-y-1" data-alt="Love letter envelope 3D object" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuD5JjukNy5g7v3_TD2Z5yplkDXKB3OI7-Mjy91jyKp7QDs_H0XLLgqJj8oA-VNoker7Gp2poaxr17wLgg7NGD9TBjc6puz_5M0sbT9-rt1MjD5Bqms5K3zYt-EXvgxflXLSWgbDbM00SJ1kvGSNE-nvwZG-K4bLHzUin0N5ogfZTC-DcgzyckQfGZ-k430K3PugNLGXB7x31dXJsotE3i__DRRAdv2xGdkWEVN1GQ8MY16Jpm928OTvU0cNN3JsYYgnhYwCZePgSJc');"></div>
+</div>
+<div class="text-center w-full">
+<p class="font-medium text-gray-300 group-hover:text-white text-base leading-tight">Love Letter</p>
+<p class="text-sm font-medium text-gray-500 group-hover:text-white mt-1">10c</p>
+</div>
+</div>
+<!-- Item 6 -->
+<div class="group relative aspect-[4/5] rounded-2xl gift-card flex flex-col items-center justify-between p-4 cursor-pointer overflow-hidden hover:bg-white/5">
+<div class="flex-1 w-full flex items-center justify-center">
+<div class="w-24 h-24 bg-center bg-contain bg-no-repeat opacity-80 grayscale-[0.4] group-hover:grayscale-0 group-hover:opacity-100 transition-all duration-300 group-hover:-translate-y-1" data-alt="Cupid bow and arrow 3D object" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAmH0e20WfBB2dathpWpYQuAZKWQuxRPnjzrOSwJKInfsBiQp1YO7JBLR9tv3B_Yb7zEHKBtkjY2IkgMm0Epvw5XdEkgpxvCHbi_7v7p_HFfmBYrNsqyVk6wdsRDJlV5oCP8AqSbbG6cCsbzV_3XJPYki-b2iXtTAOhHxtDqCWvqa7Zd6hZlUyGZ3f3ye1Sc8Fnyu19V_owbOVL2MBJ_hqQQaTxvJIQxlVwLdbOi-ck0ruhO7pO4dXiydAQYw-wJbUz5n6zApYu0dE');"></div>
+</div>
+<div class="text-center w-full">
+<p class="font-medium text-gray-300 group-hover:text-white text-base leading-tight">Cupid's Bow</p>
+<p class="text-sm font-medium text-gray-500 group-hover:text-white mt-1">150c</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Footer Controls -->
+<div class="shrink-0 p-6 pt-4 pb-8 bg-gradient-to-t from-black via-[#131315] to-transparent z-20">
+<!-- Multiplier Toggle (Gamified) -->
+<div class="flex justify-center mb-6">
+<div class="bg-[#252028] p-1 rounded-xl flex items-center border border-white/10 shadow-[inset_0_2px_4px_rgba(0,0,0,0.5)] relative">
+<!-- Toggle Indicator Background (Manual positioning for 'x1') -->
+<div class="absolute left-1 top-1 bottom-1 w-[33%] bg-white/10 rounded-lg border border-white/10 shadow-sm z-0"></div>
+<button class="relative z-10 px-5 py-2 rounded-lg text-white font-bold w-16 text-center">x1</button>
+<button class="relative z-10 px-5 py-2 rounded-lg text-gray-500 font-medium hover:text-gray-300 transition w-16 text-center">x10</button>
+<button class="relative z-10 px-5 py-2 rounded-lg text-primary font-black hover:text-[#e055ff] transition w-16 text-center text-glow tracking-wide">x99</button>
+</div>
+</div>
+<!-- Main CTA -->
+<button class="w-full h-14 rounded-xl bg-brand-gradient text-white font-bold text-lg shadow-[0_0_30px_rgba(220,0,255,0.35)] flex items-center justify-center gap-3 transform active:scale-[0.98] transition-all relative overflow-hidden group border border-white/20">
+<!-- Shine Effect -->
+<div class="absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-700 bg-gradient-to-r from-transparent via-white/20 to-transparent skew-x-12"></div>
+<span class="material-symbols-outlined filled animate-pulse">send</span>
+<span class="tracking-wide">SEND GIFT</span>
+<span class="bg-black/30 px-2.5 py-1 rounded text-sm font-medium ml-1 border border-white/10">50c</span>
+</button>
+</div>
+</div>
+</body></html>

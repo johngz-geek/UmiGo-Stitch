@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>UmiGo - Join Party Room</title>
+<!-- Google Fonts: Spline Sans -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Spline+Sans:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS with Plugins -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Theme Configuration -->
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#19c3e6", // Electric Cyan
+                        "background-light": "#f1f1f4",
+                        "background-dark": "#22222a", // Deep Charcoal
+                        "glass-surface": "#303236",
+                        "accent-pink": "#FF40A0",
+                        "gradient-start": "#8B2BE0", // Purple
+                        "gradient-end": "#F07A19",   // Orange
+                    },
+                    fontFamily: {
+                        "display": ["Spline Sans", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.5rem",
+                        "lg": "1rem",
+                        "xl": "1.5rem",
+                        "2xl": "1.75rem",
+                        "3xl": "2rem",
+                        "full": "9999px"
+                    },
+                    boxShadow: {
+                        'neon-pink': '0 0 10px rgba(255, 64, 160, 0.5)',
+                        'neon-cyan': '0 0 10px rgba(25, 195, 230, 0.3)',
+                        'glow-button': '0 8px 32px rgba(139, 43, 224, 0.4)',
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        /* Custom scrollbar hiding for cleaner look */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display min-h-screen flex items-center justify-center p-4 selection:bg-primary selection:text-white">
+<!-- Background Decoration -->
+<div class="fixed inset-0 overflow-hidden pointer-events-none z-0">
+<!-- Abstract glowing orbs to add depth behind the glass card -->
+<div class="absolute top-[-10%] left-[-10%] w-96 h-96 bg-gradient-start/20 rounded-full blur-[128px]"></div>
+<div class="absolute bottom-[-10%] right-[-10%] w-80 h-80 bg-primary/10 rounded-full blur-[100px]"></div>
+</div>
+<!-- Main Modal / Card -->
+<div class="relative w-full max-w-md z-10 flex flex-col">
+<!-- Top Controls (Close button) -->
+<div class="flex justify-end mb-4 px-2">
+<button class="size-10 flex items-center justify-center rounded-full bg-white/5 hover:bg-white/10 text-white backdrop-blur-md transition-colors border border-white/5">
+<span class="material-symbols-outlined text-2xl">close</span>
+</button>
+</div>
+<!-- Glassmorphism Card -->
+<div class="relative flex flex-col w-full bg-glass-surface/80 dark:bg-glass-surface/90 backdrop-blur-2xl rounded-3xl border border-white/10 shadow-2xl overflow-hidden">
+<!-- Hero Image Section -->
+<div class="relative h-64 w-full">
+<!-- Cover Image -->
+<div class="absolute inset-0 bg-cover bg-center" data-alt="Vibrant abstract neon lights representing a reggaeton party atmosphere" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAtC_cNBpv2LHcl2epsaoYDElN6frFE48W22TRS7tOjMXmKeslVKndW8c86ddzENG8XfxadnB3siisBAjhnAGcQZUGXk40ueY2o-3qdqwc_1EQ6sicq3PXj9e_PUvlnSbdXD9U9WiKFwIJ-0AQJFLcq6NDln5bsqEsAzouNDp-eQ5pRcc04VDdyNoDeEfrHCqdSGXr2hnI8mZ-5I4hNUr2x0avEHsPFvjKJtcXJCSw4q2FGx07nHfcMxqa9Mb47D4P8cB0Cg2tmqtM");'>
+</div>
+<!-- Gradient Overlay -->
+<div class="absolute inset-0 bg-gradient-to-t from-glass-surface via-glass-surface/20 to-transparent"></div>
+<!-- Floating Badges -->
+<div class="absolute top-4 left-4 flex items-center gap-2">
+<div class="flex items-center gap-1.5 px-3 py-1.5 bg-accent-pink/90 backdrop-blur-sm rounded-full shadow-neon-pink">
+<div class="size-2 rounded-full bg-white animate-pulse"></div>
+<span class="text-white text-xs font-bold tracking-wide">LIVE</span>
+</div>
+</div>
+<div class="absolute top-4 right-4 flex items-center gap-1.5 px-3 py-1.5 bg-black/40 backdrop-blur-md rounded-full border border-white/10">
+<span class="material-symbols-outlined text-primary text-sm">headphones</span>
+<span class="text-white text-xs font-bold">125</span>
+</div>
+</div>
+<!-- Content Container -->
+<div class="px-6 pb-8 -mt-16 relative z-10 flex flex-col gap-6">
+<!-- Title Section -->
+<div class="flex flex-col gap-2">
+<h1 class="text-4xl font-extrabold leading-tight tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-gradient-start to-gradient-end drop-shadow-sm">
+                        Reggaeton &amp; Chill 🎧
+                    </h1>
+<!-- Tags -->
+<div class="flex flex-wrap gap-2 mt-1">
+<span class="px-3 py-1 rounded-full text-xs font-medium text-white/80 bg-white/5 border border-white/5">#LatinVibes</span>
+<span class="px-3 py-1 rounded-full text-xs font-medium text-white/80 bg-white/5 border border-white/5">#NewMusic</span>
+<span class="px-3 py-1 rounded-full text-xs font-medium text-primary bg-primary/10 border border-primary/20">#Party</span>
+</div>
+</div>
+<!-- Host Card -->
+<div class="p-1 rounded-2xl bg-gradient-to-r from-white/10 to-white/5 p-[1px]"> <!-- Gradient Border Trick -->
+<div class="flex items-center gap-4 bg-[#2a2c30] rounded-2xl p-3 pr-4">
+<div class="relative">
+<div class="size-12 rounded-full bg-cover bg-center border-2 border-white/10" data-alt="Avatar of the host, a young DJ with headphones" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuC0G7Pq8RkTbWHvtQXuNNw8gtr8p0yghLugDF8YJiNmfazua5OYl1WcjoX25zG4ZxwORWm-bol_akc4mejPPlT3cAEioSoCtfh4uQobi5Qr9KP9xGFORpWZbcvQ3z367KfWnb9h7klvMmAdpAQRniIjXmXPI5qB-r9X0_5hqMXyQVubTrNXgNRgij4MrqwltpMbKKDaB-PWpWpXs7OMR_lAC1ZlaZU7sAwliOVjwMhTaLud6cSsuIU9VAq7hJAGllDIT91Vh6tnmHY");'>
+</div>
+<div class="absolute -bottom-1 -right-1 bg-gradient-to-r from-gradient-start to-gradient-end text-[10px] font-bold text-white px-1.5 py-0.5 rounded-full border border-[#2a2c30]">
+                                LVL 50
+                            </div>
+</div>
+<div class="flex flex-col flex-1">
+<span class="text-xs text-gray-400 uppercase tracking-wider font-semibold">Hosted by</span>
+<div class="flex items-center gap-1">
+<span class="text-white font-bold text-base">@DjCamilo</span>
+<span class="material-symbols-outlined text-primary text-sm" title="Verified">verified</span>
+</div>
+</div>
+<button class="size-8 rounded-full bg-white/5 flex items-center justify-center text-white/70 hover:bg-white/10 transition-colors">
+<span class="material-symbols-outlined text-lg">add</span>
+</button>
+</div>
+</div>
+<!-- Who's Inside Grid -->
+<div class="flex flex-col gap-3">
+<div class="flex justify-between items-end">
+<h2 class="text-white font-bold text-lg">Who's inside</h2>
+<a class="text-primary text-xs font-medium hover:text-primary/80 transition-colors" href="#">See all</a>
+</div>
+<div class="grid grid-cols-5 gap-y-4 gap-x-2 justify-items-center">
+<!-- Active Speaker 1 -->
+<div class="flex flex-col items-center gap-1 w-full">
+<div class="relative p-[2px] rounded-full">
+<div class="absolute inset-0 rounded-full border-2 border-accent-pink shadow-neon-pink animate-pulse"></div>
+<div class="size-11 rounded-full bg-cover bg-center relative z-10 border-2 border-[#303236]" data-alt="User avatar 1" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBVtV9hjaWqJ6LaMsoonD_4qMoqlIW2GFNcEELPINz-9fhBwOTPPEN8T92Me7IOkTVk92TC6r6KJJwGOfbdA2zZQMu0BkqbrwAhnLynP05sZRaCOmQVCyd7WNn0iDKim3xT_rqbvQy_Axlu7AB4ZqRRzpHKcl58Z_2oeOo77QJl12xbRplPfmJW_CY1vc9UROlPsXZG8MD6gyu7Tk5mYw_aqhk0fwnwu5_IOOWK57FH3k-aH0jdjx6V5ntVpt_SkCmRfM3bAok_UUs");'>
+</div>
+</div>
+<span class="text-[10px] text-white/90 font-medium truncate w-full text-center">Maria</span>
+</div>
+<!-- User 2 -->
+<div class="flex flex-col items-center gap-1 w-full">
+<div class="size-11 rounded-full bg-cover bg-center border-2 border-transparent" data-alt="User avatar 2" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAVy_wKYH1IfcI2QGv6Vy-RKzZ4b1j2DL-JQ5X8M7EabsCjWqJC32Uwhp2RFyMj57wU2oZfa8HIzEvDHy-NcqnW1Fyj5zcZBe0ClEtL09Cyxad4qXY3eZMg8PuQR0dlkERdmUtHNT1t_g3d42Nl03n1Y9mnjjmzMisNNNfq0dh-IRvbpaypnSrDFtd2jEx4W_PD0s1hbMq7YM3Zh6oakEEcwTqMLvRCBrOfWWsZarJZdgj4Ph0vgvCR7WzWIO3M5VF15Ho4Cuq6SzI");'>
+</div>
+<span class="text-[10px] text-gray-400 font-medium truncate w-full text-center">Alex</span>
+</div>
+<!-- Active Speaker 2 -->
+<div class="flex flex-col items-center gap-1 w-full">
+<div class="relative p-[2px] rounded-full">
+<div class="absolute inset-0 rounded-full border-2 border-accent-pink shadow-neon-pink opacity-80"></div>
+<div class="size-11 rounded-full bg-cover bg-center relative z-10 border-2 border-[#303236]" data-alt="User avatar 3" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDd5T1H1-KZ4dfh-kgL73KGhwnqv-71upB7Yg8nwQj-k_cN0F0FvZ-z3V-eL03WPhb6GyVcHiYs4N-iO35LFQfzvnBzyDYe5NOf_vLml_0Smc4dERzVUWYnFxvzKSX6XQQzh1sS86chNnJahvYJjPleNzxxlU9qgNa3V6cj1bhruQYvswRKTRelxNRr3EPDg8v1Q0CFqlkegLgpDngtAopfcfqsNY7BLpLXB6AjZF7X7Qfz_msB0-6YbMVf-aq7xuMbujjo6W0ppek");'>
+</div>
+</div>
+<span class="text-[10px] text-white/90 font-medium truncate w-full text-center">Sofia</span>
+</div>
+<!-- User 4 -->
+<div class="flex flex-col items-center gap-1 w-full">
+<div class="size-11 rounded-full bg-cover bg-center border-2 border-transparent" data-alt="User avatar 4" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDve_WshiPjkjysubF27S2mpq85P6Vv4A1Yk8-clL6t0uj-fFoMt-alebiDmxVXltCfe2KZFkNUfRvBTD01qvb4ONXSRCA9suxhwfYWB-pFb9lt8OCyL-ubi3acLp5t2vWzE0X7Kw4zWA3bKecUxiB9zhxEUXvLh0ASlu-eIxxjR3z6duWM2ZaCPOIMt8TE6Jr3aDz9RcwoODYxb9nP1gVcyp1LVer8tKXDSPtN9aNIZ2aE-PS5PTEVzkc1VvIaJBotC58c-8KK47Q");'>
+</div>
+<span class="text-[10px] text-gray-400 font-medium truncate w-full text-center">Leo</span>
+</div>
+<!-- User 5 -->
+<div class="flex flex-col items-center gap-1 w-full">
+<div class="size-11 rounded-full bg-cover bg-center border-2 border-transparent" data-alt="User avatar 5" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCBygxLeDD52Ot8pJOWGUpRrS4t5gLCIBKIiahaYYJpP_mogup7odDG-A87gleXU_v1aFjTifq3LAQ0e0kVEkOOrJizIs8zim2CxBNFiWBdUFRXRwGbpSfAcjmE1J9imdAHZdCLc-3XuSCWscSTJqP9g0cVbJ__IKiLjS113986A_AVBFaouT_gP8c5EC5Jqg7FEIZelYCuMhjcgwEAeDA4WogBDW2tVF5-OtCZp-k-7WVpB6amllhl0An6A5GbN6xgzbAty7og4xU");'>
+</div>
+<span class="text-[10px] text-gray-400 font-medium truncate w-full text-center">Juan</span>
+</div>
+<!-- User 6 -->
+<div class="flex flex-col items-center gap-1 w-full">
+<div class="size-11 rounded-full bg-cover bg-center border-2 border-transparent" data-alt="User avatar 6" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuClhCy9i_gC8jHbIBZny2hVEKGvrB6_Q1VG4vjzdaWT3lthvV0l82yuu7dLZiWC0zB-E__k11WkfWytrxm3Qb3gdUjoTsU9j_HYwTrHoo7m21OFiGxpI3IG1_r73iuwBGxoWU56Gw6T-HqF65JHigT-1O8dX0HNXdH6ETxppAHHaOrKqhGq_u6WnYDkpfNgBsqyDl7kyZSG02ZBVXlRUeNiCg9o9odW7fZZYXYw-lKeMOvqhaskXfkyfayxUEI2W1rvRCjS6kbhGD0");'>
+</div>
+<span class="text-[10px] text-gray-400 font-medium truncate w-full text-center">Cris</span>
+</div>
+<!-- User 7 -->
+<div class="flex flex-col items-center gap-1 w-full">
+<div class="size-11 rounded-full bg-cover bg-center border-2 border-transparent" data-alt="User avatar 7" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCfLM3J2Iw8h_TF83phq6IMMDF52bYipyaB2jlNGzTqGROleOZjx2bRyrBnxawh2c1FMOoCfi3tTPRYTTVKwxhbzdNOQLNnS1pzIdFErTQsuwFlBq3a1KuccO8-4xP3JmJH4wwSojAX5a4PDW2Mt4MRoEr-W2bwQ5XpLAaPjwJgdNNzsMpFCg4d4CDGds3x2_lOqhrF_zov9dXgGizjq4NW_3G6WOEA6wRNlEXOQ_oxs12P17uno_egbzpPJ5DW76I8d8KYNf7WC3A");'>
+</div>
+<span class="text-[10px] text-gray-400 font-medium truncate w-full text-center">Val</span>
+</div>
+<!-- User 8 -->
+<div class="flex flex-col items-center gap-1 w-full">
+<div class="size-11 rounded-full bg-cover bg-center border-2 border-transparent" data-alt="User avatar 8" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAsVZjNQE6tTYUhMoK1Cv-rvwkeHvBeapas219LcTXE_LIbeEwjzyve8bMBV3nooUyPCnxX1BobUsi_YTzsTOv1aHPiB97rz_ZbR1bsb6IP1WUMFevzrJ5WjiQcVI-3PaJwRBMCqN_GJiFIbYKxInZtRwl7AmC14oOHNsB7KGjcsP4PFW8SojtpWLYgZHYijZuLeM1WlGBASYKCJVGYlSLSAXH3je731lHgd0l73LZBW7iV0Heuni9Nvl3-hL9vXR4JKSm0Pt5plZk");'>
+</div>
+<span class="text-[10px] text-gray-400 font-medium truncate w-full text-center">Dani</span>
+</div>
+<!-- User 9 -->
+<div class="flex flex-col items-center gap-1 w-full">
+<div class="size-11 rounded-full bg-cover bg-center border-2 border-transparent" data-alt="User avatar 9" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBKDjJMdkFo6u9fIPJ5mWOGtfFByFNhbHkfryNcVvnw_7D8ong6gHhWqRHUL51u8uKD4Blg8YLR4YhRnyQpGoa7KzOGxBItPJs6Uz8X2e9-75Bw8PUOTfj3ocEUp7gVtpq2FEqMZU-8cIdohFFnov7ouY7-3fGxeAoFzjyO-E-ipITOg2bePukC2R3ncrUoUAbU4d741eHZAw-Ma5OWJDHn2KfV5pIIvdMXs20uoGLGshs57ZGELoabHbrWEiPCskkfl0ZTwYiLVTM");'>
+</div>
+<span class="text-[10px] text-gray-400 font-medium truncate w-full text-center">Bea</span>
+</div>
+<!-- More Count -->
+<div class="flex flex-col items-center gap-1 w-full">
+<div class="size-11 rounded-full bg-white/10 flex items-center justify-center border-2 border-white/5 text-white/60 text-xs font-bold">
+                                +116
+                            </div>
+<span class="text-[10px] text-gray-500 font-medium truncate w-full text-center">Others</span>
+</div>
+</div>
+</div>
+<!-- Action Buttons -->
+<div class="flex flex-col gap-3 mt-4">
+<button class="relative w-full group">
+<div class="absolute inset-0 bg-gradient-to-r from-gradient-start to-gradient-end rounded-2xl blur-md opacity-60 group-hover:opacity-80 transition-opacity duration-300"></div>
+<div class="relative w-full h-14 rounded-2xl bg-gradient-to-r from-gradient-start to-gradient-end flex items-center justify-center gap-2 shadow-glow-button hover:scale-[1.02] transition-transform duration-200 active:scale-[0.98]">
+<span class="text-white text-lg font-bold tracking-wide">Join the Party</span>
+<span class="material-symbols-outlined text-white font-bold">arrow_forward</span>
+</div>
+</button>
+<button class="w-full py-3 flex items-center justify-center gap-2 group">
+<span class="material-symbols-outlined text-primary group-hover:text-primary/80 transition-colors text-lg">volume_off</span>
+<span class="text-primary font-semibold text-sm group-hover:text-primary/80 transition-colors">Listen Silently</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</body></html>

@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>UmiGo Store &amp; Recharge</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#c025f4",
+                        "primary-dark": "#a01ad0",
+                        "secondary": "#ff9045",
+                        "background-light": "#f2f2f3",
+                        "background-dark": "#101018",
+                        "surface-dark": "#1A1A24",
+                        "surface-light": "#FFFFFF",
+                    },
+                    fontFamily: {
+                        "display": ["Space Grotesk", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.5rem", "lg": "1rem", "xl": "1.5rem", "2xl": "2rem", "full": "9999px"},
+                    backgroundImage: {
+                        'gradient-radial': 'radial-gradient(var(--tw-gradient-stops))',
+                        'synth-gradient': 'linear-gradient(135deg, #c025f4 0%, #ff9045 100%)',
+                        'glass-gradient': 'linear-gradient(180deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.03) 100%)',
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Space Grotesk', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+        /* Custom scrollbar hiding */
+        .hide-scroll::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scroll {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        .neon-glow {
+            box-shadow: 0 0 15px rgba(192, 37, 244, 0.3);
+        }
+        .text-gradient {
+            background: linear-gradient(135deg, #c025f4 0%, #ff9045 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark min-h-screen text-slate-900 dark:text-white overflow-x-hidden font-display selection:bg-primary selection:text-white">
+<!-- Sticky Header -->
+<div class="sticky top-0 z-50 bg-background-light/90 dark:bg-background-dark/90 backdrop-blur-md border-b border-gray-200 dark:border-white/5">
+<div class="flex items-center justify-between px-4 py-3">
+<button class="flex items-center justify-center w-10 h-10 rounded-full hover:bg-black/5 dark:hover:bg-white/10 active:scale-95 transition-transform text-slate-900 dark:text-white">
+<span class="material-symbols-outlined">arrow_back</span>
+</button>
+<h1 class="text-lg font-bold tracking-tight">Store &amp; Recharge</h1>
+<button class="flex items-center justify-center w-10 h-10 rounded-full hover:bg-black/5 dark:hover:bg-white/10 active:scale-95 transition-transform text-slate-900 dark:text-white">
+<span class="material-symbols-outlined">help</span>
+</button>
+</div>
+</div>
+<main class="pb-32">
+<!-- Balance Section -->
+<div class="px-4 py-6 text-center">
+<div class="relative inline-flex items-center justify-center mb-2">
+<!-- Abstract Coin Halo -->
+<div class="absolute inset-0 bg-primary/20 blur-xl rounded-full scale-150"></div>
+<div class="relative w-16 h-16 rounded-full bg-gradient-to-br from-yellow-300 to-yellow-600 shadow-lg flex items-center justify-center border-2 border-yellow-200 neon-glow" data-alt="3D Gold Coin Icon">
+<span class="material-symbols-outlined text-yellow-950 text-3xl font-bold">monetization_on</span>
+</div>
+</div>
+<p class="text-slate-500 dark:text-slate-400 text-sm font-medium uppercase tracking-wider mt-3">Current Balance</p>
+<h2 class="text-4xl font-bold text-gradient mt-1">2,450</h2>
+</div>
+<!-- Coin Packs Grid -->
+<section class="px-4 mt-2">
+<div class="flex items-center justify-between mb-4">
+<h3 class="text-xl font-bold">Recharge Coins</h3>
+<span class="text-xs font-medium text-primary bg-primary/10 px-2 py-1 rounded-full">+20% Bonus</span>
+</div>
+<div class="grid grid-cols-2 gap-3">
+<!-- Pack 1 -->
+<button class="relative group overflow-hidden rounded-xl bg-white dark:bg-surface-dark border border-gray-200 dark:border-white/10 p-4 text-center transition-all duration-300 hover:border-primary active:scale-95">
+<div class="absolute inset-0 bg-gradient-to-br from-primary/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
+<div class="h-20 w-full mb-2 bg-cover bg-center rounded-lg" data-alt="Small bag of glowing purple coins" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBPuzaEfznrtqXNB_GEBYZr9O_9NVgonu8bIRHKSFlkSIdh3V7Y51Hiqz7RAcxZgFHmdUpvJ4BvdXhNdzvgq6pCzyP8lh31_1rXgbunYiD4F7Gx7aNECxntAc_p8mWcZp4dH9bEVSGBQzm5n0L49S0Gbcm1dr43Vko5aYzJdTNNo81DERYVbxnRnvWkTW52L1a86ooFk7S1CWJVAdlCmIsvDL8BzrygyP-As1lR45IzXAtWxlbSBfVgVUT4k_tuUIetd1ChytEXluo");'></div>
+<h4 class="font-bold text-lg dark:text-white">100</h4>
+<p class="text-xs text-slate-500 dark:text-slate-400 mb-2">Handful</p>
+<div class="inline-block bg-slate-100 dark:bg-white/5 px-3 py-1 rounded-lg text-sm font-semibold group-hover:bg-primary group-hover:text-white transition-colors">
+                        $0.99
+                    </div>
+</button>
+<!-- Pack 2 (Popular) -->
+<button class="relative group overflow-hidden rounded-xl bg-white dark:bg-surface-dark border-2 border-primary p-4 text-center transition-all duration-300 active:scale-95 shadow-[0_0_15px_rgba(192,37,244,0.15)]">
+<div class="absolute top-0 right-0 bg-primary text-white text-[10px] font-bold px-2 py-0.5 rounded-bl-lg z-10">POPULAR</div>
+<div class="h-20 w-full mb-2 bg-cover bg-center rounded-lg" data-alt="Medium pouch of glowing coins with sparkles" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCyYYs4T2Pgi9rSvUbSpqL--Iq7O9Qhylpt1diKsPyLs3Kxdq-Mf9CEi7OpwwJqPUtUhWEaOmHcz-0zPSjV2vVurRyZZ7YzjVAs8WibcnCQtTZsAsTSKTNP6nYKSLlEnwAxKXn8xxV_Z2p9yp3bL2BqqC6lmTyfFuWRpZwBPz51xstf-8LBCstY2XYYt-Ef04Q1EitKIytpejZC7GAymU2KwwIhqxAtqGkDzgML_nLCxFI4USbbZSChL59gGV0WAbk_ufSG0iUMccc");'></div>
+<h4 class="font-bold text-lg dark:text-white">550</h4>
+<p class="text-xs text-slate-500 dark:text-slate-400 mb-2">Pouch</p>
+<div class="inline-block bg-primary text-white px-3 py-1 rounded-lg text-sm font-semibold">
+                        $4.99
+                    </div>
+</button>
+<!-- Pack 3 -->
+<button class="relative group overflow-hidden rounded-xl bg-white dark:bg-surface-dark border border-gray-200 dark:border-white/10 p-4 text-center transition-all duration-300 hover:border-primary active:scale-95">
+<div class="absolute inset-0 bg-gradient-to-br from-primary/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
+<div class="h-20 w-full mb-2 bg-cover bg-center rounded-lg" data-alt="Treasure chest overflowing with neon coins" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuA7iV7vZ1-h846Sy-a9lvQEHsq_N988J1JpyJX20GPU0CKa-OZyt89yjhg_zP-XrPJ6DOkB0dJMg3ZYaB-zKFd5JBCPa-SylOjfGENp0HabH_Tf66FqzrMGzwrXSSqHeT6agadceVYnR2ih9oecmgxoZfa_3N_yq7uVATUMsbJNq1YNPRVLUzRQbUameeZvJBEiFwbNMj30ebduoyYV81QUTdSCjNpROIzXMg74X2xncgaOSeSwhiZlDj8MBx3TW3W6B0GS66jMSQI");'></div>
+<h4 class="font-bold text-lg dark:text-white">1,200</h4>
+<p class="text-xs text-slate-500 dark:text-slate-400 mb-2">Chest</p>
+<div class="inline-block bg-slate-100 dark:bg-white/5 px-3 py-1 rounded-lg text-sm font-semibold group-hover:bg-primary group-hover:text-white transition-colors">
+                        $9.99
+                    </div>
+</button>
+<!-- Pack 4 -->
+<button class="relative group overflow-hidden rounded-xl bg-white dark:bg-surface-dark border border-gray-200 dark:border-white/10 p-4 text-center transition-all duration-300 hover:border-primary active:scale-95">
+<div class="absolute inset-0 bg-gradient-to-br from-primary/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
+<div class="h-20 w-full mb-2 bg-cover bg-center rounded-lg" data-alt="Secure vault door with piles of digital currency" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBQDZeaFhB0h0ZIAIXjxCu9fs5BW_nkXFI4iQZn2_AMQi6v82-tHrkB3_B26DlDtXQrPfQcFFU2j-S13gcsQ3clTCOB69eM39R5N_3Uq6IenEQ01_eDrZGK5RhJaH1u-_pnRIutl52GwnyPOdIDt3tYpnsEKsqzopVDOy4vSutQllcLb1MNtHMAueDCtesM0pYQ1POQbda_Un5V7jfqhDwcbeB8Y76_JA7L40yx0pD_drUNws4QHh6GP7JLiH6KB2rPzIC5TL-g3uo");'></div>
+<h4 class="font-bold text-lg dark:text-white">2,500</h4>
+<p class="text-xs text-slate-500 dark:text-slate-400 mb-2">Vault</p>
+<div class="inline-block bg-slate-100 dark:bg-white/5 px-3 py-1 rounded-lg text-sm font-semibold group-hover:bg-primary group-hover:text-white transition-colors">
+                        $19.99
+                    </div>
+</button>
+</div>
+</section>
+<!-- Trending Gifts Carousel -->
+<section class="mt-8 overflow-hidden">
+<div class="px-4 mb-4 flex items-center justify-between">
+<h3 class="text-xl font-bold">Trending Gifts</h3>
+<a class="text-primary text-sm font-semibold hover:text-primary-dark" href="#">View All</a>
+</div>
+<div class="flex overflow-x-auto hide-scroll px-4 gap-4 pb-4">
+<!-- Gift 1 -->
+<div class="min-w-[140px] relative flex flex-col items-center bg-white dark:bg-white/5 backdrop-blur-sm rounded-xl p-3 border border-gray-200 dark:border-white/10">
+<div class="w-full aspect-square rounded-lg mb-3 bg-black/20 flex items-center justify-center overflow-hidden relative">
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent z-10"></div>
+<img alt="Glowing neon heart 3D icon" class="w-full h-full object-cover" data-alt="Glowing neon heart 3D icon" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB6BmRbpCfLLIjCc78QIce5uRBuM7t0akOhVDB_-ASHOcvIO2Czg9vPQ4E_clG4WGnO78GFSo6Ss6WoDcjCpj1N3jX551X9S70aDd7tzbwYver6Q6v4DiDGdGRXIuUoT2VZixw96TMn0UBKYJWlWB1ioOhmXWuVv0rU0GzslyCRmKzZs8SHSM_LeT4YubH4UuiDGhK3XMu7GxdVquL9KCo-OKXn6sFVQD9lBxIo680qFkHMPyhNyviv1NLyxFGrhsT7lBlwxQG5oRU"/>
+</div>
+<p class="font-bold text-sm mb-1">Neon Heart</p>
+<div class="flex items-center gap-1 text-xs text-secondary font-bold">
+<span class="material-symbols-outlined text-[14px]">monetization_on</span>
+                        50
+                    </div>
+</div>
+<!-- Gift 2 -->
+<div class="min-w-[140px] relative flex flex-col items-center bg-white dark:bg-white/5 backdrop-blur-sm rounded-xl p-3 border border-gray-200 dark:border-white/10">
+<div class="absolute top-2 right-2 bg-secondary text-[10px] font-bold text-white px-1.5 py-0.5 rounded z-20">HOT</div>
+<div class="w-full aspect-square rounded-lg mb-3 bg-black/20 flex items-center justify-center overflow-hidden relative">
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent z-10"></div>
+<img alt="Cyberpunk style glowing taco" class="w-full h-full object-cover" data-alt="Cyberpunk style glowing taco" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDs3Jxo-cxw_ibBiKSSu50GV9WCNrUzeKszFxtHVJ-Us1fyO0ezpmwcBAqbYVTDzOt16bebhznKw6QX83x7SueLxESbnfODki3TrUJgwM7EUz7jgOgw8xm0O6vgABq8gt8Ka9XVw5e3MPYCCzyiBqvZzppRtvAymi-Rg_2GRcbgFmdrLAlSXW_7iyh0Gu1GOZNPldVPcRz2DGQs2Tols9n7x0To0Wdc5fxWvh9_v-uclUiyrpy0Gej0VAJT3q80euPF7cl6y2v9hHo"/>
+</div>
+<p class="font-bold text-sm mb-1">Cyber Taco</p>
+<div class="flex items-center gap-1 text-xs text-secondary font-bold">
+<span class="material-symbols-outlined text-[14px]">monetization_on</span>
+                        100
+                    </div>
+</div>
+<!-- Gift 3 -->
+<div class="min-w-[140px] relative flex flex-col items-center bg-white dark:bg-white/5 backdrop-blur-sm rounded-xl p-3 border border-gray-200 dark:border-white/10">
+<div class="w-full aspect-square rounded-lg mb-3 bg-black/20 flex items-center justify-center overflow-hidden relative">
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent z-10"></div>
+<img alt="Futuristic sports car icon" class="w-full h-full object-cover" data-alt="Futuristic sports car icon" src="https://lh3.googleusercontent.com/aida-public/AB6AXuApUW-06Wp9o3nF_6T5bThS-pvsYwJwuzYen5MIuMut7N8Y7jVjQ0_37LC1GaKHZ78usv0uVYURL89eFZwhfLQY8Yj_8dzhD9CIZpdmpN2Fm0FoBxzOuueNbElAa_r2sNAEmrU-S28PpxQkP4R-JunoUFnc1HCSJtB0-VSrmeULOQWhYkIeo0629Do0Biw7Zxd_SHAcFfXzxQYU78Rq2mrf_5BB7gEgzAzP5JJkqo4LLfzFcOcEl67bFbJHE3bDps61x48vvEzmkQ8"/>
+</div>
+<p class="font-bold text-sm mb-1">Turbo Car</p>
+<div class="flex items-center gap-1 text-xs text-secondary font-bold">
+<span class="material-symbols-outlined text-[14px]">monetization_on</span>
+                        500
+                    </div>
+</div>
+<!-- Gift 4 -->
+<div class="min-w-[140px] relative flex flex-col items-center bg-white dark:bg-white/5 backdrop-blur-sm rounded-xl p-3 border border-gray-200 dark:border-white/10">
+<div class="w-full aspect-square rounded-lg mb-3 bg-black/20 flex items-center justify-center overflow-hidden relative">
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent z-10"></div>
+<img alt="Golden microphone with sparkles" class="w-full h-full object-cover" data-alt="Golden microphone with sparkles" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB-GJcA36XAzdgjKfLbHcOjacCChD2CyW5YDoRd1sFnRRNIcGUWDv9yPHHM3UVeXwlgnyafU6UtZRbyMrqw90fVF33q5C0Z9v0sramVNdcSYqeXT3QpNpuUOPnAKfOz7NAXeFW4neN1P4o9m6saL30I8gJgP7Q44MZZw2CocS4i1lYhZ1PkxH0Nr1x8ATWx8lo1FBrpLYPGdAVrawYF2gP-EBDVFjnZT8pYKa5c7EVX30sVo8cHio2Zz_C9FiobVmCqnARLH8yqz30"/>
+</div>
+<p class="font-bold text-sm mb-1">Gold Mic</p>
+<div class="flex items-center gap-1 text-xs text-secondary font-bold">
+<span class="material-symbols-outlined text-[14px]">monetization_on</span>
+                        250
+                    </div>
+</div>
+</div>
+</section>
+<!-- VIP Badges -->
+<section class="px-4 mt-4">
+<div class="flex items-center justify-between mb-4">
+<h3 class="text-xl font-bold">VIP Badges</h3>
+<span class="material-symbols-outlined text-primary">verified</span>
+</div>
+<div class="relative w-full rounded-2xl p-[1px] bg-gradient-to-r from-primary via-secondary to-primary animate-pulse">
+<div class="relative w-full h-full bg-surface-light dark:bg-surface-dark rounded-2xl p-4 flex items-center gap-4">
+<div class="w-16 h-16 rounded-full bg-gradient-to-tr from-purple-900 to-indigo-600 flex items-center justify-center shrink-0 border-2 border-primary shadow-[0_0_10px_rgba(192,37,244,0.4)]">
+<span class="material-symbols-outlined text-2xl text-white">crown</span>
+</div>
+<div class="flex-1">
+<h4 class="font-bold text-lg text-white">Neon King</h4>
+<p class="text-xs text-slate-400">Unlocks exclusive purple profile aura &amp; chat effects.</p>
+</div>
+<button class="bg-white/10 hover:bg-white/20 text-white p-2 rounded-full transition-colors">
+<span class="material-symbols-outlined">arrow_forward_ios</span>
+</button>
+</div>
+</div>
+</section>
+</main>
+<!-- Floating Action Button Area (Simulating sticky footer for purchase context) -->
+<div class="fixed bottom-0 left-0 right-0 p-4 bg-gradient-to-t from-background-dark via-background-dark/95 to-transparent z-40 pointer-events-none">
+<div class="max-w-md mx-auto pointer-events-auto">
+<!-- This button would logically appear when an item is selected, showing a default state here for the demo -->
+<button class="w-full bg-primary hover:bg-primary-dark text-white font-bold py-4 rounded-xl shadow-[0_0_20px_rgba(192,37,244,0.4)] flex items-center justify-center gap-2 transform transition active:scale-95">
+<span class="material-symbols-outlined">shopping_cart_checkout</span>
+<span>Recharge Custom Amount</span>
+</button>
+</div>
+</div>
+</body></html>

@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>UmiGo Shop &amp; Assets Storefront</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,typography"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#9333ea", // Vibrant Purple
+                        secondary: "#f97316", // Vibrant Orange
+                        "background-light": "#f8fafc",
+                        "background-dark": "#0f172a", // Deep Charcoal
+                        "card-light": "#ffffff",
+                        "card-dark": "#1e293b",
+                    },
+                    fontFamily: {
+                        display: ["Plus Jakarta Sans", "sans-serif"],
+                    },
+                    borderRadius: {
+                        DEFAULT: "1.5rem", // 24px
+                    },
+                },
+            },
+        };
+    </script>
+<style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; -webkit-tap-highlight-color: transparent; }
+        .custom-scrollbar::-webkit-scrollbar { display: none; }
+        .custom-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        .glass-card {
+            background: linear-gradient(135deg, rgba(30, 41, 59, 0.6) 0%, rgba(15, 23, 42, 0.8) 100%);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+        }
+        .gold-text-gradient {
+            background: linear-gradient(to bottom, #fef08a, #eab308);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .gold-border-gradient {
+            background: linear-gradient(135deg, #fef08a 0%, #a16207 50%, #713f12 100%);
+        }
+        body {
+            min-height: max(884px, 100dvh);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-dark text-slate-100 min-h-screen flex justify-center">
+<div class="w-full max-w-[430px] min-h-screen bg-background-dark relative flex flex-col shadow-2xl overflow-hidden">
+<div class="h-12 px-8 flex items-center justify-between sticky top-0 bg-background-dark/80 backdrop-blur-md z-30 pt-2">
+<span class="font-bold text-sm text-white">9:41</span>
+<div class="flex items-center space-x-2 text-white">
+<span class="material-symbols-rounded text-[18px]">signal_cellular_alt</span>
+<span class="material-symbols-rounded text-[18px]">wifi</span>
+<span class="material-symbols-rounded text-[18px]">battery_full</span>
+</div>
+</div>
+<header class="flex justify-between items-center px-6 py-3 z-20 sticky top-12 bg-background-dark/90 backdrop-blur-sm pb-4">
+<div class="flex items-center gap-4">
+<button class="w-10 h-10 rounded-full bg-slate-800/50 hover:bg-slate-700 flex items-center justify-center transition-colors">
+<span class="material-symbols-rounded text-slate-300">arrow_back</span>
+</button>
+<h1 class="text-xl font-bold text-white tracking-tight">Shop</h1>
+</div>
+<div class="flex items-center gap-2 pl-4 pr-4 py-1.5 rounded-full bg-slate-800 border border-slate-700 shadow-lg cursor-pointer hover:bg-slate-700 transition-colors">
+<span class="text-xs font-bold text-white tracking-wide mr-1">My Props</span>
+<span class="material-symbols-rounded text-slate-300 text-lg">inventory_2</span>
+</div>
+</header>
+<main class="flex-grow px-6 pb-32 overflow-y-auto custom-scrollbar">
+<div class="p-[2px] rounded-[26px] bg-gradient-to-br from-[#fcd34d] via-[#b45309] to-[#78350f] mb-6 shadow-lg shadow-amber-900/20 group cursor-pointer">
+<div class="bg-slate-900 rounded-[24px] p-6 relative overflow-hidden h-44 flex flex-col justify-between">
+<div class="absolute top-0 right-0 w-32 h-32 bg-amber-500/10 rounded-full blur-3xl pointer-events-none"></div>
+<div class="relative z-10">
+<div class="flex justify-between items-start">
+<div>
+<h2 class="text-xl font-extrabold text-white mb-1">Special ID Store</h2>
+<p class="text-[11px] font-medium text-amber-200/80 uppercase tracking-wider">Get your unique 4-5 digit UID</p>
+</div>
+<span class="material-symbols-rounded text-amber-500/50 text-3xl">verified</span>
+</div>
+</div>
+<div class="relative z-10 flex justify-end items-end">
+<div class="text-right">
+<div class="inline-block relative">
+<span class="text-5xl font-black gold-text-gradient drop-shadow-sm tracking-widest font-display">88888</span>
+<div class="absolute -inset-1 bg-amber-400/20 blur-lg rounded-full -z-10 animate-pulse"></div>
+</div>
+<p class="text-[10px] text-slate-500 font-bold mt-1 uppercase text-right">God-Tier Available</p>
+</div>
+</div>
+</div>
+</div>
+<div class="rounded-[24px] p-6 bg-gradient-to-br from-[#4f46e5] via-[#7c3aed] to-[#db2777] mb-8 relative overflow-hidden h-40 shadow-lg shadow-purple-900/30 group cursor-pointer">
+<div class="absolute right-[-10px] top-[-10px] opacity-10 rotate-12 z-0">
+<span class="material-symbols-rounded text-[140px] text-white">sports_esports</span>
+</div>
+<div class="absolute right-4 bottom-2 flex gap-3 z-10">
+<span class="text-5xl filter drop-shadow-xl animate-bounce" style="animation-duration: 3s;">🎲</span>
+<span class="text-5xl filter drop-shadow-xl -rotate-12 transform translate-y-2">🎮</span>
+<div class="absolute -top-8 -left-4 text-4xl filter drop-shadow-xl rotate-12">🃏</div>
+</div>
+<div class="relative z-20 flex flex-col justify-between h-full">
+<div>
+<h2 class="text-2xl font-extrabold text-white mb-1 drop-shadow-md">Game Store</h2>
+<p class="text-white/90 text-xs font-medium max-w-[55%] leading-relaxed">Skins &amp; Boosters for your favorite games</p>
+</div>
+<button class="self-start px-4 py-2 rounded-full bg-white/20 backdrop-blur-md border border-white/30 text-white text-xs font-bold hover:bg-white/30 transition-colors">
+                    Browse Items
+                </button>
+</div>
+</div>
+<div class="mb-4">
+<h3 class="text-white font-bold text-lg mb-4 flex items-center gap-2">
+                Props &amp; Effects
+                <span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+</h3>
+<div class="flex gap-3 overflow-x-auto custom-scrollbar pb-2 -mx-2 px-2">
+<button class="px-5 py-2.5 rounded-full bg-primary text-white text-sm font-bold whitespace-nowrap shadow-lg shadow-primary/30 ring-1 ring-white/10">Frames</button>
+<button class="px-5 py-2.5 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-white text-sm font-bold whitespace-nowrap border border-slate-700 transition-all">Entrance</button>
+<button class="px-5 py-2.5 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-white text-sm font-bold whitespace-nowrap border border-slate-700 transition-all">Room Card</button>
+<button class="px-5 py-2.5 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-white text-sm font-bold whitespace-nowrap border border-slate-700 transition-all">Mic Seat</button>
+<button class="px-5 py-2.5 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-white text-sm font-bold whitespace-nowrap border border-slate-700 transition-all">Message Bubble</button>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-4 pb-4">
+<div class="bg-card-dark border border-slate-800 rounded-3xl p-3 flex flex-col gap-3 hover:border-slate-600 transition-colors group">
+<div class="aspect-square rounded-2xl bg-[#0f172a] flex items-center justify-center relative overflow-hidden border border-slate-800">
+<div class="absolute inset-0 bg-gradient-to-tr from-cyan-500/10 to-blue-600/10 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+<div class="w-24 h-24 rounded-full border-[3px] border-cyan-400 shadow-[0_0_15px_rgba(34,211,238,0.6)] flex items-center justify-center relative z-10">
+<div class="w-20 h-20 rounded-full bg-slate-800 overflow-hidden opacity-50">
+<img alt="User avatar placeholder" class="w-full h-full object-cover opacity-50 grayscale" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAqVRM-Y4CleN8YcfbwtPH1MtlQvbCoLSWxSkhJX-TdclepflfqwalR0lwtqCtsHUq9h2ypnEx12v_v0o07YBJhx_on02F7l99AC7hEuHZ12lIY05QDfHuI30_jRCTYaWd-mFg5znKnXT-s6Z8JPXgb8vSBE6HbRpJVhtWRN2XTzDRZhSoBx_agjMjGC7iS-9btkpY5I6-xaHfBmWrIp7oPaAF6RKjPdKvYZUnbFysx3Xe67IZGogl4b_aNrpPekDL-HTh45bXLX0U"/>
+</div>
+</div>
+</div>
+<div class="px-1">
+<h4 class="text-white text-sm font-bold truncate">Cyber Neon</h4>
+<div class="flex justify-between items-center mt-2.5">
+<div class="flex items-center gap-1 bg-slate-800/80 px-2 py-1 rounded-lg">
+<span class="material-symbols-rounded text-yellow-400 text-xs fill-1">monetization_on</span>
+<span class="text-slate-200 text-xs font-bold">500</span>
+</div>
+<button class="w-8 h-8 rounded-full bg-slate-700 hover:bg-white hover:text-slate-900 text-white flex items-center justify-center transition-all active:scale-95">
+<span class="material-symbols-rounded text-sm font-bold">shopping_cart</span>
+</button>
+</div>
+</div>
+</div>
+<div class="bg-card-dark border border-slate-800 rounded-3xl p-3 flex flex-col gap-3 hover:border-slate-600 transition-colors group">
+<div class="aspect-square rounded-2xl bg-[#0f172a] flex items-center justify-center relative overflow-hidden border border-slate-800">
+<div class="absolute inset-0 bg-gradient-to-tr from-amber-500/10 to-orange-600/10 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+<div class="w-24 h-24 rounded-full border-[3px] border-amber-400 shadow-[0_0_20px_rgba(251,191,36,0.5)] flex items-center justify-center relative z-10 ring-2 ring-amber-500/30 ring-offset-2 ring-offset-transparent">
+<div class="w-20 h-20 rounded-full bg-slate-800 overflow-hidden opacity-50">
+<img alt="User avatar placeholder" class="w-full h-full object-cover opacity-50 grayscale" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAqVRM-Y4CleN8YcfbwtPH1MtlQvbCoLSWxSkhJX-TdclepflfqwalR0lwtqCtsHUq9h2ypnEx12v_v0o07YBJhx_on02F7l99AC7hEuHZ12lIY05QDfHuI30_jRCTYaWd-mFg5znKnXT-s6Z8JPXgb8vSBE6HbRpJVhtWRN2XTzDRZhSoBx_agjMjGC7iS-9btkpY5I6-xaHfBmWrIp7oPaAF6RKjPdKvYZUnbFysx3Xe67IZGogl4b_aNrpPekDL-HTh45bXLX0U"/>
+</div>
+</div>
+</div>
+<div class="px-1">
+<h4 class="text-white text-sm font-bold truncate">Golden Glory</h4>
+<div class="flex justify-between items-center mt-2.5">
+<div class="flex items-center gap-1 bg-slate-800/80 px-2 py-1 rounded-lg">
+<span class="material-symbols-rounded text-yellow-400 text-xs fill-1">monetization_on</span>
+<span class="text-slate-200 text-xs font-bold">1,200</span>
+</div>
+<button class="w-8 h-8 rounded-full bg-slate-700 hover:bg-white hover:text-slate-900 text-white flex items-center justify-center transition-all active:scale-95">
+<span class="material-symbols-rounded text-sm font-bold">shopping_cart</span>
+</button>
+</div>
+</div>
+</div>
+<div class="bg-card-dark border border-slate-800 rounded-3xl p-3 flex flex-col gap-3 hover:border-slate-600 transition-colors group">
+<div class="aspect-square rounded-2xl bg-[#0f172a] flex items-center justify-center relative overflow-hidden border border-slate-800">
+<div class="absolute inset-0 bg-gradient-to-tr from-pink-500/10 to-rose-600/10 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+<div class="w-24 h-24 rounded-full border-[3px] border-pink-400 flex items-center justify-center relative z-10 overflow-visible">
+<div class="absolute -top-1 -right-1 text-lg">🌸</div>
+<div class="absolute bottom-0 -left-1 text-lg">🌸</div>
+<div class="w-20 h-20 rounded-full bg-slate-800 overflow-hidden opacity-50">
+<img alt="User avatar placeholder" class="w-full h-full object-cover opacity-50 grayscale" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAqVRM-Y4CleN8YcfbwtPH1MtlQvbCoLSWxSkhJX-TdclepflfqwalR0lwtqCtsHUq9h2ypnEx12v_v0o07YBJhx_on02F7l99AC7hEuHZ12lIY05QDfHuI30_jRCTYaWd-mFg5znKnXT-s6Z8JPXgb8vSBE6HbRpJVhtWRN2XTzDRZhSoBx_agjMjGC7iS-9btkpY5I6-xaHfBmWrIp7oPaAF6RKjPdKvYZUnbFysx3Xe67IZGogl4b_aNrpPekDL-HTh45bXLX0U"/>
+</div>
+</div>
+</div>
+<div class="px-1">
+<h4 class="text-white text-sm font-bold truncate">Sakura Dream</h4>
+<div class="flex justify-between items-center mt-2.5">
+<div class="flex items-center gap-1 bg-slate-800/80 px-2 py-1 rounded-lg">
+<span class="material-symbols-rounded text-yellow-400 text-xs fill-1">monetization_on</span>
+<span class="text-slate-200 text-xs font-bold">850</span>
+</div>
+<button class="w-8 h-8 rounded-full bg-slate-700 hover:bg-white hover:text-slate-900 text-white flex items-center justify-center transition-all active:scale-95">
+<span class="material-symbols-rounded text-sm font-bold">shopping_cart</span>
+</button>
+</div>
+</div>
+</div>
+<div class="bg-card-dark border border-slate-800 rounded-3xl p-3 flex flex-col gap-3 hover:border-slate-600 transition-colors group">
+<div class="aspect-square rounded-2xl bg-[#0f172a] flex items-center justify-center relative overflow-hidden border border-slate-800">
+<div class="absolute inset-0 bg-gradient-to-tr from-purple-500/10 to-violet-600/10 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+<div class="w-24 h-24 rounded-full border-[3px] border-violet-500 shadow-[0_0_15px_rgba(139,92,246,0.4)] flex items-center justify-center relative z-10">
+<div class="w-20 h-20 rounded-full bg-slate-800 overflow-hidden opacity-50">
+<img alt="User avatar placeholder" class="w-full h-full object-cover opacity-50 grayscale" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAqVRM-Y4CleN8YcfbwtPH1MtlQvbCoLSWxSkhJX-TdclepflfqwalR0lwtqCtsHUq9h2ypnEx12v_v0o07YBJhx_on02F7l99AC7hEuHZ12lIY05QDfHuI30_jRCTYaWd-mFg5znKnXT-s6Z8JPXgb8vSBE6HbRpJVhtWRN2XTzDRZhSoBx_agjMjGC7iS-9btkpY5I6-xaHfBmWrIp7oPaAF6RKjPdKvYZUnbFysx3Xe67IZGogl4b_aNrpPekDL-HTh45bXLX0U"/>
+</div>
+</div>
+</div>
+<div class="px-1">
+<h4 class="text-white text-sm font-bold truncate">Void Walker</h4>
+<div class="flex justify-between items-center mt-2.5">
+<div class="flex items-center gap-1 bg-slate-800/80 px-2 py-1 rounded-lg">
+<span class="material-symbols-rounded text-yellow-400 text-xs fill-1">monetization_on</span>
+<span class="text-slate-200 text-xs font-bold">2,500</span>
+</div>
+<button class="w-8 h-8 rounded-full bg-slate-700 hover:bg-white hover:text-slate-900 text-white flex items-center justify-center transition-all active:scale-95">
+<span class="material-symbols-rounded text-sm font-bold">shopping_cart</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</main>
+<div class="absolute bottom-8 left-6 right-6 z-50">
+<div class="glass-card rounded-[24px] p-4 flex justify-between items-center shadow-2xl">
+<div class="flex flex-col">
+<span class="text-slate-400 text-xs font-medium uppercase tracking-wider mb-1">Balance</span>
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-rounded text-yellow-400 text-xl">monetization_on</span>
+<span class="text-2xl font-bold text-white">12,450</span>
+</div>
+</div>
+<button class="bg-gradient-to-r from-yellow-500 to-yellow-600 hover:from-yellow-400 hover:to-yellow-500 text-white font-bold py-2.5 px-6 rounded-full shadow-lg shadow-yellow-600/30 transition-all active:scale-95 flex items-center gap-2">
+<span class="material-symbols-rounded text-lg">add_circle</span>
+            Recharge
+        </button>
+</div>
+</div>
+<div class="absolute bottom-2 left-1/2 -translate-x-1/2 w-32 h-1.5 bg-slate-700/80 rounded-full z-[60]"></div>
+</div>
+</body></html>

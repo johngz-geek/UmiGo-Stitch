@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>UmiGo Private Chat</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;family=Noto+Sans:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#a600ff", // UmiGo Purple
+                        "accent": "#FF8000",   // UmiGo Orange
+                        "background-light": "#f3f2f2",
+                        "background-dark": "#0D0F12", // Deep Dark Canvas
+                        "surface": "#191C21",
+                    },
+                    fontFamily: {
+                        "display": ["Space Grotesk", "sans-serif"],
+                        "body": ["Noto Sans", "sans-serif"],
+                    },
+                    borderRadius: { "DEFAULT": "0.5rem", "lg": "1rem", "xl": "1.5rem", "2xl": "1rem", "full": "9999px" },
+                    backgroundImage: {
+                        'gradient-primary': 'linear-gradient(135deg, #a600ff 0%, #FF00E6 100%)',
+                        'gradient-dark': 'linear-gradient(180deg, rgba(13,15,18,0) 0%, #0D0F12 100%)',
+                    },
+                    boxShadow: {
+                        'glow-purple': '0 0 20px -5px rgba(166, 0, 255, 0.5)',
+                        'glow-orange': '0 0 15px -3px rgba(255, 128, 0, 0.4)',
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        /* Custom Scrollbar for hidden look but functional */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        
+        /* Waveform Animation Simulation */
+        @keyframes wave {
+            0%, 100% { height: 40%; }
+            50% { height: 100%; }
+        }
+        .wave-bar {
+            animation: wave 1.2s ease-in-out infinite;
+        }
+        .wave-bar:nth-child(odd) { animation-duration: 0.8s; }
+        .wave-bar:nth-child(2n) { animation-duration: 1.1s; }
+        .wave-bar:nth-child(3n) { animation-duration: 1.3s; }
+        .paused .wave-bar { animation-play-state: paused; height: 30%; }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-dark text-white font-display h-screen flex flex-col overflow-hidden selection:bg-primary selection:text-white">
+<!-- 1. Top Navigation Bar -->
+<header class="flex items-center justify-between p-4 bg-[#0D0F12]/90 backdrop-blur-md z-50 shrink-0 border-b border-white/5">
+<!-- Back -->
+<button class="flex items-center justify-center size-10 rounded-full hover:bg-white/10 active:scale-95 transition-all text-white">
+<span class="material-symbols-outlined text-[24px]">arrow_back</span>
+</button>
+<!-- User Info -->
+<div class="flex flex-col items-center flex-1 mx-2">
+<div class="flex items-center gap-1.5">
+<h1 class="text-lg font-bold tracking-tight text-white leading-tight">Mateo 🇲🇽</h1>
+<span class="material-symbols-outlined text-[16px] text-white/50 cursor-pointer hover:text-white transition-colors">edit</span>
+</div>
+<button class="group flex items-center gap-1 mt-0.5">
+<span class="text-xs text-primary font-medium group-hover:underline decoration-primary underline-offset-2 transition-all">🎤 In Party Room: Latin Vibes</span>
+<span class="material-symbols-outlined text-[12px] text-primary">chevron_right</span>
+</button>
+</div>
+<!-- Actions -->
+<div class="flex items-center gap-2">
+<div class="px-2.5 py-1 rounded-full border border-white/20 bg-white/5 text-[11px] font-bold tracking-wide uppercase text-white/80">Following</div>
+<button class="flex items-center justify-center size-10 rounded-full hover:bg-white/10 active:scale-95 transition-all text-white">
+<span class="material-symbols-outlined text-[24px]">more_vert</span>
+</button>
+</div>
+</header>
+<!-- Main Scrollable Area -->
+<main class="flex-1 overflow-y-auto overflow-x-hidden relative flex flex-col no-scrollbar bg-[#0D0F12]">
+<!-- 2. Glassmorphism Profile Card (Contextual Header) -->
+<div class="mx-4 mt-3 mb-6 p-5 rounded-2xl bg-white/5 backdrop-blur-xl border border-white/10 shadow-2xl relative overflow-hidden group shrink-0">
+<!-- Background Decoration -->
+<div class="absolute -top-20 -right-20 w-40 h-40 bg-primary/20 rounded-full blur-[50px] pointer-events-none"></div>
+<div class="flex flex-col gap-4 relative z-10">
+<!-- Top Row: Avatar & Match Info -->
+<div class="flex items-start gap-4">
+<!-- Avatar Container -->
+<div class="relative shrink-0">
+<div class="w-20 h-20 rounded-full bg-cover bg-center border-2 border-white/10 shadow-lg" data-alt="Portrait of a young latin man with curly hair in neon lighting" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuC5ebDyreD7KFS0XFpKGj_toy-acnJbZ0C8ObrEwa116EzNjIN3V9A1aWr3-2FcWAaVWa75xUk3DcExldQpznMP37pnKlqWNfgsr_bRTWx0LsdiPiV6rQ0rG_3VOHZAyf8elsgxUENX7dGweJ_9qzgTf0fgnDqUNCxAgeSKYv-DJE8LczaCZD9EA_U6wQ04T-YR5YmlC5cDRWKr1QtMItlWtf0lzxqkdw8nMI7fFg5AC7Hz0iWJf8LRaGO7jfw9HchRaNH-Y5ampxk');">
+</div>
+<!-- Level Badge -->
+<div class="absolute -bottom-1 -right-1 bg-black/80 text-[#FFD700] text-[10px] font-bold px-1.5 py-0.5 rounded border border-[#FFD700]/30 shadow-md">
+                            LVL 22
+                        </div>
+</div>
+<!-- Info Column -->
+<div class="flex flex-col gap-2 flex-1 min-w-0">
+<div class="flex flex-wrap items-center gap-2">
+<!-- Age/Gender -->
+<div class="px-2 py-0.5 rounded-md bg-white/10 text-white text-xs font-semibold backdrop-blur-sm">22 M</div>
+<!-- Compatibility -->
+<div class="flex items-center gap-1 px-2 py-0.5 rounded-md bg-accent/10 border border-accent/20 text-accent text-xs font-bold shadow-glow-orange">
+<span class="material-symbols-outlined text-[12px] fill-current">bolt</span>
+                                82% Match
+                            </div>
+</div>
+<!-- Thumbnails -->
+<div class="flex gap-2 mt-1">
+<div class="w-10 h-10 rounded-lg bg-cover bg-center border border-white/10 opacity-80 hover:opacity-100 transition-opacity cursor-pointer" data-alt="User playing guitar" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBx3wdpOkqUo6CTyCQP6wO0fRm2Lnbc-nqYeYLH3HOQBE7N59wjEoCqSac-2J3Gr1IVxtVZPnjCI1dm-tk8MOZRMBHHig4xx_mjUbsbSdSDoHD5Q8uCPrCiQ7CGA4nav3SAazzGodmihxVnaWfxrAKYFgFjXieEU3RcZrhZzDD07gG97e1qyTOK85T4s-wgtdr0Kf6xqjaPOhF2ZrpGGShLB5f0iKBir6YjHKCy_i2NC6_snCqm59UWAqQyelK_GRUKJtNC9sf_UGk');"></div>
+<div class="w-10 h-10 rounded-lg bg-cover bg-center border border-white/10 opacity-80 hover:opacity-100 transition-opacity cursor-pointer" data-alt="Gaming setup neon lights" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAwkPedy5xW9mtCWAH7SP55L_Kv66wY0FBUs1muYNBb8TfJ6gN7WJ6NX024B4MaMRq7HxV8WlykRYn9Ry2kDkbwyXGvus_d5ZwQhnVIcX6h6jFPJ2L-ysxFhQy2gn3hj7zUfUJyOuUmVSZ9TfTvCdhwwQhFGNpvXpLKvF30s4VltNOdgyBICai8tVrcnptQwHGwEupde_z6lr1KL6_KVXlnPPL_x4egIcng5x9vltCjhBWlLMohR3-3VQ7YHTqiFWhQRsAg-a1Wn04');"></div>
+<div class="w-10 h-10 rounded-lg bg-cover bg-center border border-white/10 opacity-80 hover:opacity-100 transition-opacity cursor-pointer flex items-center justify-center bg-white/5">
+<span class="text-[10px] text-white/50">+3</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Tags & AI Hint -->
+<div class="flex flex-col gap-3">
+<div class="flex flex-wrap gap-2">
+<span class="px-2.5 py-1 rounded-lg border border-white/10 text-[11px] text-white/70 hover:bg-white/5 transition-colors cursor-pointer">#Music</span>
+<span class="px-2.5 py-1 rounded-lg border border-white/10 text-[11px] text-white/70 hover:bg-white/5 transition-colors cursor-pointer">#Gaming</span>
+<span class="px-2.5 py-1 rounded-lg border border-white/10 text-[11px] text-white/70 hover:bg-white/5 transition-colors cursor-pointer">#Tech</span>
+</div>
+<!-- AI Context Hint -->
+<div class="relative group/hint">
+<div class="absolute inset-0 bg-gradient-to-r from-primary/20 to-accent/10 rounded-xl blur-sm opacity-50"></div>
+<div class="relative bg-[#1A1A1A]/80 backdrop-blur-md border border-white/10 rounded-xl p-3 flex items-start gap-3 hover:border-primary/40 transition-colors cursor-pointer">
+<div class="size-6 rounded-full bg-gradient-primary flex items-center justify-center shrink-0 shadow-lg">
+<span class="material-symbols-outlined text-[14px] text-white">smart_toy</span>
+</div>
+<div class="flex flex-col">
+<p class="text-xs text-white/90 leading-snug">Ask about his favorite <span class="text-primary font-bold">Reggaeton</span> tracks!</p>
+</div>
+<span class="material-symbols-outlined text-[16px] text-white/30 ml-auto self-center">arrow_forward</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- 3. Chat Messages -->
+<div class="flex flex-col gap-5 px-4 pb-4 mt-auto">
+<!-- System Message -->
+<div class="flex items-center justify-center gap-3 my-2 opacity-60">
+<div class="h-px w-8 bg-white/20"></div>
+<p class="text-[10px] uppercase tracking-[0.15em] text-white/60 font-medium">User is in a party room</p>
+<div class="h-px w-8 bg-white/20"></div>
+</div>
+<!-- Incoming Voice Message -->
+<div class="flex items-end gap-3 self-start max-w-[85%] group">
+<div class="w-8 h-8 rounded-full bg-cover bg-center shrink-0 border border-white/10" data-alt="Small avatar of Mateo" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBNqN2LBBWi_klmjR-yseiEBCPqVsjTyY7bcuxaoUIT-qwioV4jST-Q1-awwfabS-q620dBdXWk4-3M_FrbXDFkzKJJTGz9lAPM4hbIirk8a_OHPrEXMYe8xymb5dtV7hMEOsioV_yK4kz8RuzmK5qRejE9Onee2acnB2Mj-My3lLMwaspz8un3UOppFX5CjBw2I8cZ_uCadp6EViUFdAnd4XUsbxPS1v7Kb2K_G-BqbGffducKwAvVjeWVlYCULTpRjUnJvOCfJ3M');">
+</div>
+<div class="flex flex-col gap-1">
+<div class="bg-[#23262D] rounded-2xl rounded-tl-none p-3.5 flex items-center gap-3 border border-white/5 shadow-md hover:bg-[#2A2E36] transition-colors cursor-pointer">
+<button class="size-8 rounded-full bg-white/10 flex items-center justify-center hover:bg-primary hover:text-white text-primary transition-all active:scale-90">
+<span class="material-symbols-outlined text-[20px] ml-0.5">play_arrow</span>
+</button>
+<!-- Visual Waveform -->
+<div class="h-6 flex items-center gap-[2px] w-24">
+<div class="w-[3px] bg-white/80 rounded-full wave-bar h-[40%]"></div>
+<div class="w-[3px] bg-white/80 rounded-full wave-bar h-[70%]"></div>
+<div class="w-[3px] bg-white/80 rounded-full wave-bar h-[50%]"></div>
+<div class="w-[3px] bg-white/80 rounded-full wave-bar h-[100%]"></div>
+<div class="w-[3px] bg-white/80 rounded-full wave-bar h-[60%]"></div>
+<div class="w-[3px] bg-white/80 rounded-full wave-bar h-[30%]"></div>
+<div class="w-[3px] bg-white/40 rounded-full h-[30%]"></div>
+<div class="w-[3px] bg-white/40 rounded-full h-[30%]"></div>
+<div class="w-[3px] bg-white/40 rounded-full h-[30%]"></div>
+<div class="w-[3px] bg-white/40 rounded-full h-[30%]"></div>
+</div>
+<span class="text-xs font-mono text-white/70 min-w-[32px]">0:12</span>
+</div>
+<span class="text-[10px] text-white/30 ml-1">10:42 PM</span>
+</div>
+</div>
+<!-- Outgoing Text Message -->
+<div class="flex items-end gap-3 self-end max-w-[85%] flex-row-reverse">
+<!-- Placeholder for own avatar (optional, hidden in typical DM often, but maintaining structure) -->
+<div class="w-8 h-8 rounded-full bg-cover bg-center shrink-0 border border-white/10" data-alt="User's own avatar" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAR_tGM0UN3eGfIZko8gAODviLAoUxhkdkE5UPCl8qVrQk41rwwH0MNROsPzEavoaEuDSEK2MwZx3F_q8xFZcbcaASzRa_x2iUtzFWMAlA-hWv3D0ChyPAyQgS68nmsB9eMqo-RTK7eQEYitVoWfeWzHgd9y3Td5KU_yAwjXzBW8B_DrqRef-bb-ylYN67rIDvKiV1DdxZ8NT-fsabgdzunO5j0olWRj9IQQWHKQBypjIBfMTPbedo1nijluDR7eSxeX_PnxjFpRag');">
+</div>
+<div class="flex flex-col gap-1 items-end">
+<div class="bg-gradient-primary text-white rounded-2xl rounded-tr-none p-3.5 shadow-glow-purple border border-white/10">
+<p class="text-sm leading-relaxed">Hey! Sounds fun. Is it crowded?</p>
+</div>
+<span class="text-[10px] text-white/30 mr-1">Read</span>
+</div>
+</div>
+<!-- Spacer for visual breathing room near input -->
+<div class="h-2"></div>
+</div>
+</main>
+<!-- 4 & 5. Smart Replies & Input Bar -->
+<footer class="bg-surface border-t border-white/5 shrink-0 pb-safe relative z-40">
+<!-- Smart Replies Scroll -->
+<div class="flex gap-3 overflow-x-auto px-4 py-3 no-scrollbar mask-linear-fade">
+<button class="shrink-0 h-8 px-4 rounded-full bg-[#2A2D35] border border-white/10 text-xs font-medium text-white hover:bg-primary/20 hover:border-primary/40 hover:text-primary transition-all whitespace-nowrap active:scale-95">
+                Hola! 👋
+            </button>
+<button class="shrink-0 h-8 px-4 rounded-full bg-[#2A2D35] border border-white/10 text-xs font-medium text-white hover:bg-primary/20 hover:border-primary/40 hover:text-primary transition-all whitespace-nowrap active:scale-95">
+                What are you listening to? 🎧
+            </button>
+<button class="shrink-0 h-8 px-4 rounded-full bg-[#2A2D35] border border-white/10 text-xs font-medium text-white hover:bg-primary/20 hover:border-primary/40 hover:text-primary transition-all whitespace-nowrap active:scale-95">
+                Join the room? 🚪
+            </button>
+</div>
+<!-- Input Area -->
+<div class="px-3 pb-4 pt-1 flex items-center gap-3">
+<!-- Add Button -->
+<button class="size-9 rounded-full bg-[#2A2D35] flex items-center justify-center text-white/60 hover:text-white hover:bg-white/10 transition-colors shrink-0">
+<span class="material-symbols-outlined text-[22px]">add</span>
+</button>
+<!-- Text Field -->
+<div class="flex-1 bg-black/40 rounded-full flex items-center px-4 py-2 border border-white/5 focus-within:border-primary/50 transition-colors">
+<input class="bg-transparent border-none text-white text-sm w-full placeholder:text-white/30 focus:ring-0 p-0 font-body" placeholder="Say something..." type="text"/>
+<button class="text-white/40 hover:text-white transition-colors ml-2">
+<span class="material-symbols-outlined text-[20px]">sentiment_satisfied</span>
+</button>
+</div>
+<!-- Action Icons -->
+<div class="flex items-center gap-1.5 shrink-0">
+<!-- Mic (Gradient) -->
+<button class="size-9 rounded-full bg-gradient-primary flex items-center justify-center text-white shadow-glow-purple active:scale-90 transition-transform">
+<span class="material-symbols-outlined text-[20px]">mic</span>
+</button>
+<!-- Image -->
+<button class="size-9 rounded-full hover:bg-white/10 flex items-center justify-center text-white/60 hover:text-white transition-colors">
+<span class="material-symbols-outlined text-[22px]">image</span>
+</button>
+<!-- Voice Call (Orange Glow) -->
+<button class="size-9 rounded-full hover:bg-accent/10 flex items-center justify-center text-accent transition-colors relative group">
+<div class="absolute inset-0 bg-accent/20 blur-md rounded-full opacity-0 group-hover:opacity-100 transition-opacity"></div>
+<span class="material-symbols-outlined text-[22px] relative z-10" style="font-variation-settings: 'FILL' 1;">call</span>
+</button>
+<!-- Gift (Purple Glow) -->
+<button class="size-9 rounded-full hover:bg-primary/10 flex items-center justify-center text-primary transition-colors relative group">
+<div class="absolute inset-0 bg-primary/30 blur-md rounded-full opacity-40 animate-pulse"></div>
+<span class="material-symbols-outlined text-[22px] relative z-10 drop-shadow-[0_0_8px_rgba(166,0,255,0.8)]" style="font-variation-settings: 'FILL' 1;">redeem</span>
+</button>
+</div>
+</div>
+</footer>
+<style>
+        /* Extra utility for safe area padding on mobile if needed */
+        .pb-safe {
+            padding-bottom: env(safe-area-inset-bottom, 20px);
+        }
+    </style>
+</body></html>

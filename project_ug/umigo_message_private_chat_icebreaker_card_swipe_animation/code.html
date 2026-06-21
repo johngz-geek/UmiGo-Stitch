@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>UmiGo Icebreaker Swipe</title>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;family=Noto+Sans:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#a600ff",
+                        "secondary": "#ff8000",
+                        "background-light": "#f1f2f4",
+                        "background-dark": "#14181f",
+                        "surface": "#1e232b",
+                    },
+                    fontFamily: {
+                        "display": ["Space Grotesk", "sans-serif"],
+                        "body": ["Noto Sans", "sans-serif"],
+                    },
+                    borderRadius: {"DEFAULT": "0.5rem", "lg": "1rem", "xl": "1.5rem", "2xl": "2rem", "full": "9999px"},
+                    animation: {
+                        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        /* Custom Utilities for the specific swipe effect */
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .card-shadow-active {
+            box-shadow: 20px 20px 60px rgba(0, 0, 0, 0.5), 
+                        0 0 40px rgba(166, 0, 255, 0.3);
+        }
+
+        .text-glow {
+            text-shadow: 0 0 20px rgba(166, 0, 255, 0.8);
+        }
+
+        /* Simulating Motion Blur via gradient transparency on edges */
+        .motion-blur-right {
+            mask-image: linear-gradient(to right, black 80%, transparent 100%);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-dark text-white font-display overflow-hidden h-screen w-full relative select-none">
+<!-- LAYER 1: Background Chat Context (Blurred) -->
+<div class="absolute inset-0 z-0 flex flex-col w-full h-full pointer-events-none opacity-40 blur-[4px] scale-[1.02] transform origin-center transition-all duration-700">
+<!-- Top App Bar Mockup -->
+<div class="flex items-center bg-[#161018] p-4 pb-2 justify-between border-b border-white/5">
+<div class="text-white flex size-12 shrink-0 items-center">
+<span class="material-symbols-outlined text-white/50">arrow_back</span>
+</div>
+<h2 class="text-white text-lg font-bold leading-tight tracking-[-0.015em] flex-1 text-center">Chat with Alex</h2>
+<div class="flex w-12 items-center justify-end">
+<span class="material-symbols-outlined text-white/50">more_vert</span>
+</div>
+</div>
+<!-- Chat History Mockup -->
+<div class="flex-1 overflow-y-auto p-4 flex flex-col gap-6">
+<!-- Message 1 -->
+<div class="flex items-end gap-3">
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full w-10 shrink-0 bg-gray-700" data-alt="User avatar placeholder" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAaeydxGvdEG5A3TolM7BeocDhtMGiyxiBJraS2WB55EMiwqxBzBp3kfvvVU0muC6fK2uHN-yqTxM7Zq8tPittLAI_feb33pb0CIEQdh29lEyJwTYeLjXivYAUQH0RwvDNkhOtAXTYKkqImF4lKghqPaTWWH3KB6EAsuQbDM3n8txDZfmwdJqC1Ltit-AidZ8Wkr0tW4LYutppYoPyJ-zRevCAP9FQO2RuiC-dapYmXfYA769b_v3NB2IZWv13L2_MUxZNG9NkYdTc");'></div>
+<div class="flex flex-1 flex-col gap-1 items-start">
+<p class="text-[#b09abc] text-[13px] font-normal leading-normal">Alex</p>
+<p class="text-base font-normal leading-normal flex max-w-[80%] rounded-xl rounded-bl-none px-4 py-3 bg-[#33273a] text-white">Hey! Nice to match with you. I see you're into sci-fi?</p>
+</div>
+</div>
+<!-- Message 2 -->
+<div class="flex items-end gap-3 justify-end">
+<div class="flex flex-1 flex-col gap-1 items-end">
+<p class="text-[#b09abc] text-[13px] font-normal leading-normal text-right">Me</p>
+<p class="text-base font-normal leading-normal flex max-w-[80%] rounded-xl rounded-br-none px-4 py-3 bg-primary text-white">Totally! Just finished reading Dune again. How about you?</p>
+</div>
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full w-10 shrink-0 bg-gray-700" data-alt="My avatar placeholder" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDN0ziNn4XrtgEgqZ-xj59XySNxM_ZXFJwb9kLkiVoZYfEPeZrogNQQoKuZiPGuORIGJfgc7Oqd-CBAC86dq7C40f75QGezOhLzzo-nkOW-caeM2M64WEaI7vzpkDFtyGYDiWBJUlP6DVn9gwxYsp9rwMq4aDunOvBi1wDcpGe80FuNMvyeIdTqjqbgc3wTAgKci1L9Tv3h411eDR73rmzjdMBsmx8bSBzj_akKVNsrbe4z9BGXivIxysaQ7s-4mGbxDCEgio-N44U");'></div>
+</div>
+<!-- Message 3 -->
+<div class="flex items-end gap-3">
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full w-10 shrink-0 bg-gray-700" data-alt="User avatar placeholder" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAyEjjE4q8n7qIp2o7t_BjtH5fTpPU0KmbsGDXlpvgcNI5eIAB_zYb0w8_wYm5Va2n551lzQskYBh6el72jnjnAIkAnAmCQFd6fO2mQhxRRa52E9JmmWq2Es0kmeAGcOHnjPLcBIKeLoFCFgmdpx5eTKX4IWtPAjQ-_cMk2cNSSUlJ3fxQvBr9aDx8HXiBOML5vJXenuaVH-Gpu6KCKLVf5B946QTd3s5eAyX_yMy-QaOv0mD0ud98GmW2kJIGcR4yl8FvGWKe6VcM");'></div>
+<div class="flex flex-1 flex-col gap-1 items-start">
+<p class="text-[#b09abc] text-[13px] font-normal leading-normal">Alex</p>
+<p class="text-base font-normal leading-normal flex max-w-[80%] rounded-xl rounded-bl-none px-4 py-3 bg-[#33273a] text-white">Love Dune! Actually, want to break the ice with something fun?</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Dark Overlay to recede background -->
+<div class="absolute inset-0 bg-[#0f0b12]/80 z-10 backdrop-blur-[2px]"></div>
+<!-- LAYER 2: Swipe Interface -->
+<main class="relative z-20 w-full h-full flex flex-col items-center justify-center pb-20">
+<!-- Swipe Action Text Indicator (Appears during swipe) -->
+<div class="absolute left-6 top-1/2 -translate-y-1/2 z-0">
+<h1 class="text-6xl font-bold text-transparent font-display tracking-tighter" style="-webkit-text-stroke: 1px rgba(255,255,255,0.1);">SKIP</h1>
+</div>
+<div class="absolute right-6 top-1/2 -translate-y-1/2 z-0 animate-pulse-slow">
+<h1 class="text-6xl font-bold text-primary/40 font-display tracking-tighter text-glow rotate-90 sm:rotate-0">SPARK</h1>
+</div>
+<!-- Cards Container -->
+<div class="relative w-full max-w-[360px] aspect-[3/4] flex items-center justify-center">
+<!-- Card 3 (Bottom Stack) -->
+<div class="absolute inset-0 rounded-2xl bg-[#2a2430] border border-white/5 transform scale-[0.85] translate-y-8 opacity-40 shadow-xl"></div>
+<!-- Card 2 (Next Up) - Scaling Up -->
+<div class="absolute inset-0 rounded-2xl overflow-hidden transform scale-[0.92] translate-y-4 shadow-2xl transition-all duration-300">
+<div class="absolute inset-0 bg-cover bg-center filter brightness-50" data-alt="Abstract geometric shapes in blue and teal" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBhWuQyAjoiKh9GSRjDaNBnNH1MVsYcVpGZVmK7ra5ZYUQC2bYx_foar89ZKoQGWu8pj-jMg_2jfce4iYlIC1P80OoCPf8wHkQC9xOEkzX2jhxNrgfBo_H1dWYaG1plBIAOqTQYihMcvKTqA8dCgcpi8TEi3YP4pwZesx3yEMIR1PtqbdZ7jeEaW3UGz1tpOaaiZSIHCBkCcpzYkqWP1xMYlLHtw2o5EJfMMKjCSl2pinqnypzuxJ9dDW2HhXeDIpfwjwi0-HKJ3UQ");'></div>
+<div class="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent"></div>
+<div class="absolute bottom-0 w-full p-6 flex flex-col gap-2">
+<div class="flex items-center gap-2 text-white/80">
+<span class="material-symbols-outlined text-xl">sports_esports</span>
+<span class="text-sm font-medium tracking-wide uppercase">Challenge</span>
+</div>
+<h2 class="text-3xl font-bold text-white leading-tight">Play a Game</h2>
+</div>
+</div>
+<!-- Card 1 (Active/Dragging) - Mid-Swipe State -->
+<!-- Note: Hardcoded inline styles to simulate the JS drag state -->
+<div class="absolute inset-0 rounded-2xl overflow-hidden glass-panel card-shadow-active transform origin-bottom-right" style="transform: translateX(65px) rotate(8deg) translateY(-10px); transition: none; cursor: grab;">
+<!-- Card Background Image -->
+<div class="absolute inset-0 bg-cover bg-center" data-alt="Vibrant neon purple lightning and sparks" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBKgVy10Skfjd2Pfd_wTfh2crXZGwzpflFLlAj1GRlmJfqpAlkV5B_dg5F6eBuGwS8yGLq5tg8-7IDoZg5Tw7v0LqNeizzxJbiEjljYJYwLWJeQQcZ3TDU-hW9vLgwvqYDrBnMgNjo58KjcYDTQn_inKHfMnH3UMBJq0ACPOG1KWtPfVWSy8VWBqe_UM-S166icGhIM-6ZtBzd6laXY1fRJ_wX6ML-GgY_wqDu9nKgdrvusqrn93vJ2-gmixotBvsnDCF_WRFD2itA");'></div>
+<!-- Gradient Overlays for readability -->
+<div class="absolute inset-0 bg-gradient-to-t from-black via-primary/20 to-transparent opacity-90"></div>
+<div class="absolute inset-0 bg-gradient-to-br from-white/10 to-transparent opacity-50 mix-blend-overlay"></div>
+<!-- Card Content -->
+<div class="relative h-full flex flex-col justify-end p-6 z-10">
+<!-- Top Badge -->
+<div class="absolute top-6 left-6">
+<div class="px-3 py-1 rounded-full bg-white/20 backdrop-blur-md border border-white/20 flex items-center gap-1.5">
+<span class="material-symbols-outlined text-yellow-300 text-[16px] animate-pulse">bolt</span>
+<span class="text-xs font-bold text-white tracking-wide uppercase">Trending</span>
+</div>
+</div>
+<!-- Main Text -->
+<div class="flex flex-col gap-2">
+<h2 class="text-4xl font-bold text-white leading-[0.95] tracking-tight drop-shadow-lg">Send a<br/><span class="text-transparent bg-clip-text bg-gradient-to-r from-purple-200 to-pink-200">Spark!</span></h2>
+<p class="text-lg text-white/90 font-medium leading-snug mt-2">Break the ice instantly with a fun animation.</p>
+<!-- Decorative progress bar on card -->
+<div class="w-full h-1 bg-white/20 rounded-full mt-4 overflow-hidden">
+<div class="h-full bg-white w-1/3 rounded-full"></div>
+</div>
+</div>
+</div>
+<!-- Shine Effect simulating light catching glass -->
+<div class="absolute inset-0 bg-gradient-to-tr from-transparent via-white/10 to-transparent skew-x-12 translate-x-[-100%]"></div>
+</div>
+<!-- Swipe Feedback Trail/Glow -->
+<!-- This visualizes the swipe gesture -->
+<div class="absolute -right-20 top-1/2 -translate-y-1/2 w-64 h-96 bg-primary rounded-full blur-[80px] opacity-40 mix-blend-screen pointer-events-none z-[-1]"></div>
+</div>
+<!-- Bottom Controls Area -->
+<div class="mt-12 flex flex-col items-center gap-6 z-30">
+<!-- Counter Pill -->
+<div class="flex items-center gap-2 px-4 py-2 bg-black/40 backdrop-blur-lg rounded-full border border-white/10">
+<span class="text-xs font-bold text-white/60 uppercase tracking-widest">Icebreaker</span>
+<span class="w-1 h-1 rounded-full bg-white/30"></span>
+<span class="text-sm font-display text-white">1 <span class="text-white/40">/ 3</span></span>
+</div>
+<!-- Hint Text -->
+<p class="text-white/40 text-sm font-medium tracking-wide animate-pulse">Swipe right to send</p>
+</div>
+</main>
+<!-- LAYER 3: Bottom Navigation Dock -->
+<div class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50">
+<div class="flex items-center gap-1 p-1.5 bg-[#1e232b]/90 backdrop-blur-xl border border-white/10 rounded-2xl shadow-2xl">
+<button class="w-12 h-12 flex items-center justify-center rounded-xl text-white/40 hover:text-white hover:bg-white/5 transition-colors">
+<span class="material-symbols-outlined">grid_view</span>
+</button>
+<button class="w-12 h-12 flex items-center justify-center rounded-xl bg-primary text-white shadow-[0_0_15px_rgba(166,0,255,0.5)] transform hover:scale-105 transition-transform">
+<span class="material-symbols-outlined">style</span>
+</button>
+<button class="w-12 h-12 flex items-center justify-center rounded-xl text-white/40 hover:text-white hover:bg-white/5 transition-colors">
+<span class="material-symbols-outlined">chat_bubble</span>
+</button>
+<button class="w-12 h-12 flex items-center justify-center rounded-xl text-white/40 hover:text-white hover:bg-white/5 transition-colors">
+<span class="material-symbols-outlined">person</span>
+</button>
+</div>
+</div>
+</body></html>

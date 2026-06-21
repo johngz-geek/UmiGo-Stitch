@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>UmiGo Invite &amp; Earn Hub</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Config -->
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#930df2",
+                        "background-light": "#f7f5f8",
+                        "background-dark": "#1b1022", // Deep charcoal/purple tint
+                        "surface-dark": "#251b2e",
+                    },
+                    fontFamily: {
+                        "display": ["Plus Jakarta Sans", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "1rem", 
+                        "lg": "1.5rem", // ~24px
+                        "xl": "2rem", 
+                        "2xl": "2.5rem",
+                        "full": "9999px"
+                    },
+                    backgroundImage: {
+                        'gradient-radial': 'radial-gradient(var(--tw-gradient-stops))',
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        /* Custom scrollbar hiding for clean UI */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        
+        .glass-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .glass-btn {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.2s ease;
+        }
+        .glass-btn:active {
+            background: rgba(255, 255, 255, 0.2);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-[#121212] font-display antialiased text-slate-900 dark:text-white selection:bg-primary selection:text-white">
+<div class="relative mx-auto flex h-full min-h-screen w-full max-w-md flex-col overflow-hidden bg-[#121212] shadow-2xl">
+<!-- Background Ambient Glows -->
+<div class="pointer-events-none absolute -top-20 left-1/2 -translate-x-1/2 w-[400px] h-[400px] bg-primary/20 rounded-full blur-[100px] opacity-60"></div>
+<div class="pointer-events-none absolute bottom-0 right-0 w-[300px] h-[300px] bg-orange-500/10 rounded-full blur-[80px] opacity-40"></div>
+<!-- Header -->
+<div class="relative z-20 flex items-center justify-between px-6 py-5">
+<button class="flex size-10 items-center justify-center rounded-full bg-white/5 text-white backdrop-blur-sm transition hover:bg-white/10">
+<span class="material-symbols-outlined text-[24px]">arrow_back_ios_new</span>
+</button>
+<span class="text-white text-lg font-bold tracking-tight">Invite Friends</span>
+<button class="flex items-center justify-end">
+<p class="text-[#ad9cba] text-sm font-bold tracking-wide transition hover:text-white">My Rewards</p>
+</button>
+</div>
+<!-- Scrollable Content -->
+<div class="relative z-10 flex-1 overflow-y-auto no-scrollbar pb-32">
+<!-- Hero Section -->
+<div class="flex flex-col items-center px-6 pt-2 pb-6">
+<div class="relative w-full aspect-[4/3] rounded-[24px] overflow-hidden mb-6 shadow-2xl shadow-primary/10">
+<div class="absolute inset-0 bg-gradient-to-t from-[#121212] via-transparent to-transparent z-10 opacity-80"></div>
+<div class="w-full h-full bg-center bg-cover" data-alt="3D illustration of young people dancing and partying in a vibrant neon setting" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCxiOLFRE6rkK-cMVIKqvYZWhHwobLsizun9FPiVNk3jvFbNoacaiy5BYGgHzQIkUUeM9mlLIioM6kg-vgPs1qIbru2iqr7mFP66enmyhCXYsmqA_ngmkCf9WFQUn183izDS1IVgA1Eywb2C9-v-v03lAg3tGSP72LympThUdX9wGJynPM74Ei0xb99SWZ3ZheynxxDAjE3HsYFVBknB_lnzQKROLpyk7yu7FEIwzWGSG8sdMtAg70C4VTA2Ur-D2NOU0pk2hVuqgw");'>
+</div>
+<div class="absolute bottom-4 left-6 right-6 z-20">
+<h2 class="text-white text-3xl font-bold leading-tight tracking-tight drop-shadow-lg">
+                            Invite Friends &amp; <br/>
+<span class="text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-orange-400">Earn 500 Coins</span>
+</h2>
+<p class="text-gray-300 mt-2 text-sm font-medium">Build your squad and get rewarded instantly.</p>
+</div>
+</div>
+</div>
+<!-- Referral Code Card -->
+<div class="px-6 mb-8">
+<div class="glass-card rounded-[24px] p-6 flex flex-col items-center relative overflow-hidden group">
+<!-- Subtle shine effect -->
+<div class="absolute top-0 left-0 w-full h-full bg-gradient-to-tr from-white/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"></div>
+<h3 class="text-[#ad9cba] text-sm font-bold uppercase tracking-wider mb-4">Your Invitation Code</h3>
+<div class="relative w-full bg-[#1a1520] border border-white/5 rounded-2xl p-4 mb-6 flex items-center justify-center">
+<span class="text-white text-3xl font-bold tracking-[0.15em] select-all">UMIGO-2024</span>
+</div>
+<div class="flex w-full gap-3">
+<button class="flex-1 h-12 flex items-center justify-center gap-2 bg-primary hover:bg-primary/90 text-white rounded-full font-bold transition-transform active:scale-95 shadow-lg shadow-primary/25">
+<span class="material-symbols-outlined text-[20px]">content_copy</span>
+<span>Copy</span>
+</button>
+<button class="flex-1 h-12 flex items-center justify-center gap-2 glass-btn text-white rounded-full font-bold transition-transform active:scale-95">
+<span class="material-symbols-outlined text-[20px]">qr_code_2</span>
+<span>QR Code</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Stats Dashboard -->
+<div class="px-6 mb-8">
+<div class="grid grid-cols-2 gap-4">
+<!-- Stat 1 -->
+<div class="bg-[#1e1726] rounded-[24px] p-5 flex flex-col items-start gap-1 border border-white/5">
+<div class="p-2 bg-green-500/10 rounded-full mb-2">
+<span class="material-symbols-outlined text-green-400 text-[24px]">group_add</span>
+</div>
+<span class="text-3xl font-bold text-white">12</span>
+<span class="text-[#ad9cba] text-xs font-bold uppercase tracking-wide">Friends Invited</span>
+</div>
+<!-- Stat 2 -->
+<div class="bg-[#1e1726] rounded-[24px] p-5 flex flex-col items-start gap-1 border border-white/5">
+<div class="p-2 bg-orange-500/10 rounded-full mb-2">
+<span class="material-symbols-outlined text-orange-400 text-[24px]">monetization_on</span>
+</div>
+<span class="text-3xl font-bold text-white">6,000</span>
+<span class="text-[#ad9cba] text-xs font-bold uppercase tracking-wide">Coins Earned</span>
+</div>
+</div>
+</div>
+<!-- Social Sharing -->
+<div class="px-6 mb-8">
+<p class="text-white text-center text-sm font-medium mb-4 opacity-80">Share instantly via</p>
+<div class="flex items-center justify-center gap-6">
+<!-- WhatsApp -->
+<button class="flex flex-col items-center gap-2 group">
+<div class="w-14 h-14 rounded-full bg-[#25D366] flex items-center justify-center text-white shadow-lg transition-transform group-active:scale-90">
+<!-- Placeholder SVG for WhatsApp using Material Symbols as fallback but styled specifically -->
+<span class="material-symbols-outlined text-[28px] fill-current">chat</span>
+</div>
+<span class="text-xs text-gray-400">WhatsApp</span>
+</button>
+<!-- Instagram -->
+<button class="flex flex-col items-center gap-2 group">
+<div class="w-14 h-14 rounded-full bg-gradient-to-tr from-[#f09433] via-[#dc2743] to-[#bc1888] flex items-center justify-center text-white shadow-lg transition-transform group-active:scale-90">
+<span class="material-symbols-outlined text-[28px]">photo_camera</span>
+</div>
+<span class="text-xs text-gray-400">Stories</span>
+</button>
+<!-- X / Twitter -->
+<button class="flex flex-col items-center gap-2 group">
+<div class="w-14 h-14 rounded-full bg-black border border-white/20 flex items-center justify-center text-white shadow-lg transition-transform group-active:scale-90">
+<span class="text-xl font-bold">X</span>
+</div>
+<span class="text-xs text-gray-400">Twitter</span>
+</button>
+<!-- Facebook -->
+<button class="flex flex-col items-center gap-2 group">
+<div class="w-14 h-14 rounded-full bg-[#1877F2] flex items-center justify-center text-white shadow-lg transition-transform group-active:scale-90">
+<span class="text-xl font-bold">f</span>
+</div>
+<span class="text-xs text-gray-400">Facebook</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Sticky Footer CTA -->
+<div class="absolute bottom-0 left-0 w-full p-6 bg-gradient-to-t from-[#121212] via-[#121212] to-transparent z-30">
+<button class="w-full h-14 rounded-full bg-gradient-to-r from-primary to-orange-500 text-white font-bold text-lg shadow-lg shadow-primary/40 flex items-center justify-center gap-2 transition-transform active:scale-[0.98]">
+<span>Invite Now</span>
+<span class="material-symbols-outlined">ios_share</span>
+</button>
+</div>
+</div>
+</body></html>

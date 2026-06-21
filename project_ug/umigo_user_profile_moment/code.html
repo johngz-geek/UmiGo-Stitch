@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>UmiGo My Moments Gallery</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,typography"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet"/>
+<script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#9333ea", // Vibrant Purple
+                        secondary: "#f97316", // Vibrant Orange
+                        "background-light": "#f8fafc",
+                        "background-dark": "#0f172a", // Deep Charcoal
+                        "card-light": "#ffffff",
+                        "card-dark": "#1e293b",
+                    },
+                    fontFamily: {
+                        display: ["Plus Jakarta Sans", "sans-serif"],
+                    },
+                    borderRadius: {
+                        DEFAULT: "1.25rem",
+                    },
+                },
+            },
+        };
+    </script>
+<style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; -webkit-tap-highlight-color: transparent; }
+        .custom-scrollbar::-webkit-scrollbar { display: none; }
+        .glass-player {
+            background: rgba(15, 23, 42, 0.5);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .masonry-grid {
+            column-count: 2;
+            column-gap: 1rem;
+        }
+        .masonry-item {
+            break-inside: avoid;
+            margin-bottom: 1rem;
+        }
+        body {
+            min-height: max(884px, 100dvh);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-dark text-slate-100 min-h-screen flex justify-center">
+<div class="w-full max-w-[430px] min-h-screen bg-background-dark relative flex flex-col shadow-2xl overflow-hidden">
+<div class="h-12 px-8 flex items-center justify-between sticky top-0 bg-background-dark/95 backdrop-blur-md z-30 pt-2">
+<span class="font-bold text-sm text-white">9:41</span>
+<div class="flex items-center space-x-2 text-white">
+<span class="material-icons-round text-[16px]">signal_cellular_alt</span>
+<span class="material-icons-round text-[16px]">wifi</span>
+<span class="material-icons-round text-[16px]">battery_full</span>
+</div>
+</div>
+<header class="flex justify-between items-center px-6 py-4 z-20 sticky top-12 bg-background-dark/95 backdrop-blur-sm border-b border-white/5">
+<button class="p-2 -ml-2 rounded-full hover:bg-slate-800 transition-colors">
+<span class="material-icons-round text-white text-2xl">arrow_back</span>
+</button>
+<h1 class="text-lg font-bold text-white tracking-wide">My Moments</h1>
+<button class="w-10 h-10 rounded-full bg-gradient-to-tr from-primary to-secondary flex items-center justify-center shadow-lg shadow-primary/30 hover:scale-105 transition-transform active:scale-95 group">
+<span class="material-icons-round text-white text-xl group-active:rotate-90 transition-transform">add</span>
+</button>
+</header>
+<main class="flex-grow px-4 pb-28 pt-4 overflow-y-auto custom-scrollbar">
+<div class="masonry-grid">
+<div class="masonry-item relative group rounded-[20px] overflow-hidden bg-card-dark ring-2 ring-primary shadow-[0_0_20px_rgba(147,51,234,0.4)] transition-all duration-300 transform hover:-translate-y-1">
+<img alt="Moment Thumbnail" class="w-full h-64 object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCCSYgTsiB3T0aGu5MSll6TLT__lbS7kzryNZn9ZaZESJKZZIbC1kRapCVud8piDg5XZDQualZaKa3Cp9jl5z558dWgYx5F4WD79I17IXx3GJSAwKY0MJOXLvj6XdsLdiI9CyyGXAVreIR_BY8p0idKi-wD2REVlrm6aoadxNfChyQZxjcup0PsckcfOY8B-INGGyMD5aX5S9PwjaE3FytLA3qCL83KOpdfxiBePj5l934iQ0QIw-FlGNb3nfBp9A1B1BFKmtotPxY"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent opacity-90"></div>
+<div class="absolute bottom-12 left-1/2 -translate-x-1/2 w-[90%] h-12 glass-player rounded-full flex items-center px-2 gap-3 shadow-lg">
+<button class="w-8 h-8 rounded-full bg-primary flex items-center justify-center shrink-0 shadow-md">
+<span class="material-icons-round text-white text-lg">play_arrow</span>
+</button>
+<div class="flex items-center gap-[3px] h-full flex-grow justify-center opacity-80">
+<div class="w-0.5 h-3 bg-white rounded-full"></div>
+<div class="w-0.5 h-5 bg-primary rounded-full animate-pulse"></div>
+<div class="w-0.5 h-3 bg-white rounded-full"></div>
+<div class="w-0.5 h-6 bg-secondary rounded-full"></div>
+<div class="w-0.5 h-4 bg-white rounded-full"></div>
+<div class="w-0.5 h-2 bg-white rounded-full"></div>
+<div class="w-0.5 h-5 bg-primary rounded-full"></div>
+<div class="w-0.5 h-3 bg-white rounded-full"></div>
+</div>
+</div>
+<div class="absolute bottom-3 left-4 flex items-center gap-1">
+<span class="material-icons-round text-red-500 text-sm">favorite</span>
+<span class="text-[10px] font-bold text-white">245</span>
+</div>
+<div class="absolute bottom-3 right-4 flex items-center gap-1">
+<span class="material-icons-round text-slate-300 text-sm">chat_bubble</span>
+<span class="text-[10px] font-bold text-white">42</span>
+</div>
+</div>
+<div class="masonry-item relative group rounded-[20px] overflow-hidden bg-card-dark hover:ring-2 hover:ring-primary/50 transition-all duration-300">
+<img alt="Moment Thumbnail" class="w-full h-48 object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDGBwzNqlfmDYP7yfE-mFsDp-FrooasPl2hjFjIgdWttoz6Z4XbFJX74mX-Q0ZpA6h3A34ypFobhU_o_NUEqMRcVt44FBQv4jTf7iiF_zX_Jk0X1k3YFV-2QK3ByRaLkcyw5a5DRSAkSfO_gHNnj9JbFrQpVhMRz0KzCrPn1X6_9zB4BK9eVCdojlqTOoIwk-XRpzxdgOVUDAxZ3QXWgCFq7kbIPYXFwz8z5w9TIC6ERxpr5jQun5C92h4UmtoZDsP0BycW-GIVueA"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-80"></div>
+<div class="absolute bottom-12 left-1/2 -translate-x-1/2 w-[85%] h-10 glass-player rounded-full flex items-center px-1.5 gap-2">
+<button class="w-7 h-7 rounded-full bg-primary flex items-center justify-center shrink-0">
+<span class="material-icons-round text-white text-sm">play_arrow</span>
+</button>
+<div class="flex items-center gap-[2px] h-full flex-grow justify-center opacity-70">
+<div class="w-0.5 h-2 bg-white rounded-full"></div>
+<div class="w-0.5 h-4 bg-white rounded-full"></div>
+<div class="w-0.5 h-3 bg-white rounded-full"></div>
+<div class="w-0.5 h-5 bg-white rounded-full"></div>
+<div class="w-0.5 h-2 bg-white rounded-full"></div>
+</div>
+</div>
+<div class="absolute bottom-3 left-4 flex items-center gap-1">
+<span class="material-icons-round text-red-500 text-xs">favorite</span>
+<span class="text-[10px] font-bold text-white">89</span>
+</div>
+<div class="absolute bottom-3 right-4 flex items-center gap-1">
+<span class="material-icons-round text-slate-300 text-xs">chat_bubble</span>
+<span class="text-[10px] font-bold text-white">5</span>
+</div>
+</div>
+<div class="masonry-item relative group rounded-[20px] overflow-hidden bg-card-dark hover:ring-2 hover:ring-primary/50 transition-all duration-300">
+<img alt="Moment Thumbnail" class="w-full h-80 object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBaJgiPRXZvwxpg7a2cPCdmlygNdAUkjm-yRNfI22dkjJVwLRfQgEORDoqqFHipcaVH8nEKDzlfQqQe40J2piit4zepvGdRVqywN_LxR-ZGidMntmhxZNxboC9mwK2cJNAy0_P26ADPgOF9JEvZNMUW4dZKuZqoFAqRJ9crLfctLbdLFY7HIsyGQORDEHmyL8tiaTL5WQhdadWakErWJ8fi3xbJa4nPJgrfpgQrLiqtVXJhggboS-smsVK7HxSx0Mtex9vS0vN1rUU"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-80"></div>
+<div class="absolute bottom-12 left-1/2 -translate-x-1/2 w-[85%] h-10 glass-player rounded-full flex items-center px-1.5 gap-2">
+<button class="w-7 h-7 rounded-full bg-primary flex items-center justify-center shrink-0">
+<span class="material-icons-round text-white text-sm">play_arrow</span>
+</button>
+<div class="flex items-center gap-[2px] h-full flex-grow justify-center opacity-70">
+<div class="w-0.5 h-3 bg-white rounded-full"></div>
+<div class="w-0.5 h-6 bg-white rounded-full"></div>
+<div class="w-0.5 h-2 bg-white rounded-full"></div>
+<div class="w-0.5 h-4 bg-white rounded-full"></div>
+</div>
+</div>
+<div class="absolute bottom-3 left-4 flex items-center gap-1">
+<span class="material-icons-round text-red-500 text-xs">favorite</span>
+<span class="text-[10px] font-bold text-white">1.2k</span>
+</div>
+<div class="absolute bottom-3 right-4 flex items-center gap-1">
+<span class="material-icons-round text-slate-300 text-xs">chat_bubble</span>
+<span class="text-[10px] font-bold text-white">340</span>
+</div>
+</div>
+<div class="masonry-item relative group rounded-[20px] overflow-hidden bg-card-dark hover:ring-2 hover:ring-primary/50 transition-all duration-300">
+<img alt="Moment Thumbnail" class="w-full h-56 object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC2LhEE05uXLqnILyigXzPA_bpK-iTzFw2O9nkaiMwZQ3Ma9ZtTiXgi7bF7X1CAH8BO7vSCbJUiwIbFQqcJS_2A_e9Ped7HaLfDJgnkwZIs17MyP5v0BFukgHTIDqxo5B0h39sC4jH1QXrJNrqNOWfbc3NqA6kvKrBv6ZFNxmaSflMaypgycpZJ8tqNpJkzkis8PaoScBzlE5buB79Qne6Ii0T2Plfr-emN-kPUg4H6aeLiZhHa7gcOrfME94A2EW2tQnfwIxckmx4"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-80"></div>
+<div class="absolute bottom-12 left-1/2 -translate-x-1/2 w-[85%] h-10 glass-player rounded-full flex items-center px-1.5 gap-2">
+<button class="w-7 h-7 rounded-full bg-primary flex items-center justify-center shrink-0">
+<span class="material-icons-round text-white text-sm">play_arrow</span>
+</button>
+<div class="flex items-center gap-[2px] h-full flex-grow justify-center opacity-70">
+<div class="w-0.5 h-2 bg-white rounded-full"></div>
+<div class="w-0.5 h-3 bg-white rounded-full"></div>
+<div class="w-0.5 h-5 bg-white rounded-full"></div>
+<div class="w-0.5 h-2 bg-white rounded-full"></div>
+</div>
+</div>
+<div class="absolute bottom-3 left-4 flex items-center gap-1">
+<span class="material-icons-round text-red-500 text-xs">favorite</span>
+<span class="text-[10px] font-bold text-white">156</span>
+</div>
+<div class="absolute bottom-3 right-4 flex items-center gap-1">
+<span class="material-icons-round text-slate-300 text-xs">chat_bubble</span>
+<span class="text-[10px] font-bold text-white">22</span>
+</div>
+</div>
+<div class="masonry-item relative group rounded-[20px] overflow-hidden bg-card-dark hover:ring-2 hover:ring-primary/50 transition-all duration-300">
+<img alt="Moment Thumbnail" class="w-full h-64 object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB1UGaosPY7uVOxo10qkmNz3psQ4_Vp7k_O_hLDyIeJ1eqU_8x3On9CKA2A5tLefkuyywo0xu07dWPOnziGg7RhTB0AxUQqKYZs9zhUAt84I-yQWuCVnXGMvfJLvZYopwoCVkM_NbEDoc9UKuwmBhyudkisLuXw_bgtKBwPOGEyZgPuf1Hu-m0cqp3ptbQHgM3U8hrkwcYsef_uxzQXjD1taTm91KTkk-7RTszoSCjhvWt7iOW2dVTOmyHI3TGqTpm1n53fmbJJAoA"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-80"></div>
+<div class="absolute bottom-12 left-1/2 -translate-x-1/2 w-[85%] h-10 glass-player rounded-full flex items-center px-1.5 gap-2">
+<button class="w-7 h-7 rounded-full bg-primary flex items-center justify-center shrink-0">
+<span class="material-icons-round text-white text-sm">play_arrow</span>
+</button>
+<div class="flex items-center gap-[2px] h-full flex-grow justify-center opacity-70">
+<div class="w-0.5 h-3 bg-white rounded-full"></div>
+<div class="w-0.5 h-2 bg-white rounded-full"></div>
+<div class="w-0.5 h-4 bg-white rounded-full"></div>
+<div class="w-0.5 h-3 bg-white rounded-full"></div>
+</div>
+</div>
+<div class="absolute bottom-3 left-4 flex items-center gap-1">
+<span class="material-icons-round text-red-500 text-xs">favorite</span>
+<span class="text-[10px] font-bold text-white">312</span>
+</div>
+<div class="absolute bottom-3 right-4 flex items-center gap-1">
+<span class="material-icons-round text-slate-300 text-xs">chat_bubble</span>
+<span class="text-[10px] font-bold text-white">18</span>
+</div>
+</div>
+<div class="masonry-item relative group rounded-[20px] overflow-hidden bg-card-dark hover:ring-2 hover:ring-primary/50 transition-all duration-300">
+<img alt="Moment Thumbnail" class="w-full h-44 object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDYR-putrBZEsKuWJLdZVUKMcYwPPn_XLwEU_8ipOGGGoPBXjFiAEaNpa2yfFCB_HvqLAFHcZd2Dx5a12jCqKPKbWgxccbuOCRexgWGYSAhf0jV7qPDERC4jc0jVbX4MIXvob2hkfYpeDLT9_sz1U6aBR_IhyZv-H0G28a757YOFS-pnnt7rAk7iRK_yEqpNKSAjAEsUXBn3Pll8SjD4fMJVZfgxwnTMF1jaGXj1hFlApSEAvCxJtKewCb_mD2SKX94_nmwX5hhTzQ"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-80"></div>
+<div class="absolute bottom-12 left-1/2 -translate-x-1/2 w-[85%] h-10 glass-player rounded-full flex items-center px-1.5 gap-2">
+<button class="w-7 h-7 rounded-full bg-primary flex items-center justify-center shrink-0">
+<span class="material-icons-round text-white text-sm">play_arrow</span>
+</button>
+<div class="flex items-center gap-[2px] h-full flex-grow justify-center opacity-70">
+<div class="w-0.5 h-3 bg-white rounded-full"></div>
+<div class="w-0.5 h-2 bg-white rounded-full"></div>
+<div class="w-0.5 h-4 bg-white rounded-full"></div>
+<div class="w-0.5 h-3 bg-white rounded-full"></div>
+</div>
+</div>
+<div class="absolute bottom-3 left-4 flex items-center gap-1">
+<span class="material-icons-round text-red-500 text-xs">favorite</span>
+<span class="text-[10px] font-bold text-white">76</span>
+</div>
+<div class="absolute bottom-3 right-4 flex items-center gap-1">
+<span class="material-icons-round text-slate-300 text-xs">chat_bubble</span>
+<span class="text-[10px] font-bold text-white">3</span>
+</div>
+</div>
+</div>
+</main>
+<nav class="absolute bottom-0 w-full bg-[#162032] border-t border-slate-800 z-50 px-6 py-3 pb-8">
+<ul class="flex justify-between items-center">
+<li>
+<button class="flex flex-col items-center gap-1 group text-slate-400 hover:text-white transition-colors">
+<span class="material-icons-round text-2xl group-hover:scale-110 transition-transform">explore</span>
+<span class="text-[10px] font-medium">Discover</span>
+</button>
+</li>
+<li>
+<button class="flex flex-col items-center gap-1 group text-slate-400 hover:text-white transition-colors">
+<span class="material-icons-round text-2xl group-hover:scale-110 transition-transform">auto_awesome</span>
+<span class="text-[10px] font-medium">Moment</span>
+</button>
+</li>
+<li>
+<button class="flex flex-col items-center gap-1 group text-slate-400 hover:text-white transition-colors">
+<span class="material-icons-round text-2xl group-hover:scale-110 transition-transform">sensors</span>
+<span class="text-[10px] font-medium">Live</span>
+</button>
+</li>
+<li>
+<button class="flex flex-col items-center gap-1 group text-slate-400 hover:text-white transition-colors relative">
+<span class="material-icons-round text-2xl group-hover:scale-110 transition-transform">chat_bubble_outline</span>
+<span class="text-[10px] font-medium">Message</span>
+<span class="absolute top-0 right-1 w-2 h-2 bg-red-500 rounded-full border border-[#162032]"></span>
+</button>
+</li>
+<li>
+<button class="flex flex-col items-center gap-1 group text-white transition-colors">
+<span class="material-icons-round text-2xl">person</span>
+<span class="text-[10px] font-medium">Me</span>
+</button>
+</li>
+</ul>
+</nav>
+<div class="absolute bottom-2 left-1/2 -translate-x-1/2 w-32 h-1.5 bg-slate-700/80 rounded-full z-[60]"></div>
+</div>
+
+</body></html>

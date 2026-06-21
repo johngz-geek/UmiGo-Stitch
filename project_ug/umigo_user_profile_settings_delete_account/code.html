@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Delete Account Warning - UmiGo</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "primary": "#ec131e",
+              "background-light": "#f8f6f6",
+              "background-dark": "#221011",
+              "card-surface": "#2d1b1c", 
+            },
+            fontFamily: {
+              "display": ["Plus Jakarta Sans", "Noto Sans", "sans-serif"]
+            },
+            borderRadius: {"DEFAULT": "1rem", "lg": "1.5rem", "xl": "2rem", "2xl": "2.5rem", "full": "9999px"},
+            boxShadow: {
+                "glow-red": "0 0 20px -5px rgba(236, 19, 30, 0.3)"
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-white font-display antialiased min-h-screen flex flex-col overflow-hidden selection:bg-primary/30 selection:text-white">
+<!-- Header -->
+<header class="flex items-center justify-between px-6 pt-8 pb-4 shrink-0 bg-background-light/95 dark:bg-background-dark/95 backdrop-blur-sm z-10">
+<button class="group flex items-center justify-center bg-white/5 hover:bg-white/10 active:scale-95 transition-all text-white h-10 px-4 rounded-full gap-2 border border-white/5">
+<span class="material-symbols-outlined text-lg group-hover:-translate-x-0.5 transition-transform">arrow_back</span>
+<span class="text-sm font-bold tracking-tight">Back</span>
+</button>
+<h2 class="text-lg font-extrabold uppercase tracking-wide opacity-90">Delete Account</h2>
+<div class="w-[88px]"></div> <!-- Spacer for alignment -->
+</header>
+<!-- Main Content -->
+<main class="flex-1 overflow-y-auto no-scrollbar p-6 flex flex-col gap-8 pb-32">
+<!-- Warning Hero Card -->
+<div class="relative overflow-hidden bg-primary/10 border border-primary/30 rounded-2xl p-6 sm:p-8 flex flex-col items-center text-center gap-5 shadow-glow-red">
+<!-- Background Decoration -->
+<div class="absolute -top-10 -right-10 w-32 h-32 bg-primary/20 blur-3xl rounded-full pointer-events-none"></div>
+<div class="relative size-16 rounded-full bg-primary/20 flex items-center justify-center text-primary shadow-inner border border-primary/20">
+<span class="material-symbols-outlined text-4xl" style="font-variation-settings: 'FILL' 1;">warning</span>
+</div>
+<div class="space-y-2 z-10">
+<h3 class="text-2xl font-extrabold text-white leading-tight">This action is permanent</h3>
+<p class="text-[#c99294] text-base leading-relaxed max-w-xs mx-auto">Once you delete your account, there is no going back. All your data will be wiped immediately.</p>
+</div>
+</div>
+<!-- Impact List Section -->
+<div class="flex flex-col gap-4">
+<h4 class="text-lg font-bold text-white px-1 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-xl">delete_sweep</span>
+                You will lose access to:
+            </h4>
+<div class="flex flex-col gap-3">
+<!-- Status Item -->
+<div class="flex items-center gap-4 bg-card-surface border border-white/5 rounded-xl p-4 transition-colors hover:border-white/10">
+<div class="flex items-center justify-center rounded-lg bg-[#482325] shrink-0 size-12 text-primary shadow-sm">
+<span class="material-symbols-outlined text-2xl" style="font-variation-settings: 'FILL' 1;">emoji_events</span>
+</div>
+<div class="flex-1 min-w-0">
+<p class="text-white text-base font-bold truncate">Level 25 Status</p>
+<p class="text-white/40 text-xs font-medium uppercase tracking-wider">Veteran Badge &amp; XP</p>
+</div>
+</div>
+<!-- Currency Item -->
+<div class="flex items-center gap-4 bg-card-surface border border-white/5 rounded-xl p-4 transition-colors hover:border-white/10">
+<div class="flex items-center justify-center rounded-lg bg-[#482325] shrink-0 size-12 text-primary shadow-sm">
+<span class="material-symbols-outlined text-2xl" style="font-variation-settings: 'FILL' 1;">monetization_on</span>
+</div>
+<div class="flex-1 min-w-0">
+<p class="text-white text-base font-bold truncate">12,450 UmiCoins</p>
+<p class="text-white/40 text-xs font-medium uppercase tracking-wider">Wallet Balance</p>
+</div>
+</div>
+<!-- Clan Item -->
+<div class="flex items-center gap-4 bg-card-surface border border-white/5 rounded-xl p-4 transition-colors hover:border-white/10">
+<div class="flex items-center justify-center rounded-lg bg-[#482325] shrink-0 size-12 text-primary shadow-sm">
+<span class="material-symbols-outlined text-2xl" style="font-variation-settings: 'FILL' 1;">diversity_3</span>
+</div>
+<div class="flex-1 min-w-0">
+<p class="text-white text-base font-bold truncate">Clan Memberships</p>
+<p class="text-white/40 text-xs font-medium uppercase tracking-wider">Admin of 'Red Dragons'</p>
+</div>
+</div>
+<!-- Chat Item -->
+<div class="flex items-center gap-4 bg-card-surface border border-white/5 rounded-xl p-4 transition-colors hover:border-white/10">
+<div class="flex items-center justify-center rounded-lg bg-[#482325] shrink-0 size-12 text-primary shadow-sm">
+<span class="material-symbols-outlined text-2xl" style="font-variation-settings: 'FILL' 1;">forum</span>
+</div>
+<div class="flex-1 min-w-0">
+<p class="text-white text-base font-bold truncate">Chat History &amp; Friends</p>
+<p class="text-white/40 text-xs font-medium uppercase tracking-wider">Data will be erased</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Confirmation Input -->
+<div class="flex flex-col gap-3 pt-4">
+<label class="text-sm font-medium text-white/70 px-1 ml-1" for="confirm-delete">Type <span class="font-bold text-primary select-all">DELETE</span> to confirm</label>
+<div class="relative">
+<input autocomplete="off" class="w-full bg-background-dark border-2 border-white/10 focus:border-primary focus:ring-0 rounded-xl px-5 py-4 text-white placeholder:text-white/10 outline-none transition-all font-bold tracking-[0.2em] uppercase text-lg text-center" id="confirm-delete" placeholder="DELETE" type="text"/>
+</div>
+</div>
+</main>
+<!-- Floating Action Button Area -->
+<div class="fixed bottom-0 left-0 w-full p-6 pt-12 bg-gradient-to-t from-background-dark via-background-dark/95 to-transparent z-20">
+<button class="w-full bg-white/5 text-white/30 font-bold text-base py-5 rounded-full flex items-center justify-center gap-3 transition-all cursor-not-allowed border border-white/5" disabled="">
+<span class="material-symbols-outlined text-xl">delete_forever</span>
+            Permanently Delete My Account
+        </button>
+<!-- Note: In a real app, JS would toggle classes to: bg-primary text-white hover:bg-red-600 shadow-lg shadow-primary/40 cursor-pointer border-transparent -->
+</div>
+</body></html>

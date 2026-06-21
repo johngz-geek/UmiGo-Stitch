@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#7f13ec",
+                        "accent-orange": "#ff8c00",
+                        "background-light": "#f7f6f8",
+                        "background-dark": "#0b0b0b",
+                        "card-dark": "#191022",
+                    },
+                    fontFamily: {
+                        "display": ["Plus Jakarta Sans", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "1rem",
+                        "lg": "1.5rem", // 24px as requested
+                        "xl": "3rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<title>UmiGo Game Records</title>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display text-white selection:bg-primary/30">
+<div class="relative flex h-auto min-h-screen w-full max-w-[430px] mx-auto flex-col overflow-x-hidden pb-10">
+<!-- TopAppBar -->
+<header class="sticky top-0 z-50 flex items-center bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-md p-4 pb-2 justify-between">
+<button class="text-white flex size-12 shrink-0 items-center justify-start hover:bg-white/10 rounded-full transition-colors">
+<span class="material-symbols-outlined">arrow_back_ios_new</span>
+</button>
+<h2 class="text-white text-lg font-extrabold leading-tight tracking-tight flex-1 text-center">Game Records</h2>
+<div class="flex items-center justify-end bg-primary/20 border border-primary/30 px-3 py-1.5 rounded-full shadow-[0_0_15px_rgba(127,19,236,0.3)]">
+<p class="text-white text-sm font-bold leading-normal tracking-wide shrink-0 flex items-center gap-1">
+<span class="material-symbols-outlined text-sm !text-[18px] text-yellow-400" style="font-variation-settings: 'FILL' 1">trophy</span>
+                    128 Wins
+                </p>
+</div>
+</header>
+<!-- Stats Overview -->
+<section class="p-4">
+<div class="relative overflow-hidden rounded-lg p-6 bg-gradient-to-br from-primary via-primary/80 to-[#5a0eb3] shadow-xl">
+<!-- Background Decoration -->
+<div class="absolute -right-10 -top-10 size-40 bg-white/10 rounded-full blur-3xl"></div>
+<div class="relative z-10 grid grid-cols-2 gap-6">
+<div class="col-span-2 flex items-end justify-between border-b border-white/10 pb-4 mb-2">
+<div>
+<p class="text-white/70 text-sm font-medium">Favorite Game</p>
+<p class="text-white text-3xl font-extrabold tracking-tight">Parchís</p>
+</div>
+<div class="bg-white/20 p-2 rounded-lg">
+<span class="material-symbols-outlined text-white">star</span>
+</div>
+</div>
+<div class="flex flex-col gap-1">
+<p class="text-white/70 text-xs font-bold uppercase tracking-widest">Played</p>
+<p class="text-white text-2xl font-black">45</p>
+</div>
+<div class="flex flex-col gap-1 border-l border-white/10 pl-4">
+<p class="text-white/70 text-xs font-bold uppercase tracking-widest">Win Rate</p>
+<div class="flex items-baseline gap-1">
+<p class="text-white text-2xl font-black">68%</p>
+<span class="text-green-300 text-[10px] font-bold">▲ 4%</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Game Filter Carousel -->
+<section>
+<div class="flex w-full overflow-x-auto px-4 py-3 no-scrollbar scroll-smooth">
+<div class="flex min-h-min flex-row items-start justify-start gap-4">
+<!-- All Games (Active State) -->
+<div class="flex flex-col items-center gap-2 min-w-[70px]">
+<div class="size-16 rounded-full border-2 border-primary bg-primary/20 flex items-center justify-center shadow-[0_0_10px_rgba(127,19,236,0.5)]">
+<span class="material-symbols-outlined text-primary scale-110">grid_view</span>
+</div>
+<p class="text-primary text-[11px] font-bold uppercase tracking-tighter">All</p>
+</div>
+<!-- Parchis -->
+<div class="flex flex-col items-center gap-2 min-w-[70px] opacity-60">
+<div class="size-16 bg-center bg-no-repeat bg-cover rounded-full border-2 border-transparent" data-alt="Parchis game colorful icon" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBBTuiAtxxTdTHMJU7IxO1A-GoWaWRA7JvlXTcmJMVAv3CbTbBAxh1BztIrzFXa7h7N9V9rlxR0NRi6hfakUMntVSzRphOBnau4lHbUt5L4ZOHqBi8TXzQ-J1O42PhHqnztJY6Jjc-JQDDgfEZe4AL5sEUlQBjxz4iEiOdBY-dLzWrMtuUcPS2-DVrsokUPCFucSJt6RPBEaHVOUmNItiP0Sri5YLiMDhQPe0hssl6OlkWFBIzEPnqPoabOm5G_dYydGY8ezK0JKL8");'></div>
+<p class="text-white text-[11px] font-medium uppercase tracking-tighter">Parchís</p>
+</div>
+<!-- Werewolf -->
+<div class="flex flex-col items-center gap-2 min-w-[70px] opacity-60">
+<div class="size-16 bg-center bg-no-repeat bg-cover rounded-full border-2 border-transparent" data-alt="Werewolf game dark silhouette icon" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBfOGtphQWn-NCnrhX-CJAtmQ5D4yJQZuMK8jIlmOcwSKRxWkd4BjcP8og0ZHsVet91WWDieerFUTDekik6xQdyhKVI_dP0eLCPAbfmdhdAYb781-G98DUOTXAGvurNXXA8J5D3ZynnojDXSkjwpmWiMGZPtRXJQeDLRq1K9nhgdDWbn-eCOKWwEReSHyT4kD8EtDVUjgDGhYt9tD8wEsB6YWTfGa8lnybSN-0706VfyCPYLF-GwYpjxFhyXlCJ-IHFOAvAyaMyhEo");'></div>
+<p class="text-white text-[11px] font-medium uppercase tracking-tighter">Werewolf</p>
+</div>
+<!-- Soccer -->
+<div class="flex flex-col items-center gap-2 min-w-[70px] opacity-60">
+<div class="size-16 bg-center bg-no-repeat bg-cover rounded-full border-2 border-transparent" data-alt="Soccer ball icon with neon details" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBqyaVEG5IgZj9qoop5D7NcwMFdfG5Wxjz0MyBz7r5ULACDARm9-5PhuUT6skdvpXCr16FiBXJ1P7pR16MQv-1X7zyDUf5MGhhBV-Xv7CBnvr2GZiaU32_2K-tPnKEkgPxwqp0RiXGjZPRYw98EF_2oWGa-5XO6o5KOiL6iNZ6KwPMC4mmwD01ukaJEJ57Zggyqw8XrW6JNVKGzPe8YBVZvok5T058iS3UVteRgL0PAB_7667FE7wcZUsECWfXhkRfEWsEpeFDE83g");'></div>
+<p class="text-white text-[11px] font-medium uppercase tracking-tighter">Soccer</p>
+</div>
+<!-- Dominoes -->
+<div class="flex flex-col items-center gap-2 min-w-[70px] opacity-60">
+<div class="size-16 bg-center bg-no-repeat bg-cover rounded-full border-2 border-transparent" data-alt="Black and white dominoes game icon" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBa-X5-UAzI_vaTznY8zwQwTEj-0DZetuiRRNlzdn1hTtXcAbTCuEsBIdsMd2qqicl7NXuOaDL1L657QJ0XUXsLfsjWsIQXcjaCc1qMmCq186_cjCGf1bsSz1vISu2MZwjzQqSyRPeCgEFhd5HKqHJdTuAJWmatjVgho-diFW-qJ5X9IAvD4OoLxb2Umbs9TfNq-w4whOozR-aIKx2bIpkCYGdX3njwc6ZuLLcCXEnJnpTZIannxay2jseo-W4lKF1Pu1uU6qhIwLM");'></div>
+<p class="text-white text-[11px] font-medium uppercase tracking-tighter">Dominoes</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Section Header -->
+<section class="flex items-center justify-between px-4 pb-2 pt-6">
+<h3 class="text-white text-xl font-extrabold leading-tight tracking-tight">Recent Matches</h3>
+<span class="text-primary text-sm font-bold">Filter by Date</span>
+</section>
+<!-- Match List -->
+<section class="flex flex-col gap-3 px-4 mt-2">
+<!-- Match Item 1: Victory -->
+<div class="bg-card-dark border border-white/5 rounded-lg p-4 flex flex-col gap-4 shadow-sm hover:border-primary/50 transition-all active:scale-[0.98]">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="size-12 rounded-lg bg-center bg-no-repeat bg-cover shadow-lg" data-alt="Parchis game mini thumbnail" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBFz65X9-2hUk0f5AJ7TxPTQ8IDCf4eoqydJ2ZqY3Pacy9AQV-4rHXOLwEsRbmJ9ZYOncMmye2E634Q3DOsofTLPqIKJh79sN3cC6mIme7UL4PIjE1P_IoCjikxjcNqbl8rrYl1lGIDJjfWkISXmUQJCJe1tCWqBw7pUpTiJ0rb9Ct2X0aES1oAY8cSdCIhH-oB73mwwG6krJeWCz-zFDExHbLTaDXc4TWBDJAi1ratj-VYRbCU1kHX40oSXC1UegWjG_ygTVuwT5I");'></div>
+<div class="flex flex-col">
+<p class="text-white text-base font-bold">Parchís</p>
+<p class="text-white/40 text-xs font-medium">Today, 2:45 PM</p>
+</div>
+</div>
+<div class="bg-accent-orange/15 border border-accent-orange/30 px-3 py-1 rounded-full shadow-[0_0_10px_rgba(255,140,0,0.2)]">
+<span class="text-accent-orange text-xs font-black uppercase tracking-widest italic">Victory</span>
+</div>
+</div>
+<div class="flex items-center justify-between pt-2 border-t border-white/5">
+<div class="flex -space-x-2">
+<img class="size-8 rounded-full border-2 border-card-dark" data-alt="User avatar 1" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDxnVdXL4PD_Wc1tArBmApbIEHUzhEWIqr52grsCEZ5H5t-jARN6HS0tGKr3_R5O7na0sw9jM8xDl11ozJLY9w4wa6Uy9XdT4TCNVcT61X4tKMVGLJASTDXrquF96xO9MFMwdnYvpOaAYzP4t8CZZQe6F_bqLNibmVdW6vLdTIdLeXMo2DiPTFKfK8IhWedx26fidb0Ynh4zg52NivJ7KYt5yuCU_Dfljsz2g9v5ghgNIKNDiUidDp-6mlUolvUBS8tjnOoGT00HWc"/>
+<img class="size-8 rounded-full border-2 border-card-dark" data-alt="User avatar 2" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDr5QBrRapK-ezWjuapsmoxCKbkM2H2OTFkRowlOOm7HwWrlXk4G7c1PoQk8x4i-V-bAkgTMMu0Al-6Jft4MTOjUAWlt93Hm71QIl9tYg0cKQjzqcS_rBztHUC8Nn94pUTs1VBLy6MilzAPtOoV465Vc5X7I8_fJ-CaNGhOdmO1I_eGy6xi02XpGXPcOwP_-PbHgalJ-srZmeHcBcaIQFdgBU0-hs33jFBe2xpgE4eJco-MKsfSCjCjpFpLRkEEshbZQTy1mUTXcDY"/>
+<img class="size-8 rounded-full border-2 border-card-dark" data-alt="User avatar 3" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBcXljyC_HzeMbuqbscedJ2dMSrbZp5ZuxYi8uK0OXTEl68wRkZ7eXFYRm5Ve1-U6CN7s_rk2ywcA5FNWXEZcopSa8B9Ph7p7oppzUmiCpI-fgTOMiPIU9tLtn3en8KmI9TtjIYO_omTMcS10QGfUbNNTIrvrcuQl6jPLnlSeRbGgRark19onFFPRHGUiTvRDq83iea7-ID1i2xpx21rIu_mhyH-GdaISZ5Gen1vudil27b-QtN3AVtePLgDXU-orqYEI0NyFmieGY"/>
+<div class="size-8 rounded-full border-2 border-card-dark bg-primary flex items-center justify-center text-[10px] font-bold">+2</div>
+</div>
+<div class="flex items-center gap-3">
+<button class="text-white/50 text-xs font-bold hover:text-white transition-colors">VIEW REPLAY</button>
+<button class="size-8 bg-primary/20 rounded-full flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[20px]">share</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Match Item 2: Defeat -->
+<div class="bg-card-dark/60 border border-white/5 rounded-lg p-4 flex flex-col gap-4">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="size-12 rounded-lg bg-center bg-no-repeat bg-cover grayscale opacity-50" data-alt="Soccer game mini thumbnail" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDngZqBg_tKE2ca8HPSesVgazbf8x9Uga9jzFKuJ_ZjNG0LlF8s6PtIBtimSDMw7pnLb4b-eLv75GTIByKeoyR3QvjliOlKCMWkFb8G-iqgCFF_nuqHqNhnSniYftOL_GrJ0KNI5YzYoueKXL4vKzoaEJPY_s0OSARRUrCqt-RkPnM2NQC_tkl46Bo2LwH622h3k1Sgxz5Pmfjv2meOLFuAFttKWnTnFLLfSJccSZp5bUxCmkgR-ptdOj5RGWnlNEU12rOBWdQ2ick");'></div>
+<div class="flex flex-col">
+<p class="text-white/80 text-base font-bold">Soccer</p>
+<p class="text-white/40 text-xs font-medium">Yesterday, 10:15 PM</p>
+</div>
+</div>
+<div class="bg-white/5 border border-white/10 px-3 py-1 rounded-full">
+<span class="text-white/40 text-xs font-black uppercase tracking-widest italic">Defeat</span>
+</div>
+</div>
+<div class="flex items-center justify-between pt-2 border-t border-white/5">
+<div class="flex -space-x-2">
+<img class="size-8 rounded-full border-2 border-card-dark" data-alt="User avatar 4" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBM_JKljNTvCMX9Uhqvna_-5A-Jid7ZNlesvzorHnEE8F-oAJisINd4wjSuR4_7nluEwfgXgEQfrjAfiYe3uI3Hba5Iak4J-x-7IJD4DEsy9ar1AfRCXWx4fagTKWasNVpjfdArMuhy4W6b_JCT4ikUw2a061VkCfAx2nUI57CmuphADEV2JCU-1y7SO6rBdVvHH8M5b2y1cFR31Gu2GRl83fWeZmnqBNjcogMN_PwzINHc7Z1TursROEMv93glopPl0apKsEVMymM"/>
+<img class="size-8 rounded-full border-2 border-card-dark" data-alt="User avatar 5" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCE-PFSuxxY_HYOQkKeoB5BT21DiGLsyJqsKDri3NFvf8xkgrEM6utoap6CL7yvvafDFsCSGpI_DBeWecGFz6NluHr8D3PkToMatvD9F5AgNTugCBCOnaw_7tCxUmzF1Wtc1BhIMzSsbrXQVlYFlA83DnA8xOfODOj6WyJsElUXtss448mceXk2mc2MAILeehoXxpSsHDjnYy6HcPFjcpHJcgf0HKp9O-2eGWJy7OAosfcVFfvYFYTe_BTGPGz0igm6TTz2QDYG1Og"/>
+</div>
+<div class="flex items-center gap-3">
+<button class="text-white/30 text-xs font-bold pointer-events-none uppercase">Expired</button>
+<button class="size-8 bg-white/5 rounded-full flex items-center justify-center text-white/40">
+<span class="material-symbols-outlined text-[20px]">share</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Match Item 3: Victory -->
+<div class="bg-card-dark border border-white/5 rounded-lg p-4 flex flex-col gap-4 shadow-sm">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="size-12 rounded-lg bg-center bg-no-repeat bg-cover" data-alt="Werewolf game mini thumbnail" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCAWxizg8N7htiz_LEWtRq1AwXghUrvBy1OLIkDO6dieYtuqsqduc8chVuCB3UlPhS0oEcilMA3dEahRDNXs61bFwkOPhBoORCnJqJ2H6xOSyHHMHLQ6WKgtXV9_b3OT3eb8T1Sk1ouCbffWp0cRrvKqzirdb9sXC6SGy6YXrtnCn-VHrF_D3DGCSKUzb3fjQCScyiNkVnYdf0kMYPgW8cXEjTsC_yzZ6gB5ChT9Pt13lIGSNNTMEkrIDBrDXIWdykfBMvDEacjxBI");'></div>
+<div class="flex flex-col">
+<p class="text-white text-base font-bold">Werewolf</p>
+<p class="text-white/40 text-xs font-medium">Oct 24, 8:30 PM</p>
+</div>
+</div>
+<div class="bg-accent-orange/15 border border-accent-orange/30 px-3 py-1 rounded-full shadow-[0_0_10px_rgba(255,140,0,0.2)]">
+<span class="text-accent-orange text-xs font-black uppercase tracking-widest italic">Victory</span>
+</div>
+</div>
+<div class="flex items-center justify-between pt-2 border-t border-white/5">
+<div class="flex -space-x-2">
+<img class="size-8 rounded-full border-2 border-card-dark" data-alt="User avatar 6" src="https://lh3.googleusercontent.com/aida-public/AB6AXuADqsQZgAFqisIzS-4i6vZD6gBBIqo4cgfh-_B0mk6tfIzDQ6Yk9-iVbexPnwVS4xGSonjbmf-s-_JO3DtQ3Y7JSKElf_hxpmHn7YE4uhy8cunWx1OoKyXkVLTTsYc1cv5UW34lNaeg_vPkkgxv2a73enGuzctkU6ALtscZWHviTmDBXCcQjxoRrcvgjXDFwM7fNEjDx4M1QaX9Xu-is8kKYY47yVG9iWievOaQMpqUImZLTedVl-6Mpl8ARhBbWYPLdyTZhxUTI6U"/>
+<img class="size-8 rounded-full border-2 border-card-dark" data-alt="User avatar 7" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBTngXg2McYiEFR1zeoH0YdOoA07gSHp6v3HtXtquhZOk9FQvrkd1JsYN6NF6vz6vHyHcggRFuNFL66C4wS-E0fcHjxfPR_0Euc1W81brzKap5lIkOSdRn8jdNl5e_Tkp6XPZz60ZdfhyPiSvsGgPggXXXrEemMiKwIZ1UjRBbces3T1di1t7JgnTiRUQzdL9Ts6UyQaP3TkIjYZKsWgTm-nvPgcjXcKSpzzcunymoISciDvm1hhkuYuo9_kwb15Rtqv4RaaR61zPg"/>
+<div class="size-8 rounded-full border-2 border-card-dark bg-primary flex items-center justify-center text-[10px] font-bold">+8</div>
+</div>
+<div class="flex items-center gap-3">
+<button class="text-white/50 text-xs font-bold hover:text-white transition-colors">VIEW REPLAY</button>
+<button class="size-8 bg-primary/20 rounded-full flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[20px]">share</span>
+</button>
+</div>
+</div>
+</div>
+</section>
+<!-- Action Button Float (Custom for UmiGo look) -->
+<div class="fixed bottom-6 left-1/2 -translate-x-1/2 w-full max-w-[430px] px-6">
+<button class="w-full bg-primary hover:bg-primary/90 text-white font-black py-4 rounded-full shadow-[0_10px_30px_rgba(127,19,236,0.4)] flex items-center justify-center gap-2 transform transition-transform active:scale-95 uppercase tracking-wider">
+<span class="material-symbols-outlined">rocket_launch</span>
+                Start New Challenge
+            </button>
+</div>
+</div>
+<style>
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</body></html>

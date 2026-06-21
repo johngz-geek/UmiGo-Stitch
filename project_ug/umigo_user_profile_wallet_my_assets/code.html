@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>UmiGo My Assets &amp; Wallet</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,typography"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#9333ea", // Vibrant Purple
+                        secondary: "#f97316", // Vibrant Orange
+                        "background-light": "#f8fafc",
+                        "background-dark": "#0f172a", // Deep Charcoal
+                        "card-light": "#ffffff",
+                        "card-dark": "#1e293b",
+                    },
+                    fontFamily: {
+                        display: ["Plus Jakarta Sans", "sans-serif"],
+                    },
+                    borderRadius: {
+                        DEFAULT: "1.5rem",
+                    },
+                },
+            },
+        };
+    </script>
+<style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; -webkit-tap-highlight-color: transparent; }
+        .custom-scrollbar::-webkit-scrollbar { display: none; }
+        .custom-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        .glass-card {
+            background: linear-gradient(135deg, rgba(30, 41, 59, 0.6) 0%, rgba(15, 23, 42, 0.8) 100%);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+        }
+        .premium-gradient {
+            background: linear-gradient(135deg, #1e1b4b 0%, #312e81 50%, #0f172a 100%);
+        }
+        .coin-icon-glow {
+            filter: drop-shadow(0 0 8px rgba(234, 179, 8, 0.4));
+        }
+        .diamond-icon-glow {
+            filter: drop-shadow(0 0 8px rgba(168, 85, 247, 0.4));
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-dark text-slate-100 min-h-screen flex justify-center">
+<div class="w-full max-w-[430px] min-h-screen bg-background-dark relative flex flex-col shadow-2xl overflow-hidden">
+<div class="h-12 px-8 flex items-center justify-between sticky top-0 bg-background-dark/90 backdrop-blur-md z-30 pt-2">
+<span class="font-bold text-sm text-white">9:41</span>
+<div class="flex items-center space-x-2 text-white">
+<span class="material-icons-round text-[16px]">signal_cellular_alt</span>
+<span class="material-icons-round text-[16px]">wifi</span>
+<span class="material-icons-round text-[16px]">battery_full</span>
+</div>
+</div>
+<header class="flex items-center px-6 py-2 z-20 sticky top-12 bg-background-dark/90 backdrop-blur-md pb-4">
+<button class="p-2 -ml-2 rounded-full hover:bg-slate-800/50 transition-colors">
+<span class="material-icons-round text-slate-300">arrow_back</span>
+</button>
+<h1 class="text-lg font-bold text-white flex-grow text-center pr-8">My Assets</h1>
+<button class="p-2 rounded-full hover:bg-slate-800/50 transition-colors">
+<span class="material-icons-round text-slate-300">history</span>
+</button>
+</header>
+<main class="flex-grow px-6 pb-24 overflow-y-auto custom-scrollbar">
+<div class="premium-gradient rounded-[24px] p-6 mb-6 relative overflow-hidden border border-slate-700/50 shadow-xl">
+<div class="absolute top-0 right-0 w-64 h-64 bg-primary/20 rounded-full blur-3xl pointer-events-none -translate-y-1/2 translate-x-1/2"></div>
+<div class="relative z-10 flex flex-col gap-6">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-2xl bg-yellow-500/10 border border-yellow-500/20 flex items-center justify-center coin-icon-glow">
+<span class="material-icons-round text-yellow-400 text-3xl">monetization_on</span>
+</div>
+<div class="flex flex-col">
+<span class="text-xs font-medium text-slate-400 uppercase tracking-wider">Coin Balance</span>
+<span class="text-3xl font-extrabold text-white">12,450</span>
+</div>
+</div>
+</div>
+<div class="h-px w-full bg-slate-700/50"></div>
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-2xl bg-purple-500/10 border border-purple-500/20 flex items-center justify-center diamond-icon-glow">
+<span class="material-symbols-outlined text-purple-400 text-3xl">diamond</span>
+</div>
+<div class="flex flex-col">
+<span class="text-xs font-medium text-slate-400 uppercase tracking-wider">Diamonds</span>
+<span class="text-3xl font-extrabold text-white">320</span>
+</div>
+</div>
+</div>
+<button class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-primary to-secondary text-white font-bold text-sm shadow-lg shadow-primary/25 active:scale-[0.98] transition-transform flex items-center justify-center gap-2 mt-2">
+<span class="material-icons-round">add_circle_outline</span>
+                    Recharge Now
+                </button>
+</div>
+</div>
+<div class="glass-card rounded-[24px] p-5 mb-8 relative overflow-hidden">
+<div class="absolute top-0 right-0 p-4 opacity-10 pointer-events-none">
+<span class="material-icons-round text-9xl text-white">workspace_premium</span>
+</div>
+<div class="relative z-10">
+<div class="flex justify-between items-start mb-4">
+<div>
+<h2 class="text-lg font-bold text-white flex items-center gap-2">
+                            SVIP Aristocracy
+                            <span class="px-2 py-0.5 rounded-full bg-slate-800 text-[10px] text-slate-300 border border-slate-700">Level 3</span>
+</h2>
+<span class="text-xs text-slate-400">Next reward in 2 days</span>
+</div>
+<div class="w-10 h-10 rounded-full bg-gradient-to-br from-slate-700 to-slate-800 border border-slate-600 flex items-center justify-center shadow-inner">
+<span class="material-icons-round text-slate-300 text-xl">crown</span>
+</div>
+</div>
+<div class="flex items-center justify-between mt-4 bg-slate-800/40 p-3 rounded-xl border border-slate-700/50 backdrop-blur-sm">
+<div class="flex items-center gap-3">
+<div class="w-2 h-2 rounded-full bg-green-500 shadow-[0_0_8px_rgba(34,197,94,0.6)]"></div>
+<div class="flex flex-col">
+<span class="text-xs font-semibold text-slate-200">Silver III</span>
+<span class="text-[10px] text-slate-400">Expires in 12 days</span>
+</div>
+</div>
+<button class="px-4 py-1.5 rounded-full bg-white/10 hover:bg-white/20 border border-white/10 text-xs font-bold text-white transition-colors">
+                        Renew
+                    </button>
+</div>
+</div>
+</div>
+<div class="mb-8">
+<div class="flex items-center justify-between mb-4 px-1">
+<h3 class="text-sm font-bold text-slate-200">Member Benefits</h3>
+<span class="text-xs text-primary font-semibold">View All</span>
+</div>
+<div class="flex overflow-x-auto gap-4 pb-4 custom-scrollbar -mx-6 px-6">
+<div class="flex flex-col items-center gap-2 min-w-[80px]">
+<div class="w-16 h-16 rounded-[20px] bg-slate-800 border border-slate-700 flex items-center justify-center relative overflow-hidden group">
+<div class="absolute inset-0 bg-gradient-to-br from-primary/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
+<span class="material-icons-round text-pink-400 text-3xl z-10">door_front</span>
+</div>
+<span class="text-[10px] font-medium text-slate-400 text-center leading-tight">Custom<br/>Entrance</span>
+</div>
+<div class="flex flex-col items-center gap-2 min-w-[80px]">
+<div class="w-16 h-16 rounded-[20px] bg-slate-800 border border-slate-700 flex items-center justify-center relative overflow-hidden group">
+<div class="absolute inset-0 bg-gradient-to-br from-secondary/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
+<span class="material-icons-round text-amber-400 text-3xl z-10">crop_free</span>
+</div>
+<span class="text-[10px] font-medium text-slate-400 text-center leading-tight">Exclusive<br/>Frame</span>
+</div>
+<div class="flex flex-col items-center gap-2 min-w-[80px]">
+<div class="w-16 h-16 rounded-[20px] bg-slate-800 border border-slate-700 flex items-center justify-center relative overflow-hidden group">
+<div class="absolute inset-0 bg-gradient-to-br from-blue-500/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
+<span class="material-icons-round text-blue-400 text-3xl z-10">redeem</span>
+</div>
+<span class="text-[10px] font-medium text-slate-400 text-center leading-tight">Gifts<br/>Discount</span>
+</div>
+<div class="flex flex-col items-center gap-2 min-w-[80px]">
+<div class="w-16 h-16 rounded-[20px] bg-slate-800 border border-slate-700 flex items-center justify-center relative overflow-hidden group">
+<div class="absolute inset-0 bg-gradient-to-br from-green-500/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
+<span class="material-icons-round text-green-400 text-3xl z-10">headset_mic</span>
+</div>
+<span class="text-[10px] font-medium text-slate-400 text-center leading-tight">Priority<br/>Support</span>
+</div>
+</div>
+</div>
+<div class="mb-4">
+<h3 class="text-sm font-bold text-slate-200 mb-4 px-1">Recent Transactions</h3>
+<div class="flex flex-col gap-3">
+<div class="bg-card-dark border border-slate-800 rounded-2xl p-4 flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-xl bg-green-500/10 flex items-center justify-center">
+<span class="material-icons-round text-green-400 text-lg">arrow_downward</span>
+</div>
+<div class="flex flex-col">
+<span class="text-sm font-semibold text-slate-200">Daily Reward</span>
+<span class="text-[10px] text-slate-500">Today, 9:41 AM</span>
+</div>
+</div>
+<span class="text-sm font-bold text-green-400">+500 Coins</span>
+</div>
+<div class="bg-card-dark border border-slate-800 rounded-2xl p-4 flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-xl bg-red-500/10 flex items-center justify-center">
+<span class="material-icons-round text-red-400 text-lg">arrow_upward</span>
+</div>
+<div class="flex flex-col">
+<span class="text-sm font-semibold text-slate-200">Gift Sent to Mateo</span>
+<span class="text-[10px] text-slate-500">Yesterday, 8:20 PM</span>
+</div>
+</div>
+<span class="text-sm font-bold text-slate-300">-200 Coins</span>
+</div>
+<div class="bg-card-dark border border-slate-800 rounded-2xl p-4 flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-xl bg-green-500/10 flex items-center justify-center">
+<span class="material-icons-round text-green-400 text-lg">arrow_downward</span>
+</div>
+<div class="flex flex-col">
+<span class="text-sm font-semibold text-slate-200">Room Activity Bonus</span>
+<span class="text-[10px] text-slate-500">Yesterday, 6:15 PM</span>
+</div>
+</div>
+<span class="text-sm font-bold text-green-400">+50 Diamonds</span>
+</div>
+</div>
+</div>
+</main>
+<div class="absolute bottom-2 left-1/2 -translate-x-1/2 w-32 h-1.5 bg-slate-700/80 rounded-full z-50"></div>
+</div>
+
+</body></html>

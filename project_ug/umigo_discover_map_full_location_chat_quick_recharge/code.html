@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>UmiGo Quick Recharge</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;family=Noto+Sans:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#f91fe7",
+                        "background-light": "#fafafa",
+                        "background-dark": "#17171c",
+                        "glass-dark": "rgba(35, 37, 41, 0.75)",
+                        "glass-border": "rgba(255, 255, 255, 0.08)",
+                    },
+                    fontFamily: {
+                        "display": ["Space Grotesk", "sans-serif"],
+                        "body": ["Noto Sans", "sans-serif"],
+                    },
+                    borderRadius: {"DEFAULT": "0.5rem", "lg": "1rem", "xl": "1.5rem", "2xl": "2rem", "full": "9999px"},
+                    backgroundImage: {
+                        'gradient-radial': 'radial-gradient(var(--tw-gradient-stops))',
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .glass-panel {
+            background: rgba(23, 23, 28, 0.85);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .card-glass {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(10px);
+        }
+
+        .gold-text-gradient {
+            background: linear-gradient(135deg, #FFD600 0%, #FFAB00 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .gold-bg-gradient {
+            background: linear-gradient(135deg, #FFD600 0%, #FFAB00 100%);
+        }
+
+        .glow-popular {
+            box-shadow: 0 0 25px -5px rgba(249, 31, 231, 0.3);
+            border-color: rgba(249, 31, 231, 0.5);
+        }
+
+        /* Custom scrollbar hiding */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-dark text-white font-display overflow-hidden">
+<!-- Main Mobile Container -->
+<div class="relative w-full max-w-md mx-auto h-screen overflow-hidden bg-background-dark flex flex-col">
+<!-- Simulated Background App State (Blurred) -->
+<div class="absolute inset-0 z-0 overflow-hidden pointer-events-none">
+<!-- Simulated feed content to be blurred -->
+<div class="w-full h-full p-4 flex flex-col gap-4 opacity-30 blur-[2px]">
+<div class="w-full h-64 bg-gray-800 rounded-xl relative overflow-hidden">
+<img class="w-full h-full object-cover grayscale opacity-50" data-alt="Energetic crowd at a music event" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCaziti1AvqTTApm0BoelAzGakuqr9Clwq_7EvSMToRZILFWlL1MA2FFVxQD0i32nCDDq4-Omm39nkvAaYDAFtArs13UgnI7tKqgcSD1gmw1LuEUfOZaPO_jLLyojiSFiEhXVe2kjPSNOv0NAqtFEpNmmzdUqwb2WGxzqrqGvz6jjKjQ0Mzv2PT49wN1L7E8s6dJTRaTU6uPAZsyoP8mSU_2nIcvGG_HOcb_Lk93e-p-ocInQ9GsdP01NplpJtzXQIPrInZ3lv4mew"/>
+</div>
+<div class="h-4 w-3/4 bg-gray-800 rounded"></div>
+<div class="h-4 w-1/2 bg-gray-800 rounded"></div>
+<div class="w-full h-48 bg-gray-800 rounded-xl mt-4 relative overflow-hidden">
+<img class="w-full h-full object-cover grayscale opacity-50" data-alt="Neon city lights reflection" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAtV5CBGG2pxMyh3ReUuq4BHJblIlzRYtuI95knxXMfqkjJCu31JVNP8cLqG3d8GkHZbWS4wrykQQ0FM4oKs__bas55k22ZpjJL7OOyetNU2CJIOYrgckmcfs69hsKagycZXdoR-0LEnkqOQLMy8fU_GgJGG7HP4-9wYZZzSm2ndHT61LRIhLysAl6brFXSGIsA7SPi8H4MrySTKZoD_ckeVH5N2sDL5vtM3GeC1-t_8CKOBNGkAEwhXvS88sFqNvcvE7GdLrGNgmI"/>
+</div>
+</div>
+<!-- Dark Overlay -->
+<div class="absolute inset-0 bg-black/60 z-10 backdrop-blur-sm"></div>
+</div>
+<!-- Bottom Sheet Modal -->
+<div class="relative z-20 mt-auto w-full glass-panel rounded-t-[32px] shadow-2xl flex flex-col animate-in slide-in-from-bottom duration-500">
+<!-- Handle & Header -->
+<div class="flex flex-col items-center pt-3 pb-2 px-6">
+<!-- Handle -->
+<div class="h-1.5 w-12 rounded-full bg-white/20 mb-6"></div>
+<div class="w-full flex items-start justify-between">
+<div>
+<h1 class="text-3xl font-bold text-white tracking-tight leading-none mb-2">Need more <span class="gold-text-gradient">Coins?</span></h1>
+<p class="text-gray-400 text-sm font-body leading-relaxed max-w-[260px]">You need 50 more coins to pin your shout to the top.</p>
+</div>
+<button class="flex items-center justify-center w-8 h-8 rounded-full bg-white/5 hover:bg-white/10 transition-colors">
+<span class="material-symbols-outlined text-white/60 text-[20px]">close</span>
+</button>
+</div>
+</div>
+<!-- Content Scroll Area -->
+<div class="flex-1 overflow-y-auto no-scrollbar px-6 py-4 space-y-4">
+<!-- Card 1: Starter -->
+<div class="group relative flex items-center gap-4 p-4 rounded-xl card-glass hover:bg-white/5 transition-all cursor-pointer">
+<div class="flex-shrink-0 relative">
+<div class="w-14 h-14 rounded-full bg-gradient-to-br from-gray-700 to-gray-900 flex items-center justify-center border border-white/10 shadow-lg">
+<span class="material-symbols-outlined text-[#FFD600] text-3xl drop-shadow-md" style="font-variation-settings: 'FILL' 1, 'wght' 600;">monetization_on</span>
+</div>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex justify-between items-center mb-0.5">
+<h3 class="text-white font-bold text-lg">Starter Pack</h3>
+<span class="bg-white/10 text-white px-2 py-0.5 rounded text-xs font-bold tracking-wide">$0.99</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="text-gray-300 font-medium">100 Coins</span>
+</div>
+</div>
+<button class="flex-shrink-0 w-10 h-10 rounded-full bg-white/5 flex items-center justify-center group-hover:bg-primary group-hover:text-white transition-colors">
+<span class="material-symbols-outlined">arrow_forward</span>
+</button>
+</div>
+<!-- Card 2: Popular (Active/Glow) -->
+<div class="relative flex items-center gap-4 p-5 rounded-xl bg-gradient-to-r from-primary/10 to-transparent border border-primary/50 glow-popular cursor-pointer">
+<div class="absolute -top-3 right-4">
+<span class="bg-primary text-white text-[10px] font-bold px-2 py-1 rounded-full shadow-lg tracking-wider uppercase">Most Popular</span>
+</div>
+<div class="flex-shrink-0 relative">
+<div class="w-16 h-16 rounded-full gold-bg-gradient flex items-center justify-center shadow-lg shadow-orange-500/20">
+<span class="material-symbols-outlined text-white text-4xl drop-shadow-sm" style="font-variation-settings: 'FILL' 1;">local_fire_department</span>
+</div>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex justify-between items-center mb-0.5">
+<h3 class="text-white font-bold text-xl">Pro Stash</h3>
+<span class="bg-white text-black px-2.5 py-1 rounded-md text-sm font-bold tracking-tight">$4.99</span>
+</div>
+<div class="flex flex-col gap-0.5">
+<span class="text-white font-bold">500 Coins</span>
+<span class="text-primary text-xs font-bold tracking-wide flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">add_circle</span>
+                                +50 BONUS FREE
+                            </span>
+</div>
+</div>
+<!-- Apple Pay Button (Simulated) -->
+<button class="absolute bottom-4 right-4 h-8 px-3 bg-black rounded-lg flex items-center justify-center border border-white/10 hover:bg-gray-900">
+<span class="text-white text-xs font-bold font-body">Buy</span>
+</button>
+</div>
+<!-- Card 3: Whale -->
+<div class="group relative flex items-center gap-4 p-4 rounded-xl card-glass hover:bg-white/5 transition-all cursor-pointer">
+<div class="flex-shrink-0 relative">
+<div class="w-14 h-14 rounded-full bg-gradient-to-br from-purple-900 to-slate-900 flex items-center justify-center border border-white/10 shadow-lg">
+<span class="material-symbols-outlined text-[#c084fc] text-3xl drop-shadow-md" style="font-variation-settings: 'FILL' 1;">diamond</span>
+</div>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex justify-between items-center mb-0.5">
+<h3 class="text-white font-bold text-lg">Whale Status</h3>
+<span class="bg-white/10 text-white px-2 py-0.5 rounded text-xs font-bold tracking-wide">$19.99</span>
+</div>
+<div class="flex flex-col gap-0.5">
+<span class="text-gray-300 font-medium">2000 Coins</span>
+<span class="text-[#c084fc] text-xs font-bold tracking-wide flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">verified</span>
+                                VIP BADGE
+                            </span>
+</div>
+</div>
+<button class="flex-shrink-0 w-10 h-10 rounded-full bg-white/5 flex items-center justify-center group-hover:bg-[#c084fc] group-hover:text-white transition-colors">
+<span class="material-symbols-outlined">arrow_forward</span>
+</button>
+</div>
+</div>
+<!-- Footer: Free Coins -->
+<div class="p-6 pt-2 pb-8 bg-gradient-to-t from-black/40 to-transparent">
+<button class="w-full group flex items-center justify-center gap-2 py-3 rounded-xl border border-dashed border-white/20 hover:border-primary/50 hover:bg-primary/5 transition-all">
+<div class="w-6 h-6 rounded-full bg-white/10 flex items-center justify-center group-hover:bg-primary group-hover:text-white transition-colors">
+<span class="material-symbols-outlined text-[16px]">play_arrow</span>
+</div>
+<span class="text-sm text-gray-400 group-hover:text-white transition-colors">Short on cash? <span class="text-primary underline decoration-primary/50 underline-offset-2">Watch an Ad for 5 coins</span></span>
+</button>
+</div>
+</div>
+</div>
+</body></html>

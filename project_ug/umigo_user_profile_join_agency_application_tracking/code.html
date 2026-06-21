@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>UmiGo - My Applications</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Noto+Sans:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#af25f4",
+                        "background-light": "#f7f5f8",
+                        "background-dark": "#1c1022",
+                        "card-dark": "#2a1f31", 
+                    },
+                    fontFamily: {
+                        "display": ["Plus Jakarta Sans", "sans-serif"],
+                        "body": ["Noto Sans", "sans-serif"],
+                    },
+                    borderRadius: {"DEFAULT": "1rem", "lg": "2rem", "xl": "3rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        .glow-yellow {
+            box-shadow: 0 0 20px -5px rgba(234, 179, 8, 0.3);
+            border: 1px solid rgba(234, 179, 8, 0.3);
+        }
+        .glow-orange {
+            box-shadow: 0 0 25px -5px rgba(249, 115, 22, 0.4);
+            border: 1px solid rgba(249, 115, 22, 0.4);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark min-h-screen font-display antialiased selection:bg-primary selection:text-white overflow-x-hidden">
+<div class="relative mx-auto flex h-full min-h-screen w-full max-w-md flex-col overflow-hidden pb-10">
+<!-- Header -->
+<header class="flex items-center justify-between p-6 pt-8 pb-4">
+<button class="flex h-10 w-10 items-center justify-center rounded-full bg-white/5 text-white transition-colors hover:bg-white/10 active:scale-95">
+<span class="material-symbols-outlined text-[24px]">arrow_back</span>
+</button>
+<h1 class="text-xl font-bold text-white tracking-tight">My Applications</h1>
+<button class="flex h-10 w-10 items-center justify-center rounded-full bg-white/5 text-white transition-colors hover:bg-white/10 active:scale-95">
+<span class="material-symbols-outlined text-[24px]">support_agent</span>
+</button>
+</header>
+<!-- Stats Overview -->
+<div class="px-6 mb-8">
+<div class="flex w-full items-center justify-between rounded-[24px] bg-card-dark p-1 shadow-lg ring-1 ring-white/5">
+<div class="flex flex-1 flex-col items-center justify-center py-4 border-r border-white/5">
+<span class="text-xs font-medium uppercase tracking-wider text-gray-400">Total Submissions</span>
+<span class="mt-1 text-2xl font-bold leading-none text-white">3</span>
+</div>
+<div class="flex flex-1 flex-col items-center justify-center py-4">
+<span class="text-xs font-medium uppercase tracking-wider text-primary">Active</span>
+<span class="mt-1 text-2xl font-bold leading-none text-primary">2</span>
+</div>
+</div>
+</div>
+<!-- Applications List -->
+<div class="flex flex-col gap-6 px-6">
+<!-- Card 1: Nova Talent (Under Review) -->
+<div class="group relative flex flex-col gap-4 overflow-hidden rounded-[24px] bg-card-dark p-5 transition-all glow-yellow">
+<div class="flex items-start justify-between">
+<div class="flex flex-col gap-1">
+<div class="flex items-center gap-2">
+<span class="relative flex h-2.5 w-2.5">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-yellow-400 opacity-75"></span>
+<span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-yellow-500"></span>
+</span>
+<span class="text-xs font-bold uppercase tracking-wide text-yellow-500">Under Review</span>
+</div>
+<h3 class="text-xl font-bold text-white leading-tight mt-1">Nova Talent LATAM</h3>
+<p class="text-sm font-medium text-gray-400">Submitted: 2 hours ago</p>
+</div>
+<div class="h-12 w-12 rounded-full bg-white/10 p-2 flex items-center justify-center">
+<div class="w-full h-full bg-cover bg-center rounded-full" data-alt="Nova Talent logo placeholder" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDfrImjPQOTfmnkWTZOal_iiB8OkYyQo4fkU9HmGSG9Ruk_hL_yPfynI84UrG6XHcNB-nG8tDOpn-LVJ2WUvIQ7DDL2U00jLj0pNLq1HiD4cgOGPlvB8ruXCDN4DliVZvADHvweeuold-gkVN8DLNFt85WEdPcNtBxN2FNfUX-J5VSuamgZn4dZ7FpugcWaj8_2_WdN1Hrdkwf2eFsmY023mKoNUhpBUitJPXLlD_L81mrB5dM3ncsjGIK_fGZGjnAEDtqD93iID4o');"></div>
+</div>
+</div>
+<div class="w-full h-[120px] rounded-2xl bg-cover bg-center relative overflow-hidden" data-alt="Modern office interior representing a talent agency" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCfF-ABlZGrD065oeWwDZz3IeATKXAD6_MsZpyfJkbxibqdtoMKuvVeFrIjC3AYYCleavgGM6uN2JBGaCYit5X74D5WXesOnnQMooOu0wixDeiVnlJf4RSSYOGEfu3-vFzy9i48Aa4fTQXcAYRnX1b_2IqI8LwCBsusM-5VUOzK732QVcVM4TtTlWogaz2cxu2hwZ6F3zHDNLzVo0raWrZGoga0IEa0Bf0xIKvCIfJnk1WLzU2aFs5USP2PVwmUl_ZyGd8UFDwS7ps');">
+<div class="absolute inset-0 bg-gradient-to-t from-[#2a1f31] to-transparent"></div>
+</div>
+<button class="mt-1 flex w-full items-center justify-center rounded-full bg-white/10 py-3.5 text-sm font-bold text-white transition-all hover:bg-white/20 active:scale-[0.98]">
+                    View Details
+                </button>
+</div>
+<!-- Card 2: Elite Voices (Interview Scheduled) -->
+<div class="group relative flex flex-col gap-4 overflow-hidden rounded-[24px] bg-card-dark p-5 transition-all glow-orange">
+<div class="flex items-start justify-between">
+<div class="flex flex-col gap-1">
+<div class="flex items-center gap-2">
+<span class="relative flex h-2.5 w-2.5">
+<span class="absolute inline-flex h-full w-full rounded-full bg-orange-500 opacity-75 animate-pulse"></span>
+<span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-orange-500"></span>
+</span>
+<span class="text-xs font-bold uppercase tracking-wide text-orange-500">Interview Scheduled</span>
+</div>
+<h3 class="text-xl font-bold text-white leading-tight mt-1">Elite Voices CDMX</h3>
+<p class="text-sm font-medium text-white/90">Tomorrow, 15:00</p>
+</div>
+<div class="h-12 w-12 rounded-full bg-white/10 p-2 flex items-center justify-center">
+<div class="w-full h-full bg-cover bg-center rounded-full" data-alt="Elite Voices logo placeholder" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAYuid99KCmiFrHaZ9_YSrHMyOI9KbO8Juixp7iJ_9VkQZrM-ri4lQHAQIN2FSZmKFusJpzk4H955D9gfZVpwdoULxGoO1G6OaAjvAFzxeUwTa96zz7SH_7hVOKd1r3SowtJvvDbM5GAV9c5ASxcMwtAGD9FpgXOkDlA9aFfXcbp-Hhj9PYcXM1OD2myhqray7EJ4mnD6s0v2tjLvBfCwT2at18_MfpFnH4QKETyzfAwt0Txnqosb5t5QZbrJfHw1jjFqf8340LHTE');"></div>
+</div>
+</div>
+<div class="w-full h-[120px] rounded-2xl bg-cover bg-center relative overflow-hidden group-hover:saturate-150 transition-all duration-500" data-alt="Professional microphone in a recording studio with moody lighting" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDx8G1bpEgaZ4CHMBHFx-MCzWbjT_oagBYjcnI-tRMa6M7KfIcnd3Qb42PlvELLC5_7mOc2qOLK7l46fgthw-9kLGIQUrp0hXc3ISoiKpeurcbdJHXmNCLjsq4VDAv7v6BNoPla5hwGA15QXW2781yE_vJUMsos4SSZSkeT2koOYnSxSSKwwUBliUVvxMlnHbgEDJXKdBb87cvDWppVG84lUsj7SaKmzel1c44fXQPEvHYK0F_ALxVhKbhyqfpFQDHE7TdPGU2Jreg');">
+<div class="absolute inset-0 bg-black/20 group-hover:bg-transparent transition-colors"></div>
+</div>
+<button class="mt-1 flex w-full items-center justify-center gap-2 rounded-full bg-primary py-3.5 text-sm font-bold text-white shadow-[0_0_15px_rgba(175,37,244,0.4)] transition-all hover:bg-primary/90 hover:shadow-[0_0_25px_rgba(175,37,244,0.6)] active:scale-[0.98]">
+<span class="material-symbols-outlined text-[20px]">mic</span>
+                    Join Interview
+                </button>
+</div>
+<!-- Card 3: Star Streamers (Completed) -->
+<div class="relative flex items-center justify-between gap-4 overflow-hidden rounded-[24px] bg-card-dark p-4 shadow-md ring-1 ring-white/5">
+<div class="flex flex-1 flex-col justify-center pl-2">
+<div class="mb-2 flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[18px] text-green-500 font-bold">check_circle</span>
+<span class="text-xs font-bold uppercase tracking-wide text-green-500">Completed</span>
+</div>
+<h3 class="text-lg font-bold text-white leading-tight">Star Streamers</h3>
+<p class="mt-1 text-sm font-normal text-gray-400">Role: Associate Host</p>
+</div>
+<div class="h-24 w-24 shrink-0 overflow-hidden rounded-[18px] bg-cover bg-center" data-alt="Bright neon star lights representing a streaming brand" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDBg8M0-znJW93_1de3PDbyU7hqldRMS53wCiYEA2SWlQJK2X7Q5EnPq7Xg3MZ4iM8z7msiziHrmOw4_jrQZT5Zufrd8AJAuA7qAnpPTcQNrT_PglsaA6MTk93ji2QTbuMHWeVrlKwiySDeQWUIg8y1h1dmm0ggltYV_Lz3RVObTlEvlfWU2CfOIhY7FVBh_fKpLpTcexPEjrUnna0eA6vEQaYiPp9A-dD_8vp_9x4COMkB_b6PLmw8if8s9Eq-h2Ksim8se6wV_nE');"></div>
+</div>
+</div>
+<!-- Empty State Spacer (Hidden as content exists) -->
+<div class="h-10"></div>
+</div>
+</body></html>

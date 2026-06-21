@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>UmiGo Discover Social Hub</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Material+Icons+Round&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#8B5CF6",
+                        secondary: "#F97316",
+                        "background-light": "#F9FAFB",
+                        "background-dark": "#0F172A",
+                        "card-dark": "#1E293B",
+                        "card-surface": "#2D3748",
+                    },
+                    fontFamily: {
+                        display: ["Plus Jakarta Sans", "sans-serif"],
+                    },
+                    borderRadius: {
+                        DEFAULT: "20px",
+                    },
+                    backgroundImage: {
+                        'brand-gradient': 'linear-gradient(135deg, #8B5CF6 0%, #F97316 100%)',
+                        'voice-gradient': 'linear-gradient(135deg, #4f46e5 0%, #818cf8 100%)',
+                        'party-gradient': 'linear-gradient(135deg, #db2777 0%, #f472b6 100%)',
+                        'game-gradient': 'linear-gradient(135deg, #2563eb 0%, #60a5fa 100%)',
+                        'chat-gradient': 'linear-gradient(135deg, #7c3aed 0%, #a78bfa 100%)',
+                    }
+                },
+            },
+        };
+    </script>
+<style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+            min-height: max(884px, 100dvh);
+        }
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        .audio-wave {
+            display: flex;
+            align-items: flex-end;
+            gap: 2px;
+            height: 12px;
+        }
+        .audio-wave span {
+            width: 2px;
+            background: white;
+            border-radius: 10px;
+            animation: wave 1s ease-in-out infinite;
+        }
+        @keyframes wave {
+            0%, 100% { height: 3px; }
+            50% { height: 12px; }
+        }
+        .audio-wave span:nth-child(2) { animation-delay: 0.1s; }
+        .audio-wave span:nth-child(3) { animation-delay: 0.2s; }
+        .audio-wave span:nth-child(4) { animation-delay: 0.3s; }.tag-pill {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 4px;
+            padding: 2px 6px;
+            font-size: 10px;
+            color: #CBD5E1;
+        }
+        .level-badge {
+            background: linear-gradient(90deg, #FCD34D 0%, #F59E0B 100%);
+            border-radius: 10px;
+            padding: 1px 6px;
+            font-size: 9px;
+            font-weight: 800;
+            color: #78350F;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-white min-h-screen flex flex-col pb-24">
+<header class="sticky top-0 z-50 px-5 pt-12 pb-2 bg-background-light/95 dark:bg-background-dark/95 backdrop-blur-md">
+<div class="flex items-center justify-between">
+<div class="flex items-center space-x-2">
+<span class="font-bold text-lg">UmiGo</span>
+<div class="flex items-center bg-slate-100 dark:bg-slate-800 px-3 py-1 rounded-full cursor-pointer transition active:scale-95">
+<span class="material-icons-round text-primary text-sm mr-1">location_on</span>
+<span class="font-bold text-xs">CDMX</span>
+<span class="material-icons-round text-slate-400 text-xs">expand_more</span>
+</div>
+</div>
+<div class="flex items-center space-x-2 text-xs font-medium text-emerald-400 bg-emerald-400/10 px-3 py-1.5 rounded-full">
+<span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+<span>2,134 online</span>
+</div>
+</div>
+</header>
+<main class="flex-1 px-4 pt-4 space-y-6 overflow-y-auto">
+<div class="grid grid-cols-2 gap-3">
+<div class="bg-voice-gradient p-4 rounded-[24px] relative overflow-hidden h-32 flex flex-col justify-between group active:scale-95 transition-transform">
+<div class="absolute right-0 top-0 w-24 h-24 bg-white/10 rounded-full -mr-8 -mt-8 blur-2xl"></div>
+<div>
+<h3 class="font-bold text-white text-lg leading-tight">Voice Match</h3>
+<p class="text-indigo-100 text-xs opacity-80 mt-1">Start matching</p>
+</div>
+<div class="flex justify-between items-end">
+<button class="bg-white/20 backdrop-blur-sm px-3 py-1.5 rounded-full text-xs font-bold text-white flex items-center">
+                        Start <span class="material-icons-round text-xs ml-1">play_arrow</span>
+</button>
+<span class="material-symbols-outlined text-white/40 text-4xl">mic</span>
+</div>
+</div>
+<div class="bg-party-gradient p-4 rounded-[24px] relative overflow-hidden h-32 flex flex-col justify-between group active:scale-95 transition-transform">
+<div class="absolute right-0 top-0 w-24 h-24 bg-white/10 rounded-full -mr-8 -mt-8 blur-2xl"></div>
+<div>
+<h3 class="font-bold text-white text-lg leading-tight">Party Room</h3>
+<p class="text-pink-100 text-xs opacity-80 mt-1">Multi-chat</p>
+</div>
+<div class="flex justify-between items-end">
+<button class="bg-white/20 backdrop-blur-sm px-3 py-1.5 rounded-full text-xs font-bold text-white flex items-center">
+                        Join
+                    </button>
+<span class="material-symbols-outlined text-white/40 text-4xl">celebration</span>
+</div>
+</div>
+<div class="bg-game-gradient p-4 rounded-[24px] relative overflow-hidden h-32 flex flex-col justify-between group active:scale-95 transition-transform">
+<div class="absolute right-0 top-0 w-24 h-24 bg-white/10 rounded-full -mr-8 -mt-8 blur-2xl"></div>
+<div>
+<h3 class="font-bold text-white text-lg leading-tight">Game Match</h3>
+<p class="text-blue-100 text-xs opacity-80 mt-1">Play together</p>
+</div>
+<div class="flex justify-between items-end">
+<button class="bg-white/20 backdrop-blur-sm px-3 py-1.5 rounded-full text-xs font-bold text-white flex items-center">
+                        Play Now
+                    </button>
+<span class="material-symbols-outlined text-white/40 text-4xl">sports_esports</span>
+</div>
+</div>
+<div class="bg-chat-gradient p-4 rounded-[24px] relative overflow-hidden h-32 flex flex-col justify-between group active:scale-95 transition-transform">
+<div class="absolute right-0 top-0 w-24 h-24 bg-white/10 rounded-full -mr-8 -mt-8 blur-2xl"></div>
+<div>
+<h3 class="font-bold text-white text-lg leading-tight">Quick Chat</h3>
+<p class="text-purple-100 text-xs opacity-80 mt-1">Make friends</p>
+</div>
+<div class="flex justify-between items-end">
+<button class="bg-white/20 backdrop-blur-sm px-3 py-1.5 rounded-full text-xs font-bold text-white flex items-center">
+                        Say Hi
+                    </button>
+<span class="material-symbols-outlined text-white/40 text-4xl">waving_hand</span>
+</div>
+</div>
+</div>
+<div>
+<div class="flex items-center justify-between mb-3 px-1">
+<h4 class="font-bold text-base text-slate-200">Social Games</h4>
+<span class="text-primary text-xs font-bold">More</span>
+</div>
+<div class="flex space-x-3 overflow-x-auto hide-scrollbar pb-2">
+<div class="flex-shrink-0 w-28 bg-card-dark rounded-[20px] p-3 flex flex-col items-center border border-slate-700/50">
+<div class="w-12 h-12 rounded-xl bg-gradient-to-br from-yellow-400 to-orange-500 mb-2 flex items-center justify-center text-2xl shadow-lg shadow-orange-500/20">🎲</div>
+<span class="font-bold text-sm text-white mb-1">Parchís</span>
+<div class="flex items-center text-[10px] text-slate-400">
+<span class="material-icons-round text-[10px] mr-1">mic</span>
+                        1.2k playing
+                    </div>
+</div>
+<div class="flex-shrink-0 w-28 bg-card-dark rounded-[20px] p-3 flex flex-col items-center border border-slate-700/50">
+<div class="w-12 h-12 rounded-xl bg-gradient-to-br from-slate-700 to-slate-900 mb-2 flex items-center justify-center text-2xl shadow-lg shadow-slate-900/40">🐺</div>
+<span class="font-bold text-sm text-white mb-1">Werewolf</span>
+<div class="flex items-center text-[10px] text-slate-400">
+<span class="material-icons-round text-[10px] mr-1">mic</span>
+                        856 playing
+                    </div>
+</div>
+<div class="flex-shrink-0 w-28 bg-card-dark rounded-[20px] p-3 flex flex-col items-center border border-slate-700/50">
+<div class="w-12 h-12 rounded-xl bg-gradient-to-br from-purple-500 to-indigo-600 mb-2 flex items-center justify-center text-2xl shadow-lg shadow-indigo-500/20">🕵️</div>
+<span class="font-bold text-sm text-white mb-1">Spy</span>
+<div class="flex items-center text-[10px] text-slate-400">
+<span class="material-icons-round text-[10px] mr-1">mic</span>
+                        2.1k playing
+                    </div>
+</div>
+</div>
+</div>
+<div>
+<div class="flex space-x-6 border-b border-slate-800 mb-4 px-1">
+<button class="pb-2 border-b-2 border-primary text-white font-bold text-base">Recommend</button>
+<button class="pb-2 border-b-2 border-transparent text-slate-500 font-bold text-base">New</button>
+</div>
+<div class="space-y-3 pb-8">
+<div class="bg-card-dark rounded-[24px] p-3 flex items-center border border-slate-700/50">
+<div class="relative flex-shrink-0 mr-3">
+<img alt="User" class="w-14 h-14 rounded-full object-cover border-2 border-primary" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDbFKl9UxN1vloJbvEyy9ziDNAutm0nlpiizV7Cbasuo_w98Zi93S3Gclfm60gl5Btf8lecz6SZDnLmbouDPckkhpuo_n6qw1-jm2EvjxnbNfm_Y3RIaotorYiDww7ZhjRt74tBuJAnznpwfD50oGi5l285zw1psLa5h6yJP7nfI_C2Lz6KLZp6ZE0XjgVTwoIBunlXNSU4Rud3f7oFqr17EiuK0Gk9e1_XfH3r71flNvNu3Tfsn-sHhyv-j8Ko7ahGTXhlpY9LhlY"/>
+<div class="absolute -bottom-1 left-1/2 -translate-x-1/2 bg-primary/90 backdrop-blur text-[8px] font-bold text-white px-2 py-0.5 rounded-full flex items-center whitespace-nowrap">
+<div class="audio-wave !h-2 !gap-[1px] mr-1">
+<span class="!w-[1.5px]"></span><span class="!w-[1.5px]"></span><span class="!w-[1.5px]"></span>
+</div>
+                            Talking
+                        </div>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex items-center mb-1">
+<h3 class="font-bold text-white truncate mr-2">Sofía_Mx</h3>
+<span class="level-badge mr-1">Lv.12</span>
+</div>
+<div class="flex items-center text-xs text-slate-400 mb-2 space-x-2">
+<span class="bg-pink-500/20 text-pink-400 px-1.5 py-0.5 rounded text-[10px] font-bold">♀ 21</span>
+<span>🇲🇽 MX</span>
+</div>
+<div class="flex space-x-1">
+<span class="tag-pill">Music</span>
+<span class="tag-pill">Chill</span>
+</div>
+</div>
+<button class="ml-2 bg-primary text-white px-4 py-2 rounded-full text-xs font-bold shadow-lg shadow-primary/30 active:scale-95 transition flex items-center">
+<span class="material-icons-round text-sm mr-1">graphic_eq</span>
+                        Join
+                    </button>
+</div>
+<div class="bg-card-dark rounded-[24px] p-3 flex items-center border border-slate-700/50">
+<div class="relative flex-shrink-0 mr-3">
+<img alt="User" class="w-14 h-14 rounded-full object-cover border-2 border-slate-600" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDVbwavtIEKH9CJbnhfwt1H1sJ91eWSUDZhXIKb7fBc4mI8OmqCC9ZF_em4juxmJjGHFADfvo0pR9SHVS4HorPCpjfefmBx9s9ceUTVax1MCM-kwZtM4v8QYXvtJs5F73Tejm3Qz-uROnRLyDZby7pq6b63KEjcLuSUSfIiw0QkKTi5DuCfOUxKCmsE787tD8Ym6_fqAp_ifGbcqlqRyFRhzItsv_AwSw_042EejT8QUWTRDMXRrzsZR_I7JuuFGe4qRgkts43M1K8"/>
+<div class="absolute bottom-0 right-0 w-3.5 h-3.5 bg-green-500 border-2 border-card-dark rounded-full"></div>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex items-center mb-1">
+<h3 class="font-bold text-white truncate mr-2">Diego Gamer</h3>
+<span class="level-badge mr-1">Lv.8</span>
+</div>
+<div class="flex items-center text-xs text-slate-400 mb-2 space-x-2">
+<span class="bg-blue-500/20 text-blue-400 px-1.5 py-0.5 rounded text-[10px] font-bold">♂ 23</span>
+<span>🇦🇷 AR</span>
+</div>
+<div class="flex space-x-1">
+<span class="tag-pill">Gaming</span>
+<span class="tag-pill">Anime</span>
+</div>
+</div>
+<button class="ml-2 bg-slate-700 text-white px-4 py-2 rounded-full text-xs font-bold hover:bg-slate-600 active:scale-95 transition flex items-center">
+<span class="material-icons-round text-sm mr-1">favorite</span>
+                        Hi
+                    </button>
+</div>
+<div class="bg-card-dark rounded-[24px] p-3 flex items-center border border-slate-700/50">
+<div class="relative flex-shrink-0 mr-3">
+<img alt="User" class="w-14 h-14 rounded-full object-cover border-2 border-primary" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAgZxPIJNDXLCs8c2ipDKs-rHeuh57iGkF9rEIe22CnZDRYXcA_2L3vmh5GZCyVRIAn9TiTbrwVt6UIYAZiSrxTavPHHoooMQHhkKmqwUogCDnvbQeY5_qJ_1IVFJXkuRT9eOJXdp65rh9UHIy9Ik9Hb50ZBybA3nLyZUXFXMCcpXBISdRE37rc8RMJGeQo-dV_tgMEPzxTRk99BNT7bKXMRpGCSjsS0WDeHIzW6UxcKnr9J_H0ZJFTKVnmyEYrpvLGTKipflzTdbk"/>
+<div class="absolute -bottom-1 left-1/2 -translate-x-1/2 bg-primary/90 backdrop-blur text-[8px] font-bold text-white px-2 py-0.5 rounded-full flex items-center whitespace-nowrap">
+<div class="audio-wave !h-2 !gap-[1px] mr-1">
+<span class="!w-[1.5px]"></span><span class="!w-[1.5px]"></span><span class="!w-[1.5px]"></span>
+</div>
+                            Singing
+                        </div>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex items-center mb-1">
+<h3 class="font-bold text-white truncate mr-2">Valentina</h3>
+<span class="level-badge mr-1">Lv.24</span>
+</div>
+<div class="flex items-center text-xs text-slate-400 mb-2 space-x-2">
+<span class="bg-pink-500/20 text-pink-400 px-1.5 py-0.5 rounded text-[10px] font-bold">♀ 19</span>
+<span>🇨🇴 CO</span>
+</div>
+<div class="flex space-x-1">
+<span class="tag-pill">Karaoke</span>
+<span class="tag-pill">Talk</span>
+</div>
+</div>
+<button class="ml-2 bg-primary text-white px-4 py-2 rounded-full text-xs font-bold shadow-lg shadow-primary/30 active:scale-95 transition flex items-center">
+<span class="material-icons-round text-sm mr-1">graphic_eq</span>
+                        Join
+                    </button>
+</div>
+</div>
+</div>
+</main>
+<nav class="fixed bottom-0 left-0 right-0 bg-white/90 dark:bg-card-dark/95 backdrop-blur-xl border-t border-slate-200 dark:border-slate-800 px-6 pt-3 pb-8 flex justify-between items-center z-50">
+<div class="flex flex-col items-center space-y-1 text-primary">
+<span class="material-icons-round">explore</span>
+<span class="text-[10px] font-bold">Discover</span>
+</div>
+<div class="flex flex-col items-center space-y-1 text-slate-400 dark:text-slate-500 hover:text-slate-300 transition">
+<span class="material-icons-round">dynamic_feed</span>
+<span class="text-[10px] font-bold">Moment</span>
+</div>
+<div class="flex flex-col items-center space-y-1 text-slate-400 dark:text-slate-500 hover:text-slate-300 transition">
+<span class="material-icons-round">graphic_eq</span>
+<span class="text-[10px] font-bold">Live</span>
+</div>
+<div class="flex flex-col items-center space-y-1 text-slate-400 dark:text-slate-500 hover:text-slate-300 transition">
+<div class="relative">
+<span class="material-icons-round">chat_bubble_outline</span>
+<span class="absolute -top-1 -right-1 w-2.5 h-2.5 bg-red-500 rounded-full border-2 border-card-dark"></span>
+</div>
+<span class="text-[10px] font-bold">Message</span>
+</div>
+<div class="flex flex-col items-center space-y-1 text-slate-400 dark:text-slate-500 hover:text-slate-300 transition">
+<span class="material-icons-round">person_outline</span>
+<span class="text-[10px] font-bold">Me</span>
+</div>
+</nav>
+<div class="fixed bottom-24 left-4 right-4 bg-slate-900/90 dark:bg-slate-800/95 backdrop-blur-lg rounded-2xl p-3 flex items-center justify-between shadow-2xl border border-white/10 z-40">
+<div class="flex items-center">
+<div class="relative">
+<img alt="Active Speaker" class="w-10 h-10 rounded-xl object-cover ring-2 ring-primary" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB1xRlY4rZb0igK0207F1llaUaxEPQ7oTMUg7cN3RmD7myDRoZWUGRipM_WyaqDl9NB-2QwhM15VjvibRf3dISTDOefflGBGOioiCTCWSNvVeqfUO579YyhlVG7MfIVbLo4yubWAn45DEHOdexGE6j9joeZZ8Q_jAgXl4cgIffSbEXsdSq_PEvvSh4MvOwdhbruNvxsx_cPR9rNKw_MuShbyVQc6IDjArZv3Co2EbgsSIA0_Wh2JLSvFR2uPEeBeubefMjaoX0HlRI"/>
+<div class="absolute -bottom-1 -right-1 bg-primary rounded-full p-0.5">
+<div class="audio-wave !h-3">
+<span class="!w-[2px]"></span><span class="!w-[2px]"></span><span class="!w-[2px]"></span>
+</div>
+</div>
+</div>
+<div class="ml-3">
+<p class="text-white text-xs font-bold leading-none mb-1">Roma Norte Gossip</p>
+<p class="text-slate-400 text-[10px]">Listening now...</p>
+</div>
+</div>
+<div class="flex items-center space-x-4 pr-2">
+<button class="text-white/60 hover:text-white transition">
+<span class="material-icons-round">close</span>
+</button>
+<button class="bg-red-500 text-white px-3 py-1.5 rounded-lg text-[10px] font-bold uppercase tracking-wider">
+                Leave
+            </button>
+</div>
+</div>
+
+</body></html>

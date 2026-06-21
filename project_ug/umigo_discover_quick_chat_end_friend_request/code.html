@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>UmiGo - Quick Chat End</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Spline+Sans:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Theme Configuration -->
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#ff00ff",
+                        "accent-orange": "#FF6B00",
+                        "background-light": "#f2f2f2",
+                        "background-dark": "#1A161E", // Overridden to match specific charcoal requirement
+                        "surface-dark": "#282030",
+                        "vibing-yellow": "#FFD93D"
+                    },
+                    fontFamily: {
+                        "display": ["Spline Sans", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.5rem", 
+                        "lg": "1rem", 
+                        "xl": "1.5rem", // 24px
+                        "full": "9999px"
+                    },
+                    boxShadow: {
+                        "glow": "0 0 40px -10px rgba(255, 0, 255, 0.3)",
+                        "button-glow": "0 10px 25px -5px rgba(255, 0, 255, 0.4)",
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        /* Custom utilities for things tailwind config doesn't cover perfectly without arbitrary values */
+        .glass-panel {
+            background: rgba(40, 32, 48, 0.6);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        .text-gradient {
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-image: linear-gradient(to right, #ff00ff, #FF6B00);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display text-white selection:bg-primary selection:text-white antialiased overflow-x-hidden">
+<!-- Main Container -->
+<div class="relative flex h-full min-h-screen w-full flex-col items-center justify-between pb-8 pt-12 px-6">
+<!-- Background Ambient Glow -->
+<div class="absolute top-[10%] left-1/2 -translate-x-1/2 w-[150%] aspect-square rounded-full bg-[radial-gradient(circle,_rgba(255,107,0,0.15)_0%,_rgba(255,0,255,0.1)_40%,_transparent_70%)] pointer-events-none z-0"></div>
+<!-- Header -->
+<header class="relative z-10 w-full text-center">
+<h1 class="text-white text-[32px] font-bold leading-tight tracking-tight drop-shadow-sm">Nice talk!</h1>
+</header>
+<!-- Main Content Area -->
+<main class="relative z-10 flex w-full max-w-md flex-col items-center gap-8 flex-1 justify-center py-6">
+<!-- Avatar & Status Section -->
+<div class="flex flex-col items-center gap-5">
+<!-- Avatar Container -->
+<div class="relative group">
+<!-- Outer Glow Ring -->
+<div class="absolute inset-0 -m-1 rounded-full bg-gradient-to-tr from-primary to-accent-orange opacity-60 blur-md group-hover:opacity-80 transition-opacity duration-500"></div>
+<!-- Avatar Image -->
+<div class="relative h-32 w-32 overflow-hidden rounded-full border-4 border-background-dark bg-surface-dark shadow-2xl">
+<img alt="Portrait of a smiling young woman with neon lighting" class="h-full w-full object-cover" data-alt="Portrait of a smiling young woman with neon lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCWrugRJqWVNPNWwu92KUzOsWyceyAJpmnHe5DJOOAVZSBYZW4nNJhGYZXGAbqHS85GfuSQg3A4S-FW6pPvGn35kdDnOlF7IKu0OCXaARQuPPQHBSPp_EmJXzEEjoLa_7M_v_VfkZNYqD5YUASNScXmFJAJ-O5nDF-6w8SHnFcW-OzcizObjCIeIYgtTacS2aAORaoNIfcEbyLLonfcrnZ0Z18YRzQmgFK_GWE5ZrCcS8kec0pEAI4vSFhcOx3qUhCXUIVDPlAbk9s"/>
+</div>
+<!-- Status Badge -->
+<div class="absolute -bottom-3 left-1/2 -translate-x-1/2 flex items-center gap-1.5 rounded-full bg-surface-dark px-3 py-1.5 shadow-lg border border-white/5">
+<span class="relative flex h-2.5 w-2.5">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-vibing-yellow opacity-75"></span>
+<span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-vibing-yellow"></span>
+</span>
+<span class="text-xs font-semibold text-vibing-yellow uppercase tracking-wide">Vibing</span>
+</div>
+</div>
+<!-- Partner Name -->
+<h2 class="text-2xl font-bold text-white tracking-wide">Valentina</h2>
+</div>
+<!-- Primary Actions -->
+<div class="flex w-full flex-col gap-3">
+<button class="relative w-full overflow-hidden rounded-xl bg-gradient-to-r from-primary to-accent-orange py-4 px-6 text-white shadow-button-glow transition-transform active:scale-[0.98]">
+<!-- Subtle Pulse Ring Overlay -->
+<span class="absolute inset-0 rounded-xl bg-white opacity-0 transition-opacity hover:opacity-10"></span>
+<div class="flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-[20px] font-variation-settings-'FILL'1">person_add</span>
+<span class="text-base font-bold tracking-wide">Add as Friend</span>
+</div>
+</button>
+<button class="w-full rounded-xl border border-white/10 bg-white/5 py-3 px-6 text-sm font-semibold text-white/80 transition-colors hover:bg-white/10 hover:text-white active:bg-white/10">
+<span class="flex items-center justify-center gap-2">
+<span>Follow</span>
+</span>
+</button>
+</div>
+<!-- Call Summary Card -->
+<div class="glass-panel w-full rounded-xl p-5 flex flex-col gap-4">
+<div class="flex items-center justify-between border-b border-white/10 pb-3">
+<span class="text-sm font-medium text-white/60">Session Summary</span>
+<div class="flex items-center gap-1.5 text-primary">
+<span class="material-symbols-outlined text-[16px]">chat_bubble</span>
+<span class="text-sm font-bold">12 msgs</span>
+</div>
+</div>
+<div class="flex flex-col gap-2">
+<span class="text-xs font-medium text-white/40 uppercase tracking-wider">Shared Interests</span>
+<div class="flex flex-wrap gap-2">
+<span class="inline-flex items-center rounded-lg bg-primary/10 px-3 py-1.5 text-xs font-semibold text-primary border border-primary/20">
+<span class="material-symbols-outlined mr-1 text-[14px]">music_note</span> Music
+                        </span>
+<span class="inline-flex items-center rounded-lg bg-accent-orange/10 px-3 py-1.5 text-xs font-semibold text-accent-orange border border-accent-orange/20">
+<span class="material-symbols-outlined mr-1 text-[14px]">sports_esports</span> Gaming
+                        </span>
+</div>
+</div>
+</div>
+<!-- Greeting Section -->
+<div class="flex w-full flex-col items-center gap-3">
+<span class="text-sm font-medium text-white/50">Send a greet before you go</span>
+<div class="flex w-full items-center justify-center gap-6">
+<button class="group relative flex h-14 w-14 items-center justify-center rounded-full bg-surface-dark shadow-lg transition-transform hover:-translate-y-1 hover:shadow-primary/20 active:scale-90 border border-white/5">
+<span class="text-2xl grayscale group-hover:grayscale-0 transition-all duration-300 transform group-hover:scale-110">👋</span>
+<span class="absolute -bottom-8 opacity-0 group-hover:opacity-100 transition-opacity text-xs text-white/60 font-medium">Wave</span>
+</button>
+<button class="group relative flex h-14 w-14 items-center justify-center rounded-full bg-surface-dark shadow-lg transition-transform hover:-translate-y-1 hover:shadow-primary/20 active:scale-90 border border-white/5">
+<span class="text-2xl grayscale group-hover:grayscale-0 transition-all duration-300 transform group-hover:scale-110">❤️</span>
+<span class="absolute -bottom-8 opacity-0 group-hover:opacity-100 transition-opacity text-xs text-white/60 font-medium">Like</span>
+</button>
+<button class="group relative flex h-14 w-14 items-center justify-center rounded-full bg-surface-dark shadow-lg transition-transform hover:-translate-y-1 hover:shadow-primary/20 active:scale-90 border border-white/5">
+<span class="text-2xl grayscale group-hover:grayscale-0 transition-all duration-300 transform group-hover:scale-110">🔥</span>
+<span class="absolute -bottom-8 opacity-0 group-hover:opacity-100 transition-opacity text-xs text-white/60 font-medium">Fire</span>
+</button>
+</div>
+</div>
+</main>
+<!-- Footer Action -->
+<footer class="relative z-10 mt-4">
+<button class="group flex items-center gap-2 text-sm font-medium text-white/50 transition-colors hover:text-white">
+<span class="material-symbols-outlined text-[18px] transition-transform group-hover:-translate-x-1">arrow_back</span>
+<span>Back to Discover</span>
+</button>
+</footer>
+</div>
+</body></html>

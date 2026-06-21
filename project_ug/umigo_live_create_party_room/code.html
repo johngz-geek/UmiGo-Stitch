@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>UmiGo Create Party Room</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#9947e6",
+                        "background-light": "#fafafa",
+                        "background-dark": "#1a1a1a",
+                        "surface-dark": "#2C2C2C",
+                        "accent-orange": "#FF6F3D",
+                    },
+                    fontFamily: {
+                        "display": ["Space Grotesk", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.5rem", "lg": "1rem", "xl": "1.5rem", "2xl": "2rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        /* Custom scrollbar hiding for horizontal scroll */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        /* Custom toggle switch styling */
+        .toggle-checkbox:checked {
+            right: 0;
+            border-color: #9947e6;
+        }
+        .toggle-checkbox:checked + .toggle-label {
+            background-color: #9947e6;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display text-gray-900 dark:text-white antialiased min-h-screen">
+<div class="relative flex h-full min-h-screen w-full flex-col overflow-x-hidden max-w-md mx-auto pb-8">
+<!-- Top Navigation Bar -->
+<header class="sticky top-0 z-50 flex items-center justify-between px-6 py-4 bg-background-light/90 dark:bg-background-dark/90 backdrop-blur-md">
+<button class="text-gray-500 dark:text-gray-400 text-base font-medium hover:text-primary transition-colors">
+                Cancel
+            </button>
+<h1 class="text-lg font-bold tracking-tight opacity-0 sm:opacity-100 transition-opacity">Create Room</h1>
+<button class="bg-gradient-to-r from-primary to-accent-orange text-white px-5 py-2 rounded-full font-bold text-sm tracking-wide shadow-lg shadow-primary/30 transform active:scale-95 transition-all">
+                Go Live
+            </button>
+</header>
+<main class="flex flex-col gap-8 px-5 pt-2">
+<!-- Section 1: Room Cover -->
+<section class="flex flex-col gap-3">
+<div class="group relative w-full aspect-[4/3] rounded-xl bg-surface-dark overflow-hidden cursor-pointer transition-all hover:shadow-[0_0_20px_rgba(153,71,230,0.15)] border border-white/5 hover:border-primary/30">
+<!-- Dashed border overlay for empty state feeling -->
+<div class="absolute inset-0 m-1 border-2 border-dashed border-gray-600 rounded-[20px] pointer-events-none group-hover:border-primary/50 transition-colors"></div>
+<div class="absolute inset-0 flex flex-col items-center justify-center gap-3">
+<div class="flex items-center justify-center w-16 h-16 rounded-full bg-surface-dark shadow-[inset_0_2px_4px_rgba(0,0,0,0.3),0_4px_10px_rgba(0,0,0,0.2)] group-hover:scale-110 transition-transform duration-300">
+<span class="material-symbols-outlined text-3xl text-primary" data-alt="Add icon">add_a_photo</span>
+</div>
+<p class="text-gray-400 font-medium text-sm">Upload Cover Photo</p>
+</div>
+<!-- Hidden Image Preview (simulated as not set yet) -->
+<!-- If an image was set, it would be an <img> here with data-alt -->
+</div>
+</section>
+<!-- Section 2: Room Name -->
+<section class="flex flex-col gap-2">
+<label class="text-sm font-bold text-gray-300 ml-2">Room Title</label>
+<div class="relative flex items-center bg-surface-dark rounded-xl shadow-[inset_0_2px_4px_rgba(0,0,0,0.5)] border border-transparent focus-within:border-primary/50 transition-all">
+<input class="w-full bg-transparent border-none text-white placeholder-gray-500 px-5 py-4 text-lg font-medium focus:ring-0 leading-normal" maxlength="40" placeholder="Eg. Late Night Vibes 🌙" type="text"/>
+<div class="absolute right-4 text-xs font-bold text-gray-500 bg-background-dark px-2 py-1 rounded-md">
+                        0/40
+                    </div>
+</div>
+</section>
+<!-- Section 3: Choose a Theme -->
+<section class="flex flex-col gap-3">
+<div class="flex justify-between items-end px-2">
+<h3 class="text-lg font-bold text-white">What's the vibe?</h3>
+<span class="text-xs text-primary font-bold cursor-pointer">View All</span>
+</div>
+<div class="flex gap-4 overflow-x-auto pb-4 no-scrollbar -mx-5 px-5 snap-x">
+<!-- Theme 1: Music (Active) -->
+<div class="snap-center shrink-0 flex flex-col items-center gap-2 cursor-pointer group">
+<div class="w-20 h-20 rounded-xl bg-surface-dark border-2 border-primary shadow-[0_0_15px_rgba(153,71,230,0.4)] flex items-center justify-center transition-all group-hover:-translate-y-1 relative overflow-hidden">
+<!-- Abstract bg for theme -->
+<div class="absolute inset-0 opacity-20 bg-gradient-to-br from-primary to-transparent"></div>
+<span class="material-symbols-outlined text-3xl text-white z-10">music_note</span>
+</div>
+<span class="text-sm font-bold text-white">Music</span>
+</div>
+<!-- Theme 2: Gaming -->
+<div class="snap-center shrink-0 flex flex-col items-center gap-2 cursor-pointer group">
+<div class="w-20 h-20 rounded-xl bg-surface-dark border-2 border-transparent group-hover:border-gray-600 flex items-center justify-center transition-all group-hover:-translate-y-1">
+<span class="material-symbols-outlined text-3xl text-gray-400 group-hover:text-white transition-colors">sports_esports</span>
+</div>
+<span class="text-sm font-medium text-gray-400 group-hover:text-white">Gaming</span>
+</div>
+<!-- Theme 3: Chill -->
+<div class="snap-center shrink-0 flex flex-col items-center gap-2 cursor-pointer group">
+<div class="w-20 h-20 rounded-xl bg-surface-dark border-2 border-transparent group-hover:border-gray-600 flex items-center justify-center transition-all group-hover:-translate-y-1">
+<span class="material-symbols-outlined text-3xl text-gray-400 group-hover:text-white transition-colors">nights_stay</span>
+</div>
+<span class="text-sm font-medium text-gray-400 group-hover:text-white">Chill</span>
+</div>
+<!-- Theme 4: Dating -->
+<div class="snap-center shrink-0 flex flex-col items-center gap-2 cursor-pointer group">
+<div class="w-20 h-20 rounded-xl bg-surface-dark border-2 border-transparent group-hover:border-gray-600 flex items-center justify-center transition-all group-hover:-translate-y-1">
+<span class="material-symbols-outlined text-3xl text-gray-400 group-hover:text-white transition-colors">favorite</span>
+</div>
+<span class="text-sm font-medium text-gray-400 group-hover:text-white">Dating</span>
+</div>
+<!-- Theme 5: Debate -->
+<div class="snap-center shrink-0 flex flex-col items-center gap-2 cursor-pointer group">
+<div class="w-20 h-20 rounded-xl bg-surface-dark border-2 border-transparent group-hover:border-gray-600 flex items-center justify-center transition-all group-hover:-translate-y-1">
+<span class="material-symbols-outlined text-3xl text-gray-400 group-hover:text-white transition-colors">forum</span>
+</div>
+<span class="text-sm font-medium text-gray-400 group-hover:text-white">Debate</span>
+</div>
+</div>
+</section>
+<!-- Section 4: Privacy -->
+<section class="flex flex-col gap-4 bg-surface-dark/50 rounded-xl p-5 border border-white/5">
+<!-- Private Room Toggle -->
+<div class="flex items-center justify-between">
+<div class="flex flex-col">
+<span class="text-white font-bold text-base">Private Room</span>
+<span class="text-gray-500 text-xs mt-0.5">Only people you invite can join</span>
+</div>
+<div class="relative inline-block w-12 mr-2 align-middle select-none transition duration-200 ease-in">
+<input class="toggle-checkbox absolute block w-6 h-6 rounded-full bg-white border-4 border-surface-dark appearance-none cursor-pointer transition-all duration-300 left-0 checked:left-6" id="toggle1" name="toggle" type="checkbox"/>
+<label class="toggle-label block overflow-hidden h-6 rounded-full bg-gray-700 cursor-pointer peer-checked:bg-primary transition-colors duration-300" for="toggle1"></label>
+<!-- Styles for the toggle are in the <head> but we use utility classes logic here conceptually -->
+<style>
+                            #toggle1:checked {
+                                left: 1.5rem; /* 6 * 0.25rem */
+                                border-color: #9947e6;
+                            }
+                            #toggle1:checked + label {
+                                background-color: #9947e6;
+                            }
+                        </style>
+</div>
+</div>
+<div class="h-px bg-white/5 w-full"></div>
+<!-- Password Protect Toggle -->
+<div class="flex items-center justify-between">
+<div class="flex flex-col">
+<span class="text-white font-bold text-base">Password Protect</span>
+<span class="text-gray-500 text-xs mt-0.5">Require a pin to enter</span>
+</div>
+<div class="relative inline-block w-12 mr-2 align-middle select-none transition duration-200 ease-in">
+<input class="absolute block w-6 h-6 rounded-full bg-white border-4 border-surface-dark appearance-none cursor-pointer transition-all duration-300 left-0" id="toggle2" name="toggle2" type="checkbox"/>
+<label class="block overflow-hidden h-6 rounded-full bg-gray-700 cursor-pointer transition-colors duration-300" for="toggle2"></label>
+<style>
+                            #toggle2:checked {
+                                left: 1.5rem;
+                                border-color: #9947e6;
+                            }
+                            #toggle2:checked + label {
+                                background-color: #9947e6;
+                            }
+                        </style>
+</div>
+</div>
+</section>
+<!-- Section 5: Games (Optional) -->
+<section class="flex flex-col gap-3 pb-6">
+<h3 class="text-lg font-bold text-white px-2">Play a game? <span class="text-gray-500 font-normal text-sm ml-2">(Optional)</span></h3>
+<div class="grid grid-cols-1 gap-3">
+<!-- Game Card 1 -->
+<div class="flex items-center gap-4 bg-surface-dark p-3 pr-5 rounded-xl border border-transparent hover:border-primary/30 transition-colors cursor-pointer group">
+<div class="w-14 h-14 rounded-lg bg-gradient-to-tr from-yellow-400 to-orange-500 shrink-0" data-alt="Ludo King abstract game icon representation"></div>
+<div class="flex-1 flex flex-col justify-center">
+<h4 class="text-white font-bold leading-tight group-hover:text-primary transition-colors">Ludo Royal</h4>
+<p class="text-xs text-gray-400 mt-0.5">Classic board game</p>
+</div>
+<button class="w-8 h-8 rounded-full border border-gray-600 flex items-center justify-center text-gray-400 hover:bg-white hover:text-black hover:border-white transition-all">
+<span class="material-symbols-outlined text-lg">add</span>
+</button>
+</div>
+<!-- Game Card 2 -->
+<div class="flex items-center gap-4 bg-surface-dark p-3 pr-5 rounded-xl border border-transparent hover:border-primary/30 transition-colors cursor-pointer group">
+<div class="w-14 h-14 rounded-lg bg-gradient-to-tr from-blue-500 to-purple-600 shrink-0 relative overflow-hidden" data-alt="Truth or Dare abstract game icon representation">
+<div class="absolute top-0 right-0 bg-accent-orange text-[10px] font-bold text-white px-1.5 py-0.5 rounded-bl-lg">HOT</div>
+</div>
+<div class="flex-1 flex flex-col justify-center">
+<h4 class="text-white font-bold leading-tight group-hover:text-primary transition-colors">Truth or Dare</h4>
+<p class="text-xs text-gray-400 mt-0.5">Spicy party starter</p>
+</div>
+<button class="w-8 h-8 rounded-full border border-gray-600 flex items-center justify-center text-gray-400 hover:bg-white hover:text-black hover:border-white transition-all">
+<span class="material-symbols-outlined text-lg">add</span>
+</button>
+</div>
+<!-- Game Card 3 -->
+<div class="flex items-center gap-4 bg-surface-dark p-3 pr-5 rounded-xl border border-transparent hover:border-primary/30 transition-colors cursor-pointer group">
+<div class="w-14 h-14 rounded-lg bg-gradient-to-tr from-green-400 to-cyan-500 shrink-0" data-alt="Uno abstract game icon representation"></div>
+<div class="flex-1 flex flex-col justify-center">
+<h4 class="text-white font-bold leading-tight group-hover:text-primary transition-colors">Uno Force</h4>
+<p class="text-xs text-gray-400 mt-0.5">Card strategy</p>
+</div>
+<button class="w-8 h-8 rounded-full border border-gray-600 flex items-center justify-center text-gray-400 hover:bg-white hover:text-black hover:border-white transition-all">
+<span class="material-symbols-outlined text-lg">add</span>
+</button>
+</div>
+</div>
+</section>
+</main>
+</div>
+</body></html>

@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>UmiGo Cash Out Verification</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Spline+Sans:wght@300;400;500;600;700&amp;family=Noto+Sans:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Theme Configuration -->
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#13ecc8",
+                        "background-light": "#f6f8f8",
+                        "background-dark": "#10221f", // Deep charcoal/teal-black
+                        "surface-dark": "#162b27", // Slightly lighter for cards
+                    },
+                    fontFamily: {
+                        "display": ["Spline Sans", "sans-serif"],
+                        "body": ["Noto Sans", "sans-serif"],
+                    },
+                    borderRadius: {
+                        "DEFAULT": "1rem", 
+                        "lg": "2rem", // 32px
+                        "xl": "3rem", 
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        /* Custom scrollbar hiding */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-white font-display antialiased selection:bg-primary selection:text-black">
+<div class="relative flex h-full min-h-screen w-full max-w-md mx-auto flex-col overflow-x-hidden shadow-2xl">
+<!-- Header -->
+<div class="sticky top-0 z-10 bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-md p-4 flex items-center justify-between border-b border-white/5">
+<button class="text-white flex size-10 shrink-0 items-center justify-center rounded-full hover:bg-white/10 transition-colors">
+<span class="material-symbols-outlined text-[24px]">arrow_back_ios_new</span>
+</button>
+<h2 class="text-white text-lg font-bold leading-tight tracking-wide flex-1 text-center pr-10">Cash Out</h2>
+</div>
+<!-- Scrollable Content -->
+<div class="flex-1 flex flex-col gap-6 p-4 pb-32">
+<!-- Identity Status Section -->
+<section>
+<div class="flex items-center justify-between mb-3 px-1">
+<h3 class="text-white tracking-tight text-xl font-bold">Identity Status</h3>
+<span class="bg-primary/20 text-primary px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider border border-primary/30 shadow-[0_0_10px_rgba(19,236,200,0.2)]">
+                        In Progress
+                    </span>
+</div>
+<div class="bg-surface-dark rounded-lg p-5 border border-white/5 shadow-lg">
+<div class="flex flex-col gap-4" style="--checkbox-tick-svg: url('data:image/svg+xml,%3csvg viewBox=%270 0 16 16%27 fill=%27rgb(16,34,31)%27 xmlns=%27http://www.w3.org/2000/svg%27%3e%3cpath d=%27M12.207 4.793a1 1 0 010 1.414l-5 5a1 1 0 01-1.414 0l-2-2a1 1 0 011.414-1.414L6.5 9.086l4.293-4.293a1 1 0 011.414 0z%27/%3e%3c/svg%3e');">
+<!-- Checked Item 1 -->
+<label class="flex gap-x-3 items-center opacity-80">
+<input checked="" class="h-6 w-6 rounded-full border-[#3b544f] border-2 bg-transparent text-primary checked:bg-primary checked:border-primary checked:bg-[image:--checkbox-tick-svg] focus:ring-0 focus:ring-offset-0 focus:outline-none transition-all" disabled="" type="checkbox"/>
+<p class="text-white/90 text-sm font-medium line-through decoration-white/30">Phone Verified</p>
+</label>
+<!-- Checked Item 2 -->
+<label class="flex gap-x-3 items-center opacity-80">
+<input checked="" class="h-6 w-6 rounded-full border-[#3b544f] border-2 bg-transparent text-primary checked:bg-primary checked:border-primary checked:bg-[image:--checkbox-tick-svg] focus:ring-0 focus:ring-offset-0 focus:outline-none transition-all" disabled="" type="checkbox"/>
+<p class="text-white/90 text-sm font-medium line-through decoration-white/30">ID Document Uploaded</p>
+</label>
+<!-- Pending Item -->
+<label class="flex gap-x-3 items-center animate-pulse">
+<div class="h-6 w-6 rounded-full border-primary border-2 bg-transparent flex items-center justify-center">
+<div class="h-2 w-2 rounded-full bg-primary"></div>
+</div>
+<p class="text-white text-base font-bold text-shadow-sm">Link Bank Account</p>
+</label>
+</div>
+</div>
+</section>
+<!-- Bank Selection Section -->
+<section>
+<h3 class="text-white tracking-tight text-xl font-bold mb-4 px-1">Select Destination</h3>
+<div class="flex overflow-x-auto no-scrollbar pb-4 -mx-4 px-4 snap-x">
+<div class="flex gap-4">
+<!-- Nubank (Selected State) -->
+<div class="group flex flex-col gap-2 items-center cursor-pointer min-w-[80px] snap-center">
+<div class="relative size-16 rounded-full bg-[#820AD1] flex items-center justify-center border-2 border-primary ring-4 ring-primary/20 shadow-[0_0_15px_rgba(130,10,209,0.5)] transition-all">
+<span class="text-white font-bold text-xl tracking-tighter">Nu</span>
+<div class="absolute -bottom-1 -right-1 bg-primary rounded-full p-0.5 border-2 border-background-dark">
+<span class="material-symbols-outlined text-[14px] text-black font-bold">check</span>
+</div>
+</div>
+<p class="text-primary text-sm font-bold">Nubank</p>
+</div>
+<!-- BBVA -->
+<div class="group flex flex-col gap-2 items-center cursor-pointer min-w-[80px] snap-center opacity-70 hover:opacity-100 transition-opacity">
+<div class="size-16 rounded-full bg-[#004481] flex items-center justify-center border-2 border-transparent group-hover:border-white/20" data-alt="Dark blue circle with white text representing BBVA bank logo">
+<span class="text-white font-bold text-lg">BBVA</span>
+</div>
+<p class="text-white text-sm font-medium">BBVA</p>
+</div>
+<!-- Mercado Pago -->
+<div class="group flex flex-col gap-2 items-center cursor-pointer min-w-[80px] snap-center opacity-70 hover:opacity-100 transition-opacity">
+<div class="size-16 rounded-full bg-[#009EE3] flex items-center justify-center border-2 border-transparent group-hover:border-white/20" data-alt="Light blue circle with handshake icon representing Mercado Pago logo">
+<span class="material-symbols-outlined text-white text-2xl">handshake</span>
+</div>
+<p class="text-white text-sm font-medium text-center leading-tight">Mercado<br/>Pago</p>
+</div>
+<!-- Inter -->
+<div class="group flex flex-col gap-2 items-center cursor-pointer min-w-[80px] snap-center opacity-70 hover:opacity-100 transition-opacity">
+<div class="size-16 rounded-full bg-[#FF7A00] flex items-center justify-center border-2 border-transparent group-hover:border-white/20" data-alt="Orange circle representing Inter bank logo">
+<span class="text-white font-bold text-lg">Inter</span>
+</div>
+<p class="text-white text-sm font-medium">Inter</p>
+</div>
+<!-- Itau -->
+<div class="group flex flex-col gap-2 items-center cursor-pointer min-w-[80px] snap-center opacity-70 hover:opacity-100 transition-opacity">
+<div class="size-16 rounded-full bg-[#EC7000] flex items-center justify-center border-2 border-transparent group-hover:border-white/20" data-alt="Orange circle representing Itau bank logo">
+<span class="text-white font-bold text-lg italic">Itaú</span>
+</div>
+<p class="text-white text-sm font-medium">Itaú</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Account Form Section -->
+<section class="flex flex-col gap-4">
+<div class="space-y-4">
+<div class="relative group">
+<label class="block text-xs font-medium text-gray-400 mb-1.5 ml-4 uppercase tracking-wider" for="holder_name">Account Holder Name</label>
+<div class="relative">
+<input class="w-full bg-surface-dark border border-[#3b544f] text-white placeholder-gray-500 text-base rounded-[24px] py-4 px-6 focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all" id="holder_name" placeholder="Name as on card" type="text"/>
+<span class="material-symbols-outlined absolute right-5 top-1/2 -translate-y-1/2 text-gray-500 pointer-events-none">person</span>
+</div>
+</div>
+<div class="relative group">
+<label class="block text-xs font-medium text-gray-400 mb-1.5 ml-4 uppercase tracking-wider" for="tax_id">Tax ID / CPF</label>
+<div class="relative">
+<input class="w-full bg-surface-dark border border-[#3b544f] text-white placeholder-gray-500 text-base rounded-[24px] py-4 px-6 focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all" id="tax_id" placeholder="000.000.000-00" type="text"/>
+<span class="material-symbols-outlined absolute right-5 top-1/2 -translate-y-1/2 text-gray-500 pointer-events-none">badge</span>
+</div>
+</div>
+<div class="relative group">
+<label class="block text-xs font-medium text-gray-400 mb-1.5 ml-4 uppercase tracking-wider" for="account_number">Account Number</label>
+<div class="relative">
+<input class="w-full bg-surface-dark border border-[#3b544f] text-white placeholder-gray-500 text-base rounded-[24px] py-4 px-6 pr-12 focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all tracking-widest" id="account_number" placeholder="•••• •••• ••••" type="password" value="12345678"/>
+<button class="absolute right-4 top-1/2 -translate-y-1/2 text-primary hover:text-white transition-colors p-2 rounded-full hover:bg-white/5">
+<span class="material-symbols-outlined text-[20px]">visibility_off</span>
+</button>
+</div>
+</div>
+</div>
+</section>
+<!-- Security Note -->
+<div class="flex items-start justify-center gap-2 p-4 bg-primary/5 rounded-lg border border-primary/10">
+<span class="material-symbols-outlined text-primary text-[18px] mt-0.5">lock</span>
+<p class="text-xs text-gray-400 leading-relaxed max-w-[280px]">
+<strong class="text-gray-300">Safe &amp; Secure.</strong> Your data is encrypted end-to-end. Withdrawals typically process within 24-48 business hours.
+                </p>
+</div>
+</div>
+<!-- Sticky Footer CTA -->
+<div class="fixed bottom-0 left-0 right-0 p-4 bg-gradient-to-t from-background-dark via-background-dark to-transparent pt-10 pointer-events-none flex justify-center w-full max-w-md mx-auto">
+<button class="w-full pointer-events-auto bg-primary hover:bg-[#0fd9b7] text-background-dark font-bold text-lg py-4 px-8 rounded-full shadow-[0_0_20px_rgba(19,236,200,0.4)] transition-all transform hover:scale-[1.02] active:scale-[0.98] flex items-center justify-center gap-2">
+<span>Verify &amp; Link Account</span>
+<span class="material-symbols-outlined text-[20px] font-bold">arrow_forward</span>
+</button>
+</div>
+</div>
+</body></html>

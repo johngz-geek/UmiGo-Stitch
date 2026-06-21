@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>UmiGo Store: Diamonds Tab</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Spline+Sans:wght@300;400;500;600;700&amp;family=Noto+Sans:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#06b6d4",        // Cyan-500
+                        "primary-light": "#22d3ee",  // Cyan-400
+                        "primary-dark": "#0891b2",   // Cyan-600
+                        "accent-highlight": "#67e8f9", // Cyan-300
+                        "background-light": "#f7f5f8",
+                        "background-dark": "#100a16",
+                        "surface-dark": "#1d1526",
+                        "surface-dark-highlight": "#2a2036",
+                        "diamond-blue": "#38bdf8",   // Sky-400
+                    },
+                    fontFamily: {
+                        "display": ["Spline Sans", "sans-serif"],
+                        "body": ["Noto Sans", "sans-serif"],
+                    },
+                    borderRadius: {
+                        "DEFAULT": "1rem", 
+                        "lg": "1.5rem", 
+                        "xl": "2rem", 
+                        "2xl": "24px", 
+                        "full": "9999px"
+                    },
+                    boxShadow: {
+                        "neon": "0 0 20px -5px rgba(6, 182, 212, 0.5)",
+                        "neon-strong": "0 0 25px -5px rgba(6, 182, 212, 0.7)",
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        body {
+            min-height: max(884px, 100dvh);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-white font-display min-h-screen flex flex-col antialiased selection:bg-primary selection:text-white">
+<header class="sticky top-0 z-50 bg-background-dark/90 backdrop-blur-md border-b border-white/5 pb-2 pt-safe-top">
+<div class="flex items-center justify-between px-4 py-3">
+<button class="flex size-10 items-center justify-center rounded-full bg-white/5 hover:bg-white/10 transition-colors text-white">
+<span class="material-symbols-outlined text-[24px]">arrow_back</span>
+</button>
+<h1 class="text-lg font-bold tracking-wide text-white">Store</h1>
+<button class="flex size-10 items-center justify-center rounded-full bg-white/5 hover:bg-white/10 transition-colors text-white">
+<span class="material-symbols-outlined text-[24px]">history</span>
+</button>
+</div>
+</header>
+<main class="flex-1 flex flex-col px-4 pb-32 w-full max-w-md mx-auto">
+<div class="flex items-center justify-between mt-4 mb-2 p-1 bg-surface-dark rounded-xl border border-white/5">
+<button class="flex-1 py-2 text-sm font-medium text-gray-400 hover:text-white transition-colors">Coins</button>
+<button class="flex-1 py-2 text-sm font-semibold text-white bg-white/10 rounded-lg shadow-sm">Diamonds</button>
+<button class="flex-1 py-2 text-sm font-medium text-gray-400 hover:text-white transition-colors">Game Coins</button>
+</div>
+<div class="mt-2 mb-6">
+<div class="relative overflow-hidden rounded-full bg-surface-dark border border-white/10 p-1 pr-4 flex items-center justify-between shadow-lg">
+<div class="absolute left-0 top-0 h-full w-1/3 bg-primary/20 blur-xl"></div>
+<div class="relative z-10 flex items-center gap-3 bg-background-dark/50 rounded-full py-1.5 px-2 pl-3 border border-white/5">
+<div class="flex items-center justify-center size-6 rounded-full bg-gradient-to-br from-cyan-400 to-blue-600 shadow-inner">
+<span class="material-symbols-outlined text-white text-[16px]">diamond</span>
+</div>
+<span class="text-sm font-medium text-gray-300">Diamond Balance</span>
+</div>
+<div class="flex items-center gap-1">
+<span class="text-xl font-bold text-white tracking-tight">1,240</span>
+<span class="text-primary-light font-bold text-sm">Diamonds</span>
+</div>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-4 mb-8">
+<div class="group relative flex flex-col items-center p-4 rounded-[24px] bg-surface-dark border border-white/5 hover:border-white/10 transition-all overflow-hidden">
+<div class="absolute top-0 right-0 w-24 h-24 bg-primary/10 rounded-full blur-2xl -mr-10 -mt-10"></div>
+<div class="h-28 w-full flex items-center justify-center mb-2">
+<div class="w-20 h-20 bg-center bg-contain bg-no-repeat drop-shadow-lg" data-alt="Small pile of 3D gold coins floating" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBUIHklO10ZzurDaqzBBqRod4ubUCNjrnfjh8hMgkK_HKwO48tPiPTne9whSseGQViOhyfMcjvm0OmSgDO-Zkv3Ls9qJRMBWlbPTUogFuIpQ97zx1lFJBfFiQfdIO7l2DBeFgWN0z5a4k5249NNYgaKt_Fb5-UXlj27u-zjYT8FuuibtzSCx030Wl29zdlVBBzk1ZL0HJ8L_feNAoLqIWsEbby5qCdhvMmV3B3GWmkuCb6-Ka51BxiAxhOVnXvMupA6K161YT24BVI');"></div>
+</div>
+<h3 class="text-white font-bold text-xl mb-1">100 Coins</h3>
+<p class="text-gray-400 text-xs mb-3">Exchange</p>
+<button class="w-full py-2.5 rounded-full bg-white/10 hover:bg-white/20 text-white font-semibold text-sm transition-colors border border-white/5 flex items-center justify-center gap-1">
+<span>100</span>
+<span class="material-symbols-outlined text-[16px] text-primary-light">diamond</span>
+</button>
+</div>
+<div class="group relative flex flex-col items-center p-4 rounded-[24px] bg-surface-dark border border-white/5 hover:border-white/10 transition-all overflow-hidden">
+<div class="absolute top-3 right-3 bg-gradient-to-r from-emerald-500 to-emerald-400 text-[10px] font-bold text-white px-2 py-0.5 rounded-full shadow-lg z-10">
+                    +5 Coins
+                </div>
+<div class="h-28 w-full flex items-center justify-center mb-2">
+<div class="w-24 h-24 bg-center bg-contain bg-no-repeat drop-shadow-xl" data-alt="Medium pile of 3D gold coins with sparkles" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBrA_EamlLWG3KGlBGLpNe45ANp1y4f8XSTKaurbQ8pFBLTub7JHpe0CrO11PATqb0AYAQizKP39KxqZVwmGUKxtdS-zlQrbWepZwFO9qXx_1ePLLHjxPI4nzbPITgrVCp3KCWlkiCv8zmBDPdtqTklZ2Ld7F6DDNASC87Cp7V0gjV3RE3h7XsA_BBBOd-7CKU9xhlcIN-nSfxBrnPK3D8LeyTRzGObpht0MnLYHAyJk8_in6VgVF_tcYcqg0sPJMLvaGA_h7nR4PQ');"></div>
+</div>
+<h3 class="text-white font-bold text-xl mb-1">505 Coins</h3>
+<p class="text-emerald-400 text-xs mb-3 font-medium">Bonus Included</p>
+<button class="w-full py-2.5 rounded-full bg-white/10 hover:bg-white/20 text-white font-semibold text-sm transition-colors border border-white/5 flex items-center justify-center gap-1">
+<span>500</span>
+<span class="material-symbols-outlined text-[16px] text-primary-light">diamond</span>
+</button>
+</div>
+<div class="group relative flex flex-col items-center p-4 rounded-[24px] bg-surface-dark border border-white/5 hover:border-white/10 transition-all overflow-hidden">
+<div class="absolute top-3 right-3 bg-gradient-to-r from-blue-500 to-cyan-400 text-[10px] font-bold text-white px-2 py-0.5 rounded-full shadow-lg z-10">
+                    +10 Coins
+                </div>
+<div class="h-28 w-full flex items-center justify-center mb-2">
+<div class="w-28 h-28 bg-center bg-contain bg-no-repeat drop-shadow-xl" data-alt="Large sack of 3D gold coins" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuC-iCJIurYspbRklWrYTAUGaAP0fPv8P6vEpRGvM8AASWTxu9LtQ_d5Sv0okoZnQ6UruXJmW8Od8XUrrId4F9tp7-xMaLvACbrhBMXKliKKl-KlgbC_i8z8LwCTzJLSlsuuKFFoOzvvzCF5ukP5CSbxqyJt_uhdrjt5wYWygqOAOj4uExJmHaJYKzMce_CbHLl-_yu7XOpUsmeAIjZIRL561baMpNwv5kOrAWekekP3jAKen1I8p5L7okZ9p5eDsW3sUAQlX6YCL-A');"></div>
+</div>
+<h3 class="text-white font-bold text-xl mb-1">1,010 Coins</h3>
+<p class="text-blue-400 text-xs mb-3 font-medium">Most Popular</p>
+<button class="w-full py-2.5 rounded-full bg-white/10 hover:bg-white/20 text-white font-semibold text-sm transition-colors border border-white/5 flex items-center justify-center gap-1">
+<span>1,000</span>
+<span class="material-symbols-outlined text-[16px] text-primary-light">diamond</span>
+</button>
+</div>
+<div class="col-span-1 row-span-1 group relative flex flex-col items-center p-0.5 rounded-[24px] bg-gradient-to-b from-primary to-primary-dark shadow-neon-strong overflow-hidden">
+<div class="flex flex-col items-center w-full h-full bg-[#181024] rounded-[22px] p-3.5 relative overflow-hidden">
+<div class="absolute inset-0 bg-gradient-to-tr from-transparent via-white/5 to-transparent opacity-50"></div>
+<div class="absolute top-0 left-1/2 -translate-x-1/2 bg-primary text-white text-[10px] font-bold px-3 py-1 rounded-b-lg shadow-md z-10 whitespace-nowrap">
+                        BEST VALUE
+                    </div>
+<div class="absolute top-8 right-2 bg-gradient-to-r from-accent-highlight to-primary text-[10px] font-bold text-black px-2 py-0.5 rounded-full shadow-lg z-10 border border-white/20">
+                        +200 Coins
+                    </div>
+<div class="h-28 w-full flex items-center justify-center mb-2 mt-4">
+<div class="w-32 h-32 bg-center bg-contain bg-no-repeat filter drop-shadow-[0_0_15px_rgba(6,182,212,0.4)]" data-alt="Overflowing treasure chest of 3D gold coins glowing" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDvT4XIhYy2WS-e2VI-ySdl_AfHDMXVxp0kso2Yf45Jfiinc9x4_ebtWQL6Mw3NTjEgMA5ic8v0BvaeL1_JPHzU2luQxa0vJVMpntveDRl3akKro0Zl82F4lh-8awNP2Ss-YUyqONNIA8qgXhVCabIVjGB2oNeebJ-MRk8TIsKm2TCj8pOnwD9sfQgxLRc8rUyBnxUlv8gY2Eu-SOqImfOrYl1OJ0JQq9ZmrEf37bNi1pye3K7vtVUYktl3xAsSL9ADTvx7NgurIdE');"></div>
+</div>
+<h3 class="text-white font-bold text-2xl mb-0.5 bg-clip-text text-transparent bg-gradient-to-b from-white to-gray-300">5,200</h3>
+<p class="text-primary-light text-xs mb-3 font-medium">Mega Deal</p>
+<button class="w-full py-2.5 rounded-full bg-primary hover:bg-primary-light text-white font-bold text-sm transition-all shadow-lg shadow-primary/30 relative overflow-hidden flex items-center justify-center gap-1">
+<span class="relative z-10 flex items-center gap-1">5,000 <span class="material-symbols-outlined text-[16px]">diamond</span></span>
+<div class="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-700"></div>
+</button>
+</div>
+</div>
+<div class="group relative flex flex-col items-center p-4 rounded-[24px] bg-surface-dark border border-white/5 hover:border-white/10 transition-all overflow-hidden">
+<div class="h-28 w-full flex items-center justify-center mb-2">
+<div class="w-24 h-24 bg-center bg-contain bg-no-repeat drop-shadow-xl opacity-80" data-alt="Generic stack of coins" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBwlLYtmBZJ4Cew9vOVHsWYSKOisaoAtLldxG5qOVDIE_BkfkiISm7p3q7KTW-dxUl7ojOFqtSIZsKGerJJyMWJs_ruozVRpxzipp0cNYgYfimGTtq46VPbBTJVEMa9qSztWcAbtL-34zmDaf9sGGV2jRHDRLI_p897_46D-bQLTdPF4R31ZqPHarihJVZMll8qyUosaz6nr_2Dkvpfn6p21ao2CbWm9EivGrN7wyLU7GXGZDbmD-Fo2rFtW-7TzVU7LFJaxwjsx20');"></div>
+</div>
+<h3 class="text-white font-bold text-xl mb-1">10,500 Coins</h3>
+<p class="text-gray-400 text-xs mb-3">Whale Pack</p>
+<button class="w-full py-2.5 rounded-full bg-white/10 hover:bg-white/20 text-white font-semibold text-sm transition-colors border border-white/5 flex items-center justify-center gap-1">
+<span>10,000</span>
+<span class="material-symbols-outlined text-[16px] text-primary-light">diamond</span>
+</button>
+</div>
+<div class="group relative flex flex-col items-center justify-center p-4 rounded-[24px] bg-surface-dark border border-white/5 hover:border-white/10 transition-all overflow-hidden cursor-pointer">
+<div class="size-16 rounded-full bg-white/5 flex items-center justify-center mb-3 group-hover:bg-white/10 transition-colors">
+<span class="material-symbols-outlined text-gray-400 text-[32px]">swap_horiz</span>
+</div>
+<h3 class="text-gray-300 font-bold text-base text-center">Custom Exchange</h3>
+</div>
+</div>
+<div class="mb-8">
+<h3 class="text-xs font-bold text-gray-400 uppercase tracking-wider mb-3 ml-1">Income Analysis</h3>
+<div class="w-full p-5 rounded-[24px] bg-surface-dark border border-white/5 flex items-center justify-between relative overflow-hidden shadow-lg">
+<div class="absolute right-0 top-0 h-full w-24 bg-gradient-to-l from-primary/10 to-transparent"></div>
+<div class="flex items-center gap-4 z-10">
+<div class="size-12 rounded-2xl bg-gradient-to-br from-indigo-500 to-primary flex items-center justify-center shadow-lg shadow-primary/20">
+<span class="material-symbols-outlined text-white text-[24px]">card_giftcard</span>
+</div>
+<div class="flex flex-col">
+<span class="text-white font-bold text-base">Weekly Gifts</span>
+<span class="text-gray-400 text-xs">Income from live streams</span>
+</div>
+</div>
+<div class="flex flex-col items-end z-10">
+<span class="text-primary-light font-bold text-lg">+4,500</span>
+<div class="flex items-center text-emerald-400 text-[10px] font-bold bg-emerald-400/10 px-1.5 py-0.5 rounded-full">
+<span class="material-symbols-outlined text-[10px] mr-0.5">trending_up</span>
+                        12%
+                    </div>
+</div>
+</div>
+</div>
+<div class="flex flex-col items-center justify-center gap-3 mt-2 opacity-60 mb-20">
+<p class="text-[10px] uppercase tracking-widest text-gray-500 font-bold">Secure Withdrawal via</p>
+<div class="flex items-center gap-6">
+<div class="flex items-center gap-1 text-gray-400" title="Bank Transfer">
+<span class="material-symbols-outlined">account_balance</span>
+<span class="text-xs font-bold font-sans">Bank</span>
+</div>
+<div class="flex items-center gap-1 text-gray-400" title="PayPal">
+<span class="material-symbols-outlined">account_balance_wallet</span>
+<span class="text-xs font-bold font-sans">Wallet</span>
+</div>
+</div>
+</div>
+</main>
+<div class="fixed bottom-0 left-0 w-full z-40 px-4 pb-6 pt-0 bg-gradient-to-t from-background-dark via-background-dark to-transparent">
+<div class="max-w-md mx-auto w-full">
+<div class="relative overflow-hidden rounded-[24px] p-4 flex items-center justify-between shadow-neon-strong">
+<div class="absolute inset-0 bg-gradient-to-r from-slate-900 via-[#0e4b5e] to-[#0891b2]"></div>
+<div class="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-10 mix-blend-overlay"></div>
+<div class="relative z-10 flex flex-col gap-1 pr-2">
+<div class="flex items-center gap-1.5">
+<span class="text-white font-bold text-lg leading-tight">Diamond Cash Out</span>
+<span class="material-symbols-outlined text-yellow-300 text-[20px] fill-current">savings</span>
+</div>
+<p class="text-cyan-100/80 text-xs font-medium max-w-[180px] leading-tight">
+                        Withdraw your earnings to your bank or wallet
+                    </p>
+</div>
+<button class="relative z-10 shrink-0 bg-white text-primary-dark font-bold text-sm px-6 py-3 rounded-full shadow-lg hover:bg-cyan-50 transition-colors">
+                    Cash Out
+                </button>
+</div>
+</div>
+</div>
+
+</body></html>

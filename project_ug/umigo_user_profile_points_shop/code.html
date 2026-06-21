@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>UmiGo Points Bank</title>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Google Fonts: Plus Jakarta Sans -->
+<link href="https://fonts.googleapis.com/css2?family=Plus Jakarta Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Theme Configuration -->
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+            extend: {
+                colors: {
+                    "primary": "#930df2",
+                    "primary-light": "#b95df8",
+                    "accent-orange": "#ff6b00",
+                    "background-light": "#f7f5f8",
+                    "background-dark": "#121212", 
+                    "surface-dark": "#1e1e1e",
+                    "surface-card": "#262626"
+                },
+                fontFamily: {
+                    "display": ["Plus Jakarta Sans", "sans-serif"]
+                },
+                borderRadius: {
+                    "DEFAULT": "1rem", 
+                    "lg": "1.5rem", 
+                    "xl": "2rem", 
+                    "2xl": "2.5rem",
+                    "3xl": "3rem",
+                    "full": "9999px"
+                },
+            },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        
+        /* Custom gradient border for the main card */
+        .gradient-border-card {
+            position: relative;
+            background: #262626;
+            background-clip: padding-box;
+            border: 2px solid transparent;
+            border-radius: 1.5rem; /* rounded-xl equivalent roughly */
+        }
+        .gradient-border-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            right: 0;
+            bottom: 0;
+            left: 0;
+            z-index: -1;
+            margin: -2px;
+            border-radius: inherit;
+            background: linear-gradient(to right, #930df2, #ff6b00);
+        }
+
+        /* Glassmorphism utility */
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display antialiased min-h-screen flex flex-col items-center justify-start text-slate-900 dark:text-white">
+<!-- Main Container (Mobile Width Restriction) -->
+<div class="w-full max-w-md h-full min-h-screen bg-background-light dark:bg-background-dark relative flex flex-col">
+<!-- Top App Bar -->
+<header class="flex items-center justify-between px-4 py-3 sticky top-0 z-50 bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-md">
+<button class="flex items-center justify-center size-10 rounded-full hover:bg-black/5 dark:hover:bg-white/10 transition-colors">
+<span class="material-symbols-outlined text-slate-900 dark:text-white" style="font-size: 28px;">arrow_back</span>
+</button>
+<h1 class="text-lg font-bold tracking-tight text-center flex-1">Points Bank</h1>
+<button class="flex items-center justify-center size-10 rounded-full hover:bg-black/5 dark:hover:bg-white/10 transition-colors">
+<span class="material-symbols-outlined text-slate-900 dark:text-white" style="font-size: 24px;">history</span>
+</button>
+</header>
+<!-- Scrollable Content -->
+<main class="flex-1 flex flex-col px-4 pb-8 space-y-8 overflow-y-auto">
+<!-- Balance Card -->
+<section class="mt-2">
+<div class="gradient-border-card w-full p-6 relative overflow-hidden shadow-2xl shadow-primary/20">
+<!-- Background decoration -->
+<div class="absolute -right-10 -top-10 w-40 h-40 bg-primary/20 blur-[60px] rounded-full pointer-events-none"></div>
+<div class="absolute -left-10 -bottom-10 w-32 h-32 bg-accent-orange/10 blur-[50px] rounded-full pointer-events-none"></div>
+<div class="relative z-10 flex flex-row items-center justify-between">
+<div class="flex flex-col gap-1">
+<span class="text-slate-400 dark:text-slate-400 text-sm font-medium uppercase tracking-wider">Current Balance</span>
+<div class="flex items-baseline gap-1">
+<h2 class="text-4xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-white to-slate-200">42,000</h2>
+<span class="text-sm font-bold text-primary-light">PTS</span>
+</div>
+<div class="mt-4 inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/5 border border-white/10 w-fit">
+<span class="w-2 h-2 rounded-full bg-green-400 animate-pulse"></span>
+<span class="text-xs font-semibold text-slate-300">Level 5 Earner</span>
+</div>
+</div>
+<!-- 3D Star Representation -->
+<div class="relative w-24 h-24 flex items-center justify-center shrink-0">
+<!-- Glow behind star -->
+<div class="absolute inset-0 bg-primary/40 blur-xl rounded-full"></div>
+<!-- Star Image -->
+<div class="w-full h-full bg-contain bg-center bg-no-repeat drop-shadow-[0_0_15px_rgba(147,13,242,0.5)] transform hover:scale-110 transition-transform duration-500 ease-out" data-alt="3D glowing gold star icon representing points reward" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBCzbXoo9V27vzh7xzjNyd_C9rGiL0Ba3FcV9RWORioc45Z2gKE-73utyXsQS35R8fKxsChiuIatIe1XS0DSg7AQ30hZ1DmrPgk8FluR1vnu_d3lwZx95mV4dWHSPiblUB_nfw5qlx8GEfI9gGLU20yyt7iif83tY31Ke_4xMHYHy_vD1oq5HzrLH9bk7imsuAX9wLClRONYBuLGe2QcdyTnIPg6XJenmlFHYEEXk8jQ6gPzGzcQTK4bJ1gd-L1NUCCyfOMSmDMOtM');">
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Earning Tasks Section -->
+<section class="flex flex-col gap-4">
+<div class="flex items-center justify-between">
+<h3 class="text-lg font-bold text-slate-900 dark:text-white">Earn More Points</h3>
+<span class="text-xs font-semibold text-primary uppercase tracking-wider">Reset in 4h</span>
+</div>
+<!-- Task List -->
+<div class="flex flex-col gap-3">
+<!-- Task 1 -->
+<div class="group flex items-center gap-4 p-3 bg-white dark:bg-surface-card rounded-2xl border border-transparent hover:border-primary/30 transition-all shadow-sm">
+<div class="flex items-center justify-center w-12 h-12 rounded-full bg-primary/10 text-primary shrink-0">
+<span class="material-symbols-outlined">mic</span>
+</div>
+<div class="flex flex-col flex-1 min-w-0">
+<p class="text-sm font-bold text-slate-900 dark:text-white truncate">First Voice Match</p>
+<p class="text-xs text-primary font-medium">+50 pts</p>
+</div>
+<button class="shrink-0 h-9 px-5 rounded-full bg-primary hover:bg-primary-light text-white text-sm font-bold shadow-lg shadow-primary/30 transition-all active:scale-95">
+                            Go
+                        </button>
+</div>
+<!-- Task 2 -->
+<div class="group flex items-center gap-4 p-3 bg-white dark:bg-surface-card rounded-2xl border border-transparent hover:border-primary/30 transition-all shadow-sm">
+<div class="flex items-center justify-center w-12 h-12 rounded-full bg-accent-orange/10 text-accent-orange shrink-0">
+<span class="material-symbols-outlined">camera_alt</span>
+</div>
+<div class="flex flex-col flex-1 min-w-0">
+<p class="text-sm font-bold text-slate-900 dark:text-white truncate">Post a Moment</p>
+<p class="text-xs text-accent-orange font-medium">+100 pts</p>
+</div>
+<button class="shrink-0 h-9 px-5 rounded-full bg-surface-dark dark:bg-white/10 hover:bg-white/20 text-slate-900 dark:text-white text-sm font-bold transition-all active:scale-95">
+                            Go
+                        </button>
+</div>
+<!-- Task 3 -->
+<div class="group flex items-center gap-4 p-3 bg-white dark:bg-surface-card rounded-2xl border border-transparent hover:border-primary/30 transition-all shadow-sm">
+<div class="flex items-center justify-center w-12 h-12 rounded-full bg-blue-500/10 text-blue-400 shrink-0">
+<span class="material-symbols-outlined">groups</span>
+</div>
+<div class="flex flex-col flex-1 min-w-0">
+<p class="text-sm font-bold text-slate-900 dark:text-white truncate">Join a Party Room</p>
+<p class="text-xs text-blue-400 font-medium">+30 pts</p>
+</div>
+<button class="shrink-0 h-9 px-5 rounded-full bg-surface-dark dark:bg-white/10 hover:bg-white/20 text-slate-900 dark:text-white text-sm font-bold transition-all active:scale-95">
+                            Go
+                        </button>
+</div>
+</div>
+</section>
+<!-- Rewards Shop Section -->
+<section class="flex flex-col gap-4">
+<div class="flex items-center justify-between">
+<h3 class="text-lg font-bold text-slate-900 dark:text-white">Rewards Shop</h3>
+<a class="text-sm font-medium text-slate-500 hover:text-white transition-colors" href="#">See all</a>
+</div>
+<div class="grid grid-cols-2 gap-3">
+<!-- Shop Item 1 -->
+<div class="flex flex-col p-3 bg-white dark:bg-surface-card rounded-2xl gap-3 hover:bg-white/5 transition-colors cursor-pointer group">
+<div class="aspect-square w-full bg-black/40 rounded-xl relative overflow-hidden">
+<div class="w-full h-full bg-cover bg-center" data-alt="Neon blue digital avatar frame with glowing edges" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAHZw8qS4hXSiPJb551mOG7YVi0DCtA4_NEVAOFA6UbQLtz1GamWmJ0Y3iaChLO_7mnnHrIJljo5Qm0g7uhO3nIveQdnaSjUYALKOCyLiF_6TjIGHxMXebWpEUTmxFxfde7NJS1iEuluay7Efpzevuhs1OPdTMLBLIOw4LxOsAgS0kLYhSeyAau3cKQnAWDYuqE2Wb7f1cr8kHRb80mGrylOU6tWnTbFsAITPtTOhKw3bDHUpNbCsOEVJpKaLCDrlOWMQJs_QVdOec');"></div>
+<div class="absolute top-2 right-2 bg-black/60 backdrop-blur-sm px-2 py-0.5 rounded-full text-[10px] font-bold text-white border border-white/10">1 Day</div>
+</div>
+<div class="flex flex-col gap-1">
+<h4 class="text-sm font-bold text-slate-900 dark:text-white leading-tight">Neon Frame</h4>
+<div class="flex items-center justify-between mt-1">
+<span class="text-xs font-bold text-primary">1,000 pts</span>
+<div class="size-6 rounded-full bg-white/10 flex items-center justify-center text-white group-hover:bg-primary group-hover:text-white transition-colors">
+<span class="material-symbols-outlined text-[16px]">shopping_bag</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Shop Item 2 -->
+<div class="flex flex-col p-3 bg-white dark:bg-surface-card rounded-2xl gap-3 hover:bg-white/5 transition-colors cursor-pointer group">
+<div class="aspect-square w-full bg-black/40 rounded-xl relative overflow-hidden">
+<div class="w-full h-full bg-cover bg-center" data-alt="Icon of a microphone with sound waves indicating voice filter effect" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBtZF8BJTe7x9Z3kKxnLm2ipPNDBwcgJKqmmwtl6LFkrjs04g1F62GiFXzGqA1ixua-Y9HWoLjsgswP1f0e2WPUBJ5Rr9ohAtY3zYYe3zY2WC5XmGa_2encpJZ1O_t97d5Xp-fC1S1evO1wvNlLnWuZA2nhZQHjTGNC1jZnrmGu9dMuUqaz9XyM2fKouYaEWVTa7ROCdqU0mM0NqV-vXuq8SocKL1db3FQIRQ3E6vTkZtTB8s95UXbrysmS4DFyn7h1o9WvHEbTLig');"></div>
+</div>
+<div class="flex flex-col gap-1">
+<h4 class="text-sm font-bold text-slate-900 dark:text-white leading-tight">Voice Filter</h4>
+<div class="flex items-center justify-between mt-1">
+<span class="text-xs font-bold text-primary">500 pts</span>
+<div class="size-6 rounded-full bg-white/10 flex items-center justify-center text-white group-hover:bg-primary group-hover:text-white transition-colors">
+<span class="material-symbols-outlined text-[16px]">shopping_bag</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Shop Item 3 -->
+<div class="flex flex-col p-3 bg-white dark:bg-surface-card rounded-2xl gap-3 hover:bg-white/5 transition-colors cursor-pointer group">
+<div class="aspect-square w-full bg-black/40 rounded-xl relative overflow-hidden">
+<div class="w-full h-full bg-cover bg-center" data-alt="Abstract radiant glow effect for user profile background" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBObpaWOi1R8zUQ_kOvhxcZ9FN0P4c4vc-ZEg3-v-nNUGIdAkYikJf6IoSZMwtEAU40gQVjhzlhD1MWf8z1GWTrQPQRtwgOQUHTrCfq-OWX1RUD4HFMgrJS0Y9LhOqWxfXdp-T7yy580I0U53Yj0nlzzdzrz_dydbZ6ywxJ3H8DU9iaSJycN1AYtrKrtkoAVbRdAbZShOxTnTgWymMYMziyNO1BhI045Xgvr2wCeHAHusYMemncYzvr7lZfbDtxRH7sS7LHgWFmbD0');"></div>
+<div class="absolute top-2 right-2 bg-gradient-to-r from-primary to-primary-light px-2 py-0.5 rounded-full text-[10px] font-bold text-white shadow-lg">HOT</div>
+</div>
+<div class="flex flex-col gap-1">
+<h4 class="text-sm font-bold text-slate-900 dark:text-white leading-tight">Profile Glow</h4>
+<div class="flex items-center justify-between mt-1">
+<span class="text-xs font-bold text-primary">2,000 pts</span>
+<div class="size-6 rounded-full bg-white/10 flex items-center justify-center text-white group-hover:bg-primary group-hover:text-white transition-colors">
+<span class="material-symbols-outlined text-[16px]">shopping_bag</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Shop Item 4 -->
+<div class="flex flex-col p-3 bg-white dark:bg-surface-card rounded-2xl gap-3 hover:bg-white/5 transition-colors cursor-pointer group">
+<div class="aspect-square w-full bg-black/40 rounded-xl relative overflow-hidden">
+<div class="w-full h-full bg-cover bg-center" data-alt="Pink chat bubble style icon for messaging customization" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuD6-jiDOY_sfTO4L1tkq8758uTZYDrRPr7ep1N_3d1vJzFHmv7ykoyhxzlu1taUGDSwuji9kQy6044V05bhgZjy7otsq1A9GP9meaKSQdax2iXZbGLWVKFgVdBHTOxxbVgVd1It2hhioYj81Av3lQ-bYdaoToccKwglDbT1gSVvq-a_nvmP68YunYH7PZjo5CiL3qErH797q0aYPaFiaWxauJVsuj04QVQ1cTqwsnHmT1HoeuGBDdklxG6x7MbNF00FC-YsU9nkzPI');"></div>
+</div>
+<div class="flex flex-col gap-1">
+<h4 class="text-sm font-bold text-slate-900 dark:text-white leading-tight">Chat Bubble</h4>
+<div class="flex items-center justify-between mt-1">
+<span class="text-xs font-bold text-primary">750 pts</span>
+<div class="size-6 rounded-full bg-white/10 flex items-center justify-center text-white group-hover:bg-primary group-hover:text-white transition-colors">
+<span class="material-symbols-outlined text-[16px]">shopping_bag</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Bottom spacing -->
+<div class="h-4"></div>
+</main>
+</div>
+</body></html>

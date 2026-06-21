@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>UmiGo QR Scanner</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Theme Configuration -->
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#7f13ec",
+                        "accent-orange": "#ff6b00",
+                        "background-light": "#f7f6f8",
+                        "background-dark": "#191022",
+                    },
+                    fontFamily: {
+                        "display": ["Plus Jakarta Sans", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "1rem", 
+                        "lg": "1.5rem", 
+                        "xl": "2rem", 
+                        "2xl": "3rem", 
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        /* Custom styles for the glowing corners and camera overlay */
+        .camera-overlay {
+            background: linear-gradient(180deg, rgba(25, 16, 34, 0.4) 0%, rgba(25, 16, 34, 0) 30%, rgba(25, 16, 34, 0) 70%, rgba(25, 16, 34, 0.8) 100%);
+        }
+        
+        .scan-corner {
+            position: absolute;
+            width: 48px;
+            height: 48px;
+            border-color: #7f13ec; /* Primary Purple */
+            border-style: solid;
+            filter: drop-shadow(0 0 8px rgba(127, 19, 236, 0.6));
+        }
+
+        /* Gradient border effect simulation for corners */
+        .scan-corner-tl {
+            top: 0;
+            left: 0;
+            border-width: 6px 0 0 6px;
+            border-top-left-radius: 24px;
+            border-top-color: #7f13ec;
+            border-left-color: #ff6b00; /* Orange accent mix */
+        }
+        
+        .scan-corner-tr {
+            top: 0;
+            right: 0;
+            border-width: 6px 6px 0 0;
+            border-top-right-radius: 24px;
+            border-top-color: #7f13ec;
+            border-right-color: #7f13ec;
+        }
+        
+        .scan-corner-bl {
+            bottom: 0;
+            left: 0;
+            border-width: 0 0 6px 6px;
+            border-bottom-left-radius: 24px;
+            border-bottom-color: #7f13ec;
+            border-left-color: #7f13ec;
+        }
+        
+        .scan-corner-br {
+            bottom: 0;
+            right: 0;
+            border-width: 0 6px 6px 0;
+            border-bottom-right-radius: 24px;
+            border-bottom-color: #ff6b00; /* Orange accent mix */
+            border-right-color: #7f13ec;
+        }
+
+        .scanning-line {
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #ff6b00, transparent);
+            position: absolute;
+            top: 50%;
+            left: 0;
+            box-shadow: 0 0 15px #ff6b00;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-dark font-display antialiased h-screen w-full overflow-hidden text-white selection:bg-primary/30">
+<!-- Camera View Container -->
+<div class="relative w-full h-full flex flex-col">
+<!-- Background Image simulating Camera Feed -->
+<!-- In a real app, this would be the camera output stream -->
+<div class="absolute inset-0 z-0 bg-cover bg-center bg-no-repeat" data-alt="Blurred background representing camera view of a city street at night" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBh4AyDIgUmgWvaObCov9-_KwWrpsa_IvRbYv_fFTRTiM3qzqSopXtASlBNQLuLRdAo4C8qntPf_FrpSuW1FEmvbcLTyDr6EBWVt9AkenMfRMQbBsCzxx8HJSGYbkZUimIN1tZDC2N08LcM6l15COtuyfY6_6u71_f8fwcCgdX7EABNCA3AlAE35kZgyfSEBLCuojBAR6tLHNPVBCHT3ep2-9NayEbuTcbTYFUliH7e9vRN7tXx1jp8Ttt8dqcEC4PGKXKI8h3n9Z0');">
+</div>
+<!-- Dark Overlay for Readability -->
+<div class="absolute inset-0 z-10 bg-black/40 backdrop-blur-[2px]"></div>
+<!-- Vignette Overlay -->
+<div class="absolute inset-0 z-10 camera-overlay pointer-events-none"></div>
+<!-- Content Layer -->
+<div class="relative z-20 flex flex-col h-full justify-between p-6 pb-10 safe-area-inset-bottom">
+<!-- Top App Bar -->
+<div class="flex items-center justify-between pt-8">
+<!-- Flash Button -->
+<button class="group flex items-center justify-center w-12 h-12 rounded-full bg-black/30 backdrop-blur-md border border-white/10 hover:bg-white/10 transition-colors active:scale-95">
+<span class="material-symbols-outlined text-white transition-colors group-hover:text-yellow-300" style="font-size: 24px;">flash_on</span>
+</button>
+<!-- Gallery Button -->
+<button class="group flex items-center justify-center w-12 h-12 rounded-full bg-black/30 backdrop-blur-md border border-white/10 hover:bg-white/10 transition-colors active:scale-95">
+<span class="material-symbols-outlined text-white" style="font-size: 24px;">image</span>
+</button>
+</div>
+<!-- Central Scanning Area -->
+<div class="flex-1 flex flex-col items-center justify-center -mt-16">
+<!-- Scanning Reticle -->
+<div class="relative w-72 h-72 mb-8">
+<!-- Corners -->
+<div class="scan-corner scan-corner-tl"></div>
+<div class="scan-corner scan-corner-tr"></div>
+<div class="scan-corner scan-corner-bl"></div>
+<div class="scan-corner scan-corner-br"></div>
+<!-- Inner glow for effect -->
+<div class="absolute inset-0 rounded-3xl border border-white/5 bg-white/5 animate-pulse"></div>
+<!-- Animated Scanning Line -->
+<div class="scanning-line"></div>
+</div>
+<!-- Guidance Text -->
+<div class="text-center space-y-4">
+<p class="text-white/90 text-lg font-bold leading-normal tracking-wide drop-shadow-md">
+                        Point at an UmiGo QR code to connect
+                    </p>
+<!-- Scanning Chip -->
+<div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-black/40 backdrop-blur-xl border border-primary/30 shadow-lg shadow-primary/10">
+<!-- Custom CSS Spinner -->
+<div class="w-4 h-4 border-2 border-primary/30 border-t-accent-orange rounded-full animate-spin"></div>
+<span class="text-sm font-medium text-white tracking-wide">Scanning...</span>
+</div>
+</div>
+</div>
+<!-- Bottom Action Panel / Auto-Follow Banner -->
+<div class="w-full">
+<!-- ActionPanel Component -->
+<div class="@container">
+<div class="flex flex-col gap-4 rounded-xl border border-white/10 bg-black/60 backdrop-blur-xl p-5 shadow-2xl shadow-black/50">
+<div class="flex items-center justify-between gap-4">
+<div class="flex items-center gap-4">
+<!-- Icon container -->
+<div class="flex items-center justify-center w-12 h-12 rounded-full bg-primary/20 shrink-0">
+<span class="material-symbols-outlined text-primary" style="font-size: 24px;">link</span>
+</div>
+<div class="flex flex-col">
+<p class="text-white text-base font-bold leading-tight">Auto-following is ON</p>
+<p class="text-white/60 text-sm font-normal leading-normal mt-0.5">You will instantly connect with the scanned user</p>
+</div>
+</div>
+<!-- Toggle Switch -->
+<label class="relative flex h-[32px] w-[52px] cursor-pointer items-center rounded-full border border-white/10 bg-black/50 p-1 has-[:checked]:justify-end has-[:checked]:bg-primary has-[:checked]:border-primary transition-colors duration-200">
+<div class="h-6 w-6 rounded-full bg-white shadow-sm transition-all"></div>
+<input checked="" class="invisible absolute" type="checkbox"/>
+</label>
+</div>
+</div>
+</div>
+<!-- Spacer for Home Indicator -->
+<div class="h-4"></div>
+</div>
+</div>
+</div>
+</body></html>

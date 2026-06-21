@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>UmiGo Share Profile</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#13b6ec",
+                        "background-light": "#f6f8f8",
+                        "background-dark": "#101d22",
+                        "surface-dark": "#16262c",
+                    },
+                    fontFamily: {
+                        "display": ["Plus Jakarta Sans", "sans-serif"]
+                    },
+                    borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "2xl": "1rem", "3xl": "1.5rem", "full": "9999px" },
+                    boxShadow: {
+                        "neon": "0 0 20px rgba(19, 182, 236, 0.4)",
+                        "card-glow": "0 10px 30px -5px rgba(0, 0, 0, 0.5)",
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        
+        /* Glassmorphism utility */
+        .glass-panel {
+            background: rgba(16, 29, 34, 0.92);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="font-display antialiased text-white bg-background-dark h-screen w-full overflow-hidden relative selection:bg-primary selection:text-white">
+<!-- Blurred Background Context (Simulating the underlying Public Profile) -->
+<!-- We simulate a dark mode environment for the background as requested by visual style -->
+<div class="absolute inset-0 z-0 bg-cover bg-center" data-alt="blurred cityscape background with neon lights" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBGDYN9Xpg9hQmZTgVW2BkG7KFEUajGBaomDhOMQeDYmWT-ftqEfp0dDZIh0fw6qtKiGZRWGLe2PEskTMVbzL9gxkHUSvein3ZGL39js-BisDaoZoeVhH0fzxDI2nzH1ftdBEQ4W__5MgYmUDVOf4BVNc5oeOBXwPovIifCKJQMlAKhxyIOpohsU8tKa6jp5fLhMCagZg9fGPY1rWzYsR4PmHFldPFsxMxYSWvf20NBR4etmIW22mbvVWC4FZr9NgkQBMGVFmuDJGU');">
+<div class="absolute inset-0 bg-[#0d1518]/70 backdrop-blur-sm"></div>
+</div>
+<!-- Bottom Sheet Overlay Container -->
+<div class="absolute inset-0 z-10 flex flex-col justify-end">
+<!-- The Bottom Sheet -->
+<!-- Using rounded-t-[32px] for the 24px+ rounded corners look -->
+<div class="glass-panel w-full rounded-t-[32px] px-6 pb-safe pt-2 shadow-2xl relative flex flex-col max-h-[92vh] animate-slide-up">
+<!-- Drag Handle -->
+<div class="w-full flex justify-center pb-6 pt-3 cursor-grab active:cursor-grabbing">
+<div class="w-12 h-1.5 bg-white/20 rounded-full"></div>
+</div>
+<!-- Header -->
+<div class="text-center mb-6">
+<h3 class="text-xl font-bold tracking-tight text-white">Share your UmiGo Identity</h3>
+</div>
+<!-- 1. Profile Preview Card (Social Business Card) -->
+<!-- We use a gradient background on the parent to create the border effect -->
+<div class="relative p-[3px] rounded-2xl bg-gradient-to-br from-violet-600 via-fuchsia-500 to-orange-400 mb-8 shadow-card-glow transform transition-transform hover:scale-[1.01] duration-300">
+<!-- Inner Card Content -->
+<div class="bg-[#131f24] rounded-[13px] p-5 relative overflow-hidden">
+<!-- Subtle inner glow decoration -->
+<div class="absolute top-0 right-0 w-40 h-40 bg-primary/10 rounded-full blur-3xl -mr-16 -mt-16 pointer-events-none"></div>
+<div class="flex items-start justify-between gap-4 relative z-10">
+<div class="flex items-center gap-4">
+<!-- Avatar -->
+<div class="relative">
+<div class="w-[72px] h-[72px] rounded-full p-[2px] bg-gradient-to-tr from-white/20 to-white/5">
+<img alt="User profile picture" class="w-full h-full rounded-full object-cover border-2 border-[#131f24]" data-alt="portrait of a young woman with neon lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAloXSuE6yyVDbTXZ4iX3r723uBhtjVx3snrIG3ODyhmpjKfjcyzHqVFZFOoSiOZGeVtt_lUrKM7Rzn_w_GRE0PCq0-BJzcdtnjt7_NNgpThnQUgEPM4HxT0C6h6v9lQF2_OA0ulNe4C29egnrqjW2WzeYENPge1cuLo5naAtO8CQkyxYe9O9ytKM6W3v3AlGkI-eoFvDKXQBGWALTWg-Av1bGWWfwRjqNuya-rKpDeJaUKF6j-lhOLfPUcidakqf6m9NAXSEvTIn0"/>
+</div>
+<!-- Level Badge -->
+<div class="absolute -bottom-2 -right-2 bg-[#131f24] p-1 rounded-full">
+<div class="bg-gradient-to-r from-violet-600 to-primary text-[10px] font-bold px-2.5 py-0.5 rounded-full text-white shadow-sm whitespace-nowrap">
+                                        Lvl 12
+                                    </div>
+</div>
+</div>
+<!-- User Info -->
+<div class="flex flex-col justify-center">
+<h4 class="text-lg font-extrabold text-white leading-tight">@Sofia_Loves_Tacos</h4>
+<p class="text-xs text-gray-400 font-medium mt-0.5">Explorer • Mexico City</p>
+<!-- Interest Tags -->
+<div class="flex flex-wrap gap-1.5 mt-2.5">
+<span class="text-[10px] font-semibold px-2 py-1 bg-white/5 border border-white/5 rounded-md text-gray-300">#Music</span>
+<span class="text-[10px] font-semibold px-2 py-1 bg-white/5 border border-white/5 rounded-md text-gray-300">#Travel</span>
+<span class="text-[10px] font-semibold px-2 py-1 bg-white/5 border border-white/5 rounded-md text-gray-300">#Design</span>
+</div>
+</div>
+</div>
+<!-- QR Code -->
+<div class="flex-shrink-0 bg-white p-1.5 rounded-xl shadow-inner">
+<img alt="Profile QR Code" class="w-14 h-14 mix-blend-multiply opacity-90" data-alt="black and white QR code pattern" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA7AU1R5XIutppeEVKNeLOmgRuI1vUwvPl5r34HEnWklG6nucGz505Ei7aFUCkZZup-sEpD4r4ixkMjeXkh4bxwaxL0e65s-tgDk0rHuHySu6EKJF-YkcL4_rUdRc7yx2a1BHjlsJPjZpSeS4Pu7csbWb0hhUU72C63zjTLwy6Z5KaTYmdkMRrqAb1v5bDlWU2XO0KVqUZYQek0uh5Dhqg_MWIglqNH7c7CLflQQjpP5wGLLU_2ZvomBox9_GFBmpb1zKSL3nD90cY"/>
+</div>
+</div>
+</div>
+</div>
+<!-- Scrollable Content Container -->
+<div class="flex-1 overflow-y-auto no-scrollbar -mx-6 px-6 pb-24">
+<!-- 2. Sharing Channels -->
+<div class="mb-9">
+<h5 class="text-sm font-semibold text-gray-400 mb-4 tracking-wide">Share externally</h5>
+<div class="grid grid-cols-4 gap-2 sm:gap-4">
+<!-- WhatsApp -->
+<button class="flex flex-col items-center gap-2 group w-full">
+<div class="w-14 h-14 rounded-full bg-[#25D366]/10 flex items-center justify-center group-hover:bg-[#25D366]/20 transition-all duration-300 border border-[#25D366]/20 group-hover:scale-110">
+<span class="material-symbols-outlined text-[#25D366]" style="font-size: 26px;">chat_bubble</span>
+</div>
+<span class="text-xs text-gray-300 font-medium group-hover:text-white transition-colors">WhatsApp</span>
+</button>
+<!-- Instagram Stories -->
+<button class="flex flex-col items-center gap-2 group w-full">
+<div class="w-14 h-14 rounded-full bg-pink-500/10 flex items-center justify-center group-hover:bg-pink-500/20 transition-all duration-300 border border-pink-500/20 group-hover:scale-110">
+<span class="material-symbols-outlined text-pink-500" style="font-size: 26px;">camera_alt</span>
+</div>
+<span class="text-xs text-gray-300 font-medium group-hover:text-white transition-colors">Stories</span>
+</button>
+<!-- Facebook -->
+<button class="flex flex-col items-center gap-2 group w-full">
+<div class="w-14 h-14 rounded-full bg-blue-600/10 flex items-center justify-center group-hover:bg-blue-600/20 transition-all duration-300 border border-blue-600/20 group-hover:scale-110">
+<span class="material-symbols-outlined text-blue-500" style="font-size: 26px;">public</span>
+</div>
+<span class="text-xs text-gray-300 font-medium group-hover:text-white transition-colors">Facebook</span>
+</button>
+<!-- Copy Link -->
+<button class="flex flex-col items-center gap-2 group w-full">
+<div class="w-14 h-14 rounded-full bg-white/5 flex items-center justify-center group-hover:bg-white/10 transition-all duration-300 border border-white/10 group-hover:scale-110">
+<span class="material-symbols-outlined text-white/80" style="font-size: 26px;">link</span>
+</div>
+<span class="text-xs text-gray-300 font-medium group-hover:text-white transition-colors">Copy Link</span>
+</button>
+</div>
+</div>
+<!-- 3. In-App Sharing (Recent Contacts) -->
+<div class="mb-4">
+<h5 class="text-sm font-semibold text-gray-400 mb-4 tracking-wide">Send to friends</h5>
+<div class="flex gap-3 overflow-x-auto no-scrollbar pb-4 snap-x">
+<!-- Friend Item -->
+<div class="flex flex-col items-center gap-2 min-w-[76px] snap-start group cursor-pointer">
+<div class="relative">
+<div class="w-14 h-14 rounded-full p-[1px] bg-gradient-to-b from-primary/50 to-transparent group-hover:from-primary group-hover:to-primary/50 transition-colors">
+<img alt="Friend avatar" class="w-full h-full rounded-full border-2 border-[#16262c] object-cover" data-alt="avatar of a smiling man" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB0eN62USQzLgfpDnw0Hx55vcgJw6MF2OUEi5QrzikHYz2NXWmXDWfV8bM-iQ5RVk1OGcvHRTlDlvF8J5aoZUdzcTXpBf3ElOGS-i_sS8H27x3TOdXEEoyZ79jCnkO3Yz3WAvmS0j930FIcLZ-cKUhw8cInsL66yhOfp3yf4OXEDeO_QYTG2qFIxn_KE6ZTkQZIzCjOyefalBSNF6hZxawCa2gDmDLVK2VTtqv4eE5AblEAqTdCe0sQhoUZZAbHyGDXKC6cvVq2hHo"/>
+</div>
+<div class="absolute bottom-0 right-0 w-3.5 h-3.5 bg-green-500 rounded-full border-2 border-[#16262c]"></div>
+</div>
+<span class="text-xs text-gray-200 font-medium truncate w-full text-center">Mateo</span>
+<button class="bg-primary/10 hover:bg-primary text-primary hover:text-[#101d22] text-[10px] font-bold py-1.5 px-3.5 rounded-full transition-all duration-300 active:scale-95">
+                                Send
+                            </button>
+</div>
+<!-- Friend Item -->
+<div class="flex flex-col items-center gap-2 min-w-[76px] snap-start group cursor-pointer">
+<div class="relative">
+<div class="w-14 h-14 rounded-full p-[1px] bg-gradient-to-b from-primary/50 to-transparent group-hover:from-primary group-hover:to-primary/50 transition-colors">
+<img alt="Friend avatar" class="w-full h-full rounded-full border-2 border-[#16262c] object-cover" data-alt="avatar of a young woman" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC15s82iy-Mo_z8fhCIxRMrOydD3al0gI0u1ZP8e0NY8Kj131EkkNcytDfWWJgddvJvqA1tOWsxZTDm0yQvAme5A5QVacFmXRM16SGLKkBcTnE7vOcvuGqyZaRX_fJt3NuezFz1r8Tu2uJG8mzEDLSg1SMA6W2_Fpnk9LNd2DU_pHbOQYlvn5M0vIyI2plUdlXEavVcExT7BArv1XobxNxzhLFFtZb2U-6GKcTYSDkRlBH3ppJM9ti6hfM6ZZuWjPW8s6UkPwO3tUQ"/>
+</div>
+<div class="absolute bottom-0 right-0 w-3.5 h-3.5 bg-green-500 rounded-full border-2 border-[#16262c]"></div>
+</div>
+<span class="text-xs text-gray-200 font-medium truncate w-full text-center">Lucia</span>
+<button class="bg-primary/10 hover:bg-primary text-primary hover:text-[#101d22] text-[10px] font-bold py-1.5 px-3.5 rounded-full transition-all duration-300 active:scale-95">
+                                Send
+                            </button>
+</div>
+<!-- Friend Item -->
+<div class="flex flex-col items-center gap-2 min-w-[76px] snap-start group cursor-pointer">
+<div class="relative">
+<div class="w-14 h-14 rounded-full p-[1px] bg-gradient-to-b from-primary/50 to-transparent group-hover:from-primary group-hover:to-primary/50 transition-colors">
+<img alt="Friend avatar" class="w-full h-full rounded-full border-2 border-[#16262c] object-cover" data-alt="avatar of a man in a hat" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAjY44YL7Tlso2X7oFZNlCotNyV1T6tl_dEgu6aQRcy3zCBXgdGEPIxSNnptvfmlHuuQLFQsJulWGnPhSEJCSOtMxC-ldYi6ZyHJjm0fvja7l-qRYMSitmCYvtWR55r290ZeOvWFavqZz4lhIH5Wt1q8eU6FffhwGdZym9HlD6X9XTNKWGw8w3nW5p1oCKC0aWKxJs21BhjZSvHzRupx9xImn-aqzGK3rUOWmCsKsD3kf6sc-0q3UAiqL6swX14JPvV4qC4RUNHKaw"/>
+</div>
+<div class="absolute bottom-0 right-0 w-3.5 h-3.5 bg-gray-500 rounded-full border-2 border-[#16262c]"></div>
+</div>
+<span class="text-xs text-gray-200 font-medium truncate w-full text-center">Diego</span>
+<button class="bg-primary/10 hover:bg-primary text-primary hover:text-[#101d22] text-[10px] font-bold py-1.5 px-3.5 rounded-full transition-all duration-300 active:scale-95">
+                                Send
+                            </button>
+</div>
+<!-- Friend Item -->
+<div class="flex flex-col items-center gap-2 min-w-[76px] snap-start group cursor-pointer">
+<div class="relative">
+<div class="w-14 h-14 rounded-full p-[1px] bg-gradient-to-b from-primary/50 to-transparent group-hover:from-primary group-hover:to-primary/50 transition-colors">
+<img alt="Friend avatar" class="w-full h-full rounded-full border-2 border-[#16262c] object-cover" data-alt="avatar of a woman looking sideways" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBOvcTGOAuwzsQg-pCsib6akIkIKF9oyz4ciX7bzT6RfgaMcW42ia5pK-zQfvUWkWKGSEUmGZdiX90SKHvYD_vXhuc-BTu4zDPa8Cf_NHeE3r_fYGl3eqVZ1LBQ8hLtha7CmsCDmFGziMMOJYjM1cHQFQaOgNRKEWHlwX21aq1SEUQ-uqLiRX7r5ft3ExbiSZ9jDMNdVubGJzZb-ZHEivyW-CxzP3ZQKBP90wus8yUXCzDXOKIRwVFQjDioI96Ur4MEF2JtI1Z0Y08"/>
+</div>
+<div class="absolute bottom-0 right-0 w-3.5 h-3.5 bg-gray-500 rounded-full border-2 border-[#16262c]"></div>
+</div>
+<span class="text-xs text-gray-200 font-medium truncate w-full text-center">Val</span>
+<button class="bg-primary/10 hover:bg-primary text-primary hover:text-[#101d22] text-[10px] font-bold py-1.5 px-3.5 rounded-full transition-all duration-300 active:scale-95">
+                                Send
+                            </button>
+</div>
+<!-- Friend Item -->
+<div class="flex flex-col items-center gap-2 min-w-[76px] snap-start group cursor-pointer">
+<div class="relative">
+<div class="w-14 h-14 rounded-full p-[1px] bg-gradient-to-b from-primary/50 to-transparent group-hover:from-primary group-hover:to-primary/50 transition-colors">
+<img alt="Friend avatar" class="w-full h-full rounded-full border-2 border-[#16262c] object-cover" data-alt="avatar of a man" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD5K_m_55T-kzEf4RnZjLF7U0YWH1RengcvlrEVpfysnFCKJlREUT2askSM-ngkZk66XS7TKEaZ3nmtDb1St68qRIw3g2rzkyQCDFIlnmQx5OWLSeb_XDCmOGdscLgApMSk1F4aJAq0ZmDksdRkRZZ1_9Pp-ICjLh0FGW0Tg4r4JdniEnwa6wEyL4CB0a3LoXTn1Yla1kPFdo2DUXPg7W8kUGqwiKVpWI_ZMRsxAnRCNFndXp1ADQbEmW3A-v3Ew_5At3wGZ28Rpwc"/>
+</div>
+</div>
+<span class="text-xs text-gray-200 font-medium truncate w-full text-center">Juan</span>
+<button class="bg-primary/10 hover:bg-primary text-primary hover:text-[#101d22] text-[10px] font-bold py-1.5 px-3.5 rounded-full transition-all duration-300 active:scale-95">
+                                Send
+                            </button>
+</div>
+</div>
+</div>
+</div>
+<!-- 4. Call to Action (Fixed at bottom of sheet content) -->
+<!-- Using absolute positioning to pin to bottom of container with padding -->
+<div class="absolute bottom-0 left-0 right-0 p-6 bg-gradient-to-t from-[#101d22] via-[#101d22] to-transparent">
+<button class="w-full bg-primary hover:bg-[#3ecbf6] active:bg-[#0ea5d6] text-[#101d22] font-bold py-4 rounded-xl flex items-center justify-center gap-2 transition-all duration-200 shadow-neon transform active:scale-[0.98]">
+<span class="material-symbols-outlined" style="font-size: 22px; font-variation-settings: 'wght' 600;">download</span>
+                    Download Card
+                </button>
+</div>
+</div>
+</div>
+</body></html>

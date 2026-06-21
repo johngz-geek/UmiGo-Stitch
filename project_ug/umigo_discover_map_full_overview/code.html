@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>UmiGo Map Mode</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Spline+Sans:wght@300;400;500;600;700&amp;family=Noto+Sans:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#ff00ff", // Magenta
+                        "primary-dim": "#cc00cc",
+                        "secondary": "#FF8000", // Orange
+                        "accent-green": "#4CAF50",
+                        "background-light": "#fafafa",
+                        "background-dark": "#141315", // Deepest Dark
+                        "surface-dark": "#262528", // Surface
+                        "text-grey": "#B0B0B0",
+                    },
+                    fontFamily: {
+                        "display": ["Spline Sans", "sans-serif"],
+                        "body": ["Noto Sans", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.5rem", "lg": "1rem", "xl": "1.5rem", "full": "9999px"},
+                    boxShadow: {
+                        'neon': '0 0 10px rgba(255, 0, 255, 0.5), 0 0 20px rgba(255, 0, 255, 0.3)',
+                        'neon-orange': '0 0 10px rgba(255, 128, 0, 0.5), 0 0 20px rgba(255, 128, 0, 0.3)',
+                        'inner-glow': 'inset 0 0 20px rgba(255, 255, 255, 0.05)',
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        /* Custom scrollbar hiding for the horizontal carousel */
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-dark text-white font-display overflow-hidden h-screen w-full relative selection:bg-primary selection:text-white">
+<!-- LAYER 1: The Map Background -->
+<div class="absolute inset-0 w-full h-full z-0 overflow-hidden bg-[#141315]">
+<!-- Dark Stylized Map Image -->
+<div class="absolute inset-0 w-full h-full bg-cover bg-center opacity-40 mix-blend-luminosity grayscale contrast-125 brightness-75" data-alt="Dark stylized street map of a city layout with minimal details" data-location="Mexico City" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBEhGYZEtn5Xlz0aYr4JihdtoGYOfvkrF0mboMtb9XstY7Q63pLeyWtE5PTuEtEREDNcF4qDWW2npAjHkU2ThEB3aoLNZ2toUcGh86jVaidTwL5e_IoqXw9ry_hVg87cskk5Q5A37O-8AHWHU7RjMYBi72hEo5PwT5xV7zBa-N6XNAig63Icl_dxrdRiMWt1lwwAup5qbwIjNXb4287I1JQE1XLp2qlWZ-ktTDcB6gS6-JL6J8JjcB-hz5y09Zqnan327JNnaKeJCo");'>
+</div>
+<!-- Gradient Overlay for atmosphere -->
+<div class="absolute inset-0 bg-gradient-to-b from-[#141315]/80 via-transparent to-[#141315]/90 pointer-events-none"></div>
+</div>
+<!-- LAYER 2: Map Social Pins (Absolute Positioning to simulate map locations) -->
+<div class="absolute inset-0 z-10 w-full h-full overflow-hidden pointer-events-none">
+<!-- PIN 1: Voice Room (Top Leftish) -->
+<div class="absolute top-[25%] left-[15%] flex flex-col items-center gap-1 pointer-events-auto cursor-pointer group">
+<div class="relative flex items-center justify-center size-14 rounded-full bg-gradient-to-br from-primary to-secondary shadow-neon-orange ring-2 ring-white/20">
+<span class="material-symbols-outlined text-white drop-shadow-md" style="font-size: 24px;">graphic_eq</span>
+<!-- Simulated Wave Animation (Static Ring for No-JS constraint) -->
+<div class="absolute inset-0 -m-1.5 rounded-full border border-primary/40"></div>
+<div class="absolute inset-0 -m-3 rounded-full border border-primary/20"></div>
+</div>
+<div class="bg-surface-dark/90 backdrop-blur-md px-3 py-1 rounded-full border border-white/10 shadow-lg translate-y-2 opacity-0 group-hover:opacity-100 transition-opacity">
+<p class="text-xs font-bold whitespace-nowrap">K-Pop Talk 🎤</p>
+</div>
+</div>
+<!-- PIN 2: Person (Top Rightish) -->
+<div class="absolute top-[32%] right-[10%] flex flex-col items-center pointer-events-auto cursor-pointer">
+<div class="relative size-12 rounded-full border-2 border-surface-dark shadow-lg">
+<div class="w-full h-full rounded-full bg-cover bg-center" data-alt="User avatar of a young woman with pink hair" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAS-BQT-WCxioTdqiJJP0rySD4yvw3CSPUbho5iYZQZU1vgd-JkE_MXmnClc5pQ-shpbn-xF5j0FAAQY759bDGSUR8otbiXjMRXh-uBvydSj1CO13VkosSuuCI2NnEnpapZBeLl4ZbtCbfOnhGKZ-kfHJr0RMhlmw4xzTtLQ8JQbGh4he41iaSQaSwpknJOQHsr3R501tLFKrqlsjBIfI7Oemzt4lyuryKXUsOu6nW2NHn2MBq3z9BACrzfmWguEifrXGrwUW-Alj8");'></div>
+<div class="absolute bottom-0 right-0 size-3.5 bg-accent-green rounded-full border-2 border-surface-dark"></div>
+</div>
+<span class="mt-1 text-[10px] font-medium bg-black/50 px-2 py-0.5 rounded text-white/90 backdrop-blur-sm">Sofia_mx</span>
+</div>
+<!-- PIN 3: Voice Room (Bottom Leftish) -->
+<div class="absolute bottom-[35%] left-[8%] flex flex-col items-center gap-1 pointer-events-auto cursor-pointer group">
+<div class="relative flex items-center justify-center size-12 rounded-full bg-surface-dark shadow-lg ring-1 ring-white/10">
+<div class="absolute inset-0 bg-gradient-to-tr from-primary/20 to-transparent rounded-full"></div>
+<span class="material-symbols-outlined text-primary" style="font-size: 20px;">local_fire_department</span>
+</div>
+<div class="bg-surface-dark/90 backdrop-blur-md px-3 py-1 rounded-full border border-white/10 shadow-lg translate-y-2 opacity-100">
+<p class="text-xs font-bold whitespace-nowrap text-secondary">Trending 🔥</p>
+</div>
+</div>
+<!-- PIN 4: Person (Bottom Rightish) -->
+<div class="absolute bottom-[40%] right-[20%] flex flex-col items-center pointer-events-auto cursor-pointer">
+<div class="relative size-10 rounded-full border-2 border-surface-dark shadow-lg opacity-80 hover:opacity-100 hover:scale-110 transition-transform">
+<div class="w-full h-full rounded-full bg-cover bg-center" data-alt="User avatar of a man with glasses" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDwvGFaJBl7TlBbXnWgxqKqNvaW8C1G2hCNsF4iRqQTtwvYOSXHNFuyjImlCORifwTZH1Oip2u5wdSIg_Tl82IkkQejLy-WNxiVgh8735GYRgYuoRxY5jKijJj_Opi6PNI9U6ZFjzaWXzRoDLum6D4eBDdHk35bRZeut-1akU_L6a7cLaqYN_M2W6Nb_yOasusVJ2WKaP4UUmfeSfUlvJOl5oxlIcjxP4jqQG8LrbWmoivtgZsCQvDa5MiafBvT_Em3jsEEV3HJ7wE");'></div>
+<div class="absolute bottom-0 right-0 size-3 bg-accent-green rounded-full border-2 border-surface-dark"></div>
+</div>
+</div>
+<!-- PIN 5: Another Room (Far Top) -->
+<div class="absolute top-[15%] left-[45%] flex flex-col items-center gap-1 pointer-events-auto cursor-pointer opacity-70">
+<div class="relative flex items-center justify-center size-10 rounded-full bg-gradient-to-br from-secondary to-primary shadow-neon ring-1 ring-white/10">
+<span class="material-symbols-outlined text-white" style="font-size: 18px;">music_note</span>
+</div>
+</div>
+<!-- CENTER: YOU Indicator -->
+<div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-0 flex items-center justify-center pointer-events-none">
+<!-- Static Pulse Rings (Representing Radial Pulse) -->
+<div class="absolute size-64 bg-primary/5 rounded-full blur-xl"></div>
+<div class="absolute size-32 border border-primary/20 rounded-full"></div>
+<div class="absolute size-20 bg-primary/10 rounded-full shadow-neon"></div>
+<!-- Core Marker -->
+<div class="relative size-6 bg-white rounded-full border-[3px] border-primary shadow-[0_0_15px_rgba(255,0,255,0.8)] z-10 flex items-center justify-center">
+<div class="size-1.5 bg-primary rounded-full"></div>
+</div>
+<!-- Direction Cone (simulating facing direction) -->
+<div class="absolute w-24 h-24 bg-gradient-to-t from-primary/20 to-transparent rounded-full top-1/2 left-1/2 -translate-x-1/2 -translate-y-full clip-path-cone transform -rotate-45 origin-bottom blur-sm opacity-50"></div>
+</div>
+</div>
+<!-- LAYER 3: UI Overlay (Floating Controls) -->
+<div class="relative z-20 flex flex-col h-full pointer-events-none">
+<!-- Top Header -->
+<header class="flex items-center justify-between p-4 pt-6 pb-2 pointer-events-auto">
+<!-- Back Button -->
+<button class="size-12 rounded-full bg-surface-dark/40 backdrop-blur-xl border border-white/10 flex items-center justify-center text-white hover:bg-surface-dark/60 transition-colors shadow-lg group">
+<span class="material-symbols-outlined group-hover:-translate-x-0.5 transition-transform">arrow_back</span>
+</button>
+<!-- Filter Toggle -->
+<div class="flex items-center gap-2 bg-surface-dark/40 backdrop-blur-xl border border-white/10 rounded-full p-1.5 shadow-lg">
+<button class="h-9 px-4 rounded-full bg-primary text-white text-sm font-bold shadow-neon flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[18px]">map</span>
+                    All
+                </button>
+<button class="h-9 px-4 rounded-full text-text-grey hover:text-white hover:bg-white/5 text-sm font-medium transition-colors">
+                    Rooms
+                </button>
+<button class="h-9 px-4 rounded-full text-text-grey hover:text-white hover:bg-white/5 text-sm font-medium transition-colors">
+                    People
+                </button>
+</div>
+</header>
+<!-- Empty Middle Space (for map interaction) -->
+<div class="flex-1"></div>
+<!-- Bottom Carousel Container -->
+<div class="w-full pb-8 pointer-events-auto">
+<div class="flex items-center justify-between px-6 mb-3">
+<h3 class="text-white font-display font-bold text-lg tracking-wide drop-shadow-md">Nearest to you</h3>
+<button class="text-xs text-primary font-bold uppercase tracking-wider hover:text-white transition-colors">View List</button>
+</div>
+<!-- Carousel -->
+<div class="flex overflow-x-auto hide-scrollbar px-6 gap-4 pb-4 snap-x snap-mandatory">
+<!-- CARD 1: Voice Room (Active) -->
+<div class="snap-center shrink-0 w-[280px] bg-surface-dark/80 backdrop-blur-xl rounded-xl border border-white/10 p-4 shadow-lg shadow-black/20 group hover:border-primary/50 transition-colors relative overflow-hidden">
+<div class="absolute top-0 right-0 w-16 h-16 bg-primary/20 blur-2xl -mr-8 -mt-8 rounded-full"></div>
+<div class="flex justify-between items-start mb-3">
+<div class="flex -space-x-2">
+<div class="size-8 rounded-full border-2 border-surface-dark bg-gray-600 bg-cover" data-alt="User avatar 1" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuD7tLUEQzmRSoy1t_6msaj2nNSp17TUjSLPu66KalwpqVlu_5UMibq8o6g_JXBUBSiBU6XcDhURndrcmpppgZApEUqaAigPUvIAXlxs4u0m7p50ryyUpHdGqpKAd5R-7SzsVLsIg16Iv5LMu3tdC-NH3AHvZsdYSYo8adLDEyBNb3KPYsLgDnDTGASqTyxOBgfroXwDnXrUoXPquQNU0PcuVPk5xOaM9NKiVi7awM_bf1zDDrODEnozAcXoD1NHG4dtiLrq7EbM9Yw");'></div>
+<div class="size-8 rounded-full border-2 border-surface-dark bg-gray-500 bg-cover" data-alt="User avatar 2" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBQzdNlY1Q9QEen1iccdstFZcP6h5mjintOwRBGnOEyim9xNtACUx1IgkRxtWCvLqinkSyDBHLi2VyF3HwnO-kk_fL9VdAzB6N3eQW0Sjd82lGWX0DQAFfQ41ltPIl6xu9uEItunZvSDC9yQcmEOqTUb3aoLvG1PRqD0n81Tw-w-Ul86e3DuYXbHKbw7iZuMOgqDCBK3oHNjq4ObMB9HxMW2fzzDw2gBjHR5n4xLQzXeecAH6cUT3wRzPw5wurPO-o-O1OTfUYQmVY");'></div>
+<div class="size-8 rounded-full border-2 border-surface-dark bg-surface-dark flex items-center justify-center text-[10px] text-white font-bold">+10</div>
+</div>
+<div class="flex items-center gap-1 bg-black/40 rounded-full px-2 py-0.5 border border-white/5">
+<span class="material-symbols-outlined text-secondary text-[14px]">graphic_eq</span>
+<span class="text-[10px] font-bold text-secondary">LIVE</span>
+</div>
+</div>
+<h4 class="text-white font-bold text-lg leading-tight mb-1 group-hover:text-primary transition-colors">K-Pop Talk 🎤</h4>
+<p class="text-text-grey text-sm font-medium mb-4">12 listening • 0.2km away</p>
+<button class="w-full h-10 bg-gradient-to-r from-primary to-primary-dim rounded-lg text-white text-sm font-bold shadow-neon hover:brightness-110 transition-all flex items-center justify-center gap-2">
+                        Join Room
+                        <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</button>
+</div>
+<!-- CARD 2: Person -->
+<div class="snap-center shrink-0 w-[280px] bg-surface-dark/80 backdrop-blur-xl rounded-xl border border-white/10 p-4 shadow-lg shadow-black/20 hover:border-white/30 transition-colors">
+<div class="flex items-center gap-3 mb-4">
+<div class="relative">
+<div class="size-12 rounded-full bg-cover bg-center" data-alt="Mateo profile picture" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBdTqcRL7iJC3D-1Va8o4eyQSj-NveWZ1RkV6m_IeIrtVFg3VnPqdi-IB12VsoYt2VnejkZzV4MAygmRoYbeTXRVIVo9F7mItCLlp4126Z0gKJouFrUB0cXB2hR9OUyvBLxgW5IZ_Ka2xkv1elzm7JOrIU6ccVH-iU1sIxcBMbfI8whAEFmVc0cCP40UpskJTw3-TkcX8A9RAwvRM5HPbT1afgNusr0jS2o9MpU_ocIyIh3M5lMSjy3ovoWlaW5Gd8gKhkxeZonLpY");'></div>
+<div class="absolute bottom-0 right-0 size-3 bg-accent-green rounded-full border-2 border-surface-dark"></div>
+</div>
+<div>
+<h4 class="text-white font-bold text-base">Mateo_99</h4>
+<p class="text-text-grey text-xs">Gaming • Music</p>
+</div>
+</div>
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-1 text-text-grey">
+<span class="material-symbols-outlined text-[16px]">location_on</span>
+<span class="text-xs">0.5 km away</span>
+</div>
+<button class="size-10 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 flex items-center justify-center text-white transition-colors">
+<span class="material-symbols-outlined">chat_bubble</span>
+</button>
+</div>
+</div>
+<!-- CARD 3: Voice Room -->
+<div class="snap-center shrink-0 w-[280px] bg-surface-dark/80 backdrop-blur-xl rounded-xl border border-white/10 p-4 shadow-lg shadow-black/20 hover:border-secondary/50 transition-colors relative overflow-hidden">
+<div class="absolute top-0 right-0 w-16 h-16 bg-secondary/20 blur-2xl -mr-8 -mt-8 rounded-full"></div>
+<div class="flex justify-between items-start mb-3">
+<div class="flex -space-x-2">
+<div class="size-8 rounded-full border-2 border-surface-dark bg-gray-600 bg-cover" data-alt="User avatar 3" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuC1Zy5kLogGUiFOdF-15lyfeqy_HeY9O9EwAb-Rp2vGGweomGhRoT0eDgOOBGwRiBXXyNOn1aTGzUypzByAnzjGKSwkLp9hqSLNKmnV33lsDx0t_BRTl8LlNjwKvc7OXaFeY2V0C3-Gc4_p3MSqtJSojdZZNG3CSPOmM-4oXapI0pmUsJztMqoMEs7DvbGpfYDZlcEx-ZKY7XeVkaq6y4j0jHGJnYZVUrUtShwKIA76qo9O_GRWvehYy1FtAm31bGpBmWhFO2AZCPA");'></div>
+<div class="size-8 rounded-full border-2 border-surface-dark bg-surface-dark flex items-center justify-center text-[10px] text-white font-bold">+3</div>
+</div>
+<div class="flex items-center gap-1 bg-black/40 rounded-full px-2 py-0.5 border border-white/5">
+<span class="material-symbols-outlined text-secondary text-[14px]">local_fire_department</span>
+<span class="text-[10px] font-bold text-secondary">HOT</span>
+</div>
+</div>
+<h4 class="text-white font-bold text-lg leading-tight mb-1">Late Night Vibez 🌙</h4>
+<p class="text-text-grey text-sm font-medium mb-4">5 listening • 1.2km away</p>
+<button class="w-full h-10 bg-white/5 border border-white/10 rounded-lg text-white text-sm font-bold hover:bg-white/10 transition-all flex items-center justify-center gap-2">
+                        Peek Inside
+                    </button>
+</div>
+</div>
+</div>
+</div>
+</body></html>

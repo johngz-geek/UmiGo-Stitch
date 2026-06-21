@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>UmiGo Profile Scan &amp; Connect</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#7f13ec",
+                        "accent": "#FF8C00", // Orange accent
+                        "background-light": "#f7f6f8",
+                        "background-dark": "#121212", // Deep charcoal/black
+                        "card-dark": "#1E1E1E",
+                        "text-secondary": "#ad92c9",
+                    },
+                    fontFamily: {
+                        "display": ["Plus Jakarta Sans", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "1rem", "lg": "2rem", "xl": "3rem", "full": "9999px"},
+                    boxShadow: {
+                        'glow': '0 0 40px -5px rgba(127, 19, 236, 0.5)',
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-dark text-white font-display antialiased selection:bg-primary selection:text-white overflow-x-hidden">
+<div class="relative flex min-h-screen w-full flex-col max-w-md mx-auto bg-background-dark">
+<div class="flex items-center justify-between p-4 pt-6">
+<button class="flex items-center justify-center w-10 h-10 rounded-full bg-white/5 hover:bg-white/10 transition-colors">
+<span class="material-symbols-outlined text-white" style="font-size: 24px;">arrow_back</span>
+</button>
+<span class="text-sm font-bold tracking-widest uppercase text-white/60">Profile Code</span>
+<div class="w-10"></div>
+</div>
+<div class="flex-1 flex flex-col items-center w-full px-6 pt-2 pb-6">
+<div class="flex flex-col items-center gap-3 mb-6 w-full animate-in fade-in slide-in-from-bottom-4 duration-500">
+<div class="relative">
+<div class="w-24 h-24 rounded-full bg-cover bg-center border-2 border-white/10 shadow-xl" data-alt="Matias Gomez Avatar" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAis-fyvwFkEerkEC98-Z84BvkZgrBbcRANU8dl0UU89hipfS-ZKAmrlFSBUZ3q5Q6BRJM1uNYiWzV8NRH78xs9n0f_5nJALJqX7ANUbaWBxpsyFKi3Q2DuXu6ErZIc4iD-a7ZmeTU0K5jxlXeSpiWv9IoFOt_qR7ItaENX820G85zlf7l7I3iSXsCeHpokvYOtRBN4vEW7nn01yhG2wd6vt7nnip6etJ_kLDknGyI4QyutJjxJCc7kH5Z6VVzm4q1XGYua1dyXJHI");'>
+</div>
+<div class="absolute bottom-1 right-1 w-5 h-5 bg-green-500 rounded-full border-4 border-background-dark"></div>
+</div>
+<div class="flex flex-col items-center">
+<h1 class="text-2xl font-extrabold tracking-tight text-white mb-1">Matias Gomez</h1>
+<div class="inline-flex items-center px-3 py-1 rounded-full bg-gradient-to-r from-primary/20 to-primary/10 border border-primary/30 backdrop-blur-sm">
+<span class="material-symbols-outlined text-primary text-[16px] mr-1">workspace_premium</span>
+<span class="text-primary text-xs font-bold uppercase tracking-wider">Legend Lv.25</span>
+</div>
+</div>
+</div>
+<div class="w-full max-w-[340px] aspect-square relative mb-6 group cursor-pointer transition-all duration-300">
+<div class="absolute -inset-[2px] rounded-[2.5rem] bg-gradient-to-br from-[#7f13ec] via-[#b513ec] to-[#FF8C00] opacity-100 shadow-glow transition-all duration-500 group-hover:shadow-[0_0_60px_-10px_rgba(127,19,236,0.6)]"></div>
+<div class="relative w-full h-full bg-[#1E1E1E] rounded-[2.4rem] flex flex-col items-center justify-center p-8 overflow-hidden bg-[url('https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&amp;w=1000&amp;auto=format&amp;fit=crop')] bg-cover bg-center">
+<div class="absolute inset-0 bg-[#1E1E1E]/80 backdrop-blur-[2px]"></div>
+<div class="relative z-10 w-full h-full flex items-center justify-center">
+<div class="absolute top-0 left-0 w-8 h-8 border-t-4 border-l-4 border-white/20 rounded-tl-xl"></div>
+<div class="absolute top-0 right-0 w-8 h-8 border-t-4 border-r-4 border-white/20 rounded-tr-xl"></div>
+<div class="absolute bottom-0 left-0 w-8 h-8 border-b-4 border-l-4 border-white/20 rounded-bl-xl"></div>
+<div class="absolute bottom-0 right-0 w-8 h-8 border-b-4 border-r-4 border-white/20 rounded-br-xl"></div>
+<div class="bg-white p-4 rounded-xl shadow-2xl transform transition-transform group-hover:scale-105 duration-300 relative w-[85%] h-[85%] flex items-center justify-center">
+<img alt="QR Code to connect with Matias" class="w-full h-full object-contain rendering-pixelated" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBRuPhbdL8X-Axj2uXvtLXdkTs0I7Elc5m3G6CoGkD1AuexNWjMQZmZbVcaF_aQNzOEAwc5o-d-R3fmkgcnWalzywHZ-R46jMbS2XjbuJUo8FrCq4CjRqteCNITSgetZasWPfjmHSgwngKmVl8NL0tsjpK0mTkm8GqoQQfZ39bVQekYcaFypoqpZS8s4maYJUaSELsh0QMKsNFHMNNqOUUfPf8-KmLdANmz0ooEQzPFBQHqn968OPwudSL0PzKbVeQYtHcMHnOPYYs"/>
+<div class="absolute inset-0 flex items-center justify-center pointer-events-none">
+<div class="w-14 h-14 bg-white rounded-lg flex items-center justify-center shadow-md border-2 border-white">
+<span class="material-symbols-outlined text-[#7f13ec] text-3xl">bolt</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="flex gap-4 mb-6 w-full max-w-[340px] justify-between px-2">
+<button class="w-14 h-14 rounded-xl border-2 border-primary ring-2 ring-primary/30 bg-[#1E1E1E] overflow-hidden relative transition-transform hover:scale-105 active:scale-95 group focus:outline-none">
+<div class="absolute inset-0 bg-gradient-to-br from-[#7f13ec] via-[#b513ec] to-[#FF8C00] opacity-20"></div>
+<div class="absolute inset-0 flex items-center justify-center">
+<span class="material-symbols-outlined text-white text-lg drop-shadow-md">qr_code_2</span>
+</div>
+</button>
+<button class="w-14 h-14 rounded-xl border border-white/10 bg-[#252525] overflow-hidden relative transition-transform hover:scale-105 active:scale-95 group focus:outline-none hover:border-white/30">
+<div class="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-blue-700 via-blue-900 to-black opacity-60"></div>
+<div class="absolute inset-0 flex items-center justify-center">
+<span class="material-symbols-outlined text-white/70 text-lg">scatter_plot</span>
+</div>
+</button>
+<button class="w-14 h-14 rounded-xl border border-white/10 bg-[#252525] overflow-hidden relative transition-transform hover:scale-105 active:scale-95 group focus:outline-none hover:border-white/30">
+<div class="absolute inset-0 bg-gradient-to-t from-green-900 to-black opacity-60"></div>
+<div class="absolute inset-0 flex items-center justify-center">
+<span class="material-symbols-outlined text-white/70 text-lg">grid_4x4</span>
+</div>
+</button>
+<button class="w-14 h-14 rounded-xl border border-white/10 bg-[#252525] overflow-hidden relative transition-transform hover:scale-105 active:scale-95 group focus:outline-none hover:border-white/30">
+<div class="absolute inset-0 bg-gradient-to-br from-pink-600 to-purple-900 opacity-60"></div>
+<div class="absolute inset-0 flex items-center justify-center">
+<span class="material-symbols-outlined text-white/70 text-lg">pattern</span>
+</div>
+</button>
+</div>
+<p class="text-text-secondary text-base font-medium mb-auto text-center">Scan to connect instantly</p>
+</div>
+<div class="w-full px-6 pb-8 pt-2 flex flex-col gap-4 mt-auto">
+<button class="group relative w-full h-14 rounded-full overflow-hidden flex items-center justify-center shadow-lg shadow-primary/25 transition-transform active:scale-[0.98]">
+<div class="absolute inset-0 bg-gradient-to-r from-[#7f13ec] to-[#FF8C00]"></div>
+<div class="relative flex items-center gap-2 text-white font-bold text-lg tracking-wide">
+<span class="material-symbols-outlined">share</span>
+<span>Share Profile</span>
+</div>
+</button>
+<button class="w-full h-14 rounded-full border border-white/10 bg-white/5 hover:bg-white/10 text-white font-semibold text-base flex items-center justify-center gap-2 transition-all active:scale-[0.98]">
+<span class="material-symbols-outlined text-text-secondary">save_alt</span>
+<span>Save to Gallery</span>
+</button>
+</div>
+</div>
+</body></html>

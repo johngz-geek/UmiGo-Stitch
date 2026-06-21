@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>UmiGo - Create Pinned Shout</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;family=Noto+Sans:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#fa38c9",
+                        "background-light": "#f2f2f3",
+                        "background-dark": "#1A1A24", /* Updated to Deep Charcoal-Indigo per brief */
+                        "surface": "#21212B", /* Desaturated Indigo-Grey */
+                        "glow-purple": "#DB4EFF",
+                        "glow-orange": "#FF9900",
+                        "text-muted": "#bb9bb3",
+                    },
+                    fontFamily: {
+                        "display": ["Space Grotesk", "sans-serif"],
+                        "body": ["Noto Sans", "sans-serif"],
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.5rem",
+                        "lg": "1rem",
+                        "xl": "1.5rem",
+                        "2xl": "2rem",
+                        "3xl": "1.5rem", // Mapped to requested 24px
+                        "full": "9999px"
+                    },
+                    backgroundImage: {
+                        'gradient-glow': 'linear-gradient(135deg, #DB4EFF 0%, #FF9900 100%)',
+                        'gradient-fire': 'linear-gradient(135deg, #FF512F 0%, #DD2476 100%)',
+                        'gradient-gold': 'linear-gradient(135deg, #F2994A 0%, #F2C94C 100%)',
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        /* Custom scrollbar hiding for horizontal scroll areas */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-white font-display antialiased selection:bg-primary selection:text-white">
+<div class="relative flex min-h-screen w-full flex-col overflow-x-hidden max-w-md mx-auto shadow-2xl bg-background-light dark:bg-background-dark">
+<!-- Top App Bar -->
+<header class="flex items-center p-4 pt-6 justify-between z-20 sticky top-0 bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-md">
+<button class="flex size-10 shrink-0 items-center justify-center rounded-full hover:bg-black/5 dark:hover:bg-white/10 transition-colors">
+<span class="material-symbols-outlined text-2xl">close</span>
+</button>
+<h1 class="text-lg font-bold tracking-tight uppercase">New Pinned Shout</h1>
+<div class="size-10 shrink-0"></div> <!-- Spacer for balance -->
+</header>
+<!-- Main Content -->
+<main class="flex-1 flex flex-col gap-8 px-4 pb-32">
+<!-- Preview Section -->
+<section class="flex flex-col gap-3 mt-2">
+<p class="text-text-muted text-xs font-medium tracking-widest text-center uppercase">Preview (Global Chat)</p>
+<!-- The Glowing Card -->
+<div class="group relative rounded-3xl p-[2px] bg-gradient-glow shadow-[0_0_25px_rgba(219,78,255,0.25)] transition-all duration-500">
+<div class="relative flex flex-col gap-4 rounded-[22px] bg-surface p-5 h-full">
+<!-- Header inside card -->
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="h-10 w-10 rounded-full bg-cover bg-center border-2 border-white/10" data-alt="User avatar of a young woman smiling" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuD23e-k1N--zuJqj8n0SHlFGbz8uu7z9hjjfItk6PB3qP8JPFZ1zB49IrMUi2qLeV1CEZFtoif0bKx0SqkdeLWUuJf_aWSYs4Y_CLqMbWVeu7dJ3dPKq01uZp-fpi0Zn4lZwVAXKGXO6cENFsFgrkVbtaRTNN4YaRp7UeaXXqH_95vBQXS6f6sksxvER85OSs3oZOVEBrnxgdkGnstxixrgJUzaMgaTdxsna7xaQkIR7Zum34mUXpFtuobcOSxW7uUQB2x28p8jus0");'></div>
+<div class="flex flex-col">
+<span class="text-sm font-bold text-white leading-none">Juana V.</span>
+<span class="text-[10px] text-glow-purple font-medium uppercase tracking-wider mt-1">📌 Pinned Shout</span>
+</div>
+</div>
+<span class="text-xs text-white/40">Now</span>
+</div>
+<!-- The Message -->
+<div class="relative z-10">
+<p class="text-2xl font-bold leading-tight text-white drop-shadow-md">
+                                Tonight at <span class="text-transparent bg-clip-text bg-gradient-to-r from-glow-purple to-glow-orange">Plaza de Armas!</span> Who is coming? 🌮💃
+                            </p>
+</div>
+<!-- Decorative background glow inside -->
+<div class="absolute -right-4 -bottom-4 w-32 h-32 bg-primary/20 rounded-full blur-3xl pointer-events-none"></div>
+</div>
+</div>
+</section>
+<!-- Input Section -->
+<section class="flex flex-col gap-3">
+<label class="text-white text-sm font-medium uppercase tracking-wider ml-1" for="shout-input">Your Shout</label>
+<div class="relative">
+<textarea class="w-full bg-surface border-2 border-white/5 rounded-3xl p-5 text-lg text-white placeholder:text-white/20 focus:border-primary focus:ring-0 focus:outline-none resize-none min-h-[140px] transition-colors" id="shout-input" maxlength="140" placeholder="Type your shout here...">Tonight at Plaza de Armas! Who is coming? 🌮💃</textarea>
+<div class="absolute bottom-4 right-5 text-xs font-mono text-white/40 bg-surface/80 px-2 py-1 rounded-md">
+                        45/140
+                    </div>
+</div>
+</section>
+<!-- Style Selector Carousel -->
+<section class="flex flex-col gap-4 overflow-hidden">
+<div class="flex items-center justify-between px-1">
+<h2 class="text-white text-sm font-medium uppercase tracking-wider">Choose Glow Style</h2>
+<span class="text-xs text-primary font-medium">✨ Customize</span>
+</div>
+<div class="flex gap-4 overflow-x-auto no-scrollbar pb-2 px-1 snap-x snap-mandatory">
+<!-- Standard Option -->
+<label class="snap-center shrink-0 cursor-pointer">
+<input class="peer sr-only" name="glow_style" type="radio"/>
+<div class="w-32 h-40 rounded-3xl bg-surface border-2 border-white/5 flex flex-col items-center justify-center gap-3 p-4 peer-checked:border-white transition-all peer-checked:bg-white/5 opacity-60 peer-checked:opacity-100">
+<div class="size-12 rounded-full bg-white/10 flex items-center justify-center">
+<span class="material-symbols-outlined text-white/60">block</span>
+</div>
+<div class="text-center">
+<p class="text-sm font-bold text-white">Standard</p>
+<p class="text-xs text-white/50 mt-1">Free</p>
+</div>
+</div>
+</label>
+<!-- Neon Pulse Option (Selected) -->
+<label class="snap-center shrink-0 cursor-pointer">
+<input checked="" class="peer sr-only" name="glow_style" type="radio"/>
+<div class="w-32 h-40 rounded-3xl bg-surface border-2 border-primary/50 flex flex-col items-center justify-center gap-3 p-4 peer-checked:border-glow-purple peer-checked:shadow-[0_0_15px_rgba(219,78,255,0.4)] transition-all relative overflow-hidden">
+<div class="absolute inset-0 bg-gradient-glow opacity-10"></div>
+<div class="size-12 rounded-full bg-gradient-glow flex items-center justify-center relative z-10 shadow-lg">
+<span class="material-symbols-outlined text-white font-bold">bolt</span>
+</div>
+<div class="text-center relative z-10">
+<p class="text-sm font-bold text-white">Neon Pulse</p>
+<p class="text-xs text-glow-purple mt-1 font-bold">+10 Coins</p>
+</div>
+<!-- Selection Checkmark -->
+<div class="absolute top-2 right-2 text-primary opacity-0 peer-checked:opacity-100 transition-opacity">
+<span class="material-symbols-outlined text-sm filled">check_circle</span>
+</div>
+</div>
+</label>
+<!-- Gold Sparkle Option -->
+<label class="snap-center shrink-0 cursor-pointer">
+<input class="peer sr-only" name="glow_style" type="radio"/>
+<div class="w-32 h-40 rounded-3xl bg-surface border-2 border-white/5 flex flex-col items-center justify-center gap-3 p-4 peer-checked:border-yellow-400 peer-checked:shadow-[0_0_15px_rgba(242,201,76,0.4)] transition-all relative overflow-hidden group">
+<div class="absolute inset-0 bg-gradient-gold opacity-0 peer-checked:opacity-10 transition-opacity"></div>
+<div class="size-12 rounded-full bg-surface border border-yellow-500/30 flex items-center justify-center group-peer-checked:bg-gradient-gold">
+<span class="material-symbols-outlined text-yellow-500">spark</span>
+</div>
+<div class="text-center">
+<p class="text-sm font-bold text-white">Gold Sparkle</p>
+<p class="text-xs text-yellow-500 mt-1 font-bold">+20 Coins</p>
+</div>
+</div>
+</label>
+<!-- Inferno Option -->
+<label class="snap-center shrink-0 cursor-pointer">
+<input class="peer sr-only" name="glow_style" type="radio"/>
+<div class="w-32 h-40 rounded-3xl bg-surface border-2 border-white/5 flex flex-col items-center justify-center gap-3 p-4 peer-checked:border-red-500 peer-checked:shadow-[0_0_15px_rgba(255,81,47,0.4)] transition-all relative overflow-hidden group">
+<div class="absolute inset-0 bg-gradient-fire opacity-0 peer-checked:opacity-10 transition-opacity"></div>
+<div class="size-12 rounded-full bg-surface border border-red-500/30 flex items-center justify-center">
+<span class="material-symbols-outlined text-red-500">local_fire_department</span>
+</div>
+<div class="text-center">
+<p class="text-sm font-bold text-white">Inferno</p>
+<p class="text-xs text-red-500 mt-1 font-bold">+20 Coins</p>
+</div>
+</div>
+</label>
+</div>
+</section>
+</main>
+<!-- Bottom Action Bar -->
+<footer class="fixed bottom-0 w-full max-w-md z-30 bg-background-dark/90 backdrop-blur-xl border-t border-white/5 p-4 rounded-t-3xl">
+<div class="flex flex-col gap-4">
+<!-- Wallet & Cost Row -->
+<div class="flex items-center justify-between px-2">
+<div class="flex items-center gap-2 text-white/60">
+<span class="material-symbols-outlined text-xl">account_balance_wallet</span>
+<span class="text-sm font-mono">Wallet: <span class="text-white font-bold">450</span></span>
+</div>
+<div class="flex flex-col items-end">
+<span class="text-xs text-white/40 uppercase tracking-wider">Total Cost</span>
+<div class="flex items-center gap-1">
+<span class="text-white font-bold text-lg">60</span>
+<span class="text-xs text-primary font-bold">COINS</span>
+</div>
+</div>
+</div>
+<!-- Primary Button -->
+<button class="relative w-full group overflow-hidden rounded-full p-[1px] focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 focus:ring-offset-background-dark">
+<span class="absolute inset-[-1000%] animate-[spin_2s_linear_infinite] bg-[conic-gradient(from_90deg_at_50%_50%,#E2CBFF_0%,#393BB2_50%,#E2CBFF_100%)] opacity-0 group-hover:opacity-100 transition-opacity duration-300"></span>
+<div class="relative w-full h-14 bg-primary hover:bg-[#c92da1] text-white rounded-full flex items-center justify-center gap-3 transition-all shadow-[0_0_20px_rgba(250,56,201,0.4)] hover:shadow-[0_0_30px_rgba(250,56,201,0.6)]">
+<span class="font-bold text-lg tracking-wide">POST &amp; PIN SHOUT</span>
+<div class="bg-black/20 rounded-full px-3 py-1 flex items-center gap-1">
+<span class="text-xs font-bold">60</span>
+<span class="material-symbols-outlined text-[14px]">monetization_on</span>
+</div>
+<!-- Shine effect -->
+<div class="absolute top-0 -left-[100%] w-1/2 h-full skew-x-[-25deg] bg-gradient-to-r from-transparent via-white/20 to-transparent animate-[shimmer_2.5s_infinite]"></div>
+</div>
+</button>
+<p class="text-center text-[10px] text-white/30 font-medium">Shout will be pinned for 1 hour in your city</p>
+</div>
+</footer>
+</div>
+<!-- Animation Keyframes needed for the button shimmer -->
+<style>
+        @keyframes shimmer {
+            0% { left: -100%; }
+            100% { left: 200%; }
+        }
+    </style>
+</body></html>

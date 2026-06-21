@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>UmiGo Theme &amp; Style Hub</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#7f13ec",
+                        "background-light": "#f7f6f8",
+                        "background-dark": "#121212",
+                        "surface-dark": "#1E1E1E",
+                        "surface-light": "#FFFFFF",
+                    },
+                    fontFamily: {
+                        "display": ["Plus Jakarta Sans", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "1rem",
+                        "lg": "1.5rem",
+                        "xl": "2rem",
+                        "2xl": "2.5rem", 
+                        "full": "9999px"
+                    },
+                    boxShadow: {
+                        "glow": "0 0 20px -5px rgba(127, 19, 236, 0.5)",
+                        "inner-glow": "inset 0 0 10px rgba(255, 255, 255, 0.1)"
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: "Plus Jakarta Sans", sans-serif;
+        }
+        /* Custom range slider styling */
+        input[type=range] {
+            -webkit-appearance: none; 
+            background: transparent; 
+        }
+        
+        input[type=range]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            height: 24px;
+            width: 24px;
+            border-radius: 50%;
+            background: #7f13ec;
+            cursor: pointer;
+            margin-top: -10px; 
+            box-shadow: 0 0 10px rgba(127, 19, 236, 0.8);
+            border: 2px solid white;
+        }
+
+        input[type=range]::-webkit-slider-runnable-track {
+            width: 100%;
+            height: 4px;
+            cursor: pointer;
+            background: #333;
+            border-radius: 2px;
+        }
+        
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-dark text-white overflow-x-hidden selection:bg-primary selection:text-white">
+<div class="relative flex h-full min-h-screen w-full flex-col max-w-md mx-auto bg-background-dark shadow-2xl">
+<!-- Header -->
+<header class="sticky top-0 z-50 bg-background-dark/95 backdrop-blur-md px-4 py-4 flex items-center justify-between border-b border-white/5">
+<button class="flex h-10 w-10 items-center justify-center rounded-full text-white hover:bg-white/10 active:scale-95 transition-all">
+<span class="material-symbols-outlined">arrow_back_ios_new</span>
+</button>
+<h1 class="text-lg font-bold tracking-tight">Appearance</h1>
+<button class="bg-gradient-to-r from-[#7f13ec] to-[#aa5bff] hover:shadow-glow text-white text-sm font-bold px-5 py-2 rounded-full transition-all active:scale-95">
+                Apply
+            </button>
+</header>
+<main class="flex-1 flex flex-col gap-8 pb-8">
+<!-- Mode Selection Section -->
+<section class="flex flex-col gap-4 px-5 pt-6">
+<div class="flex items-center justify-between">
+<h2 class="text-white text-lg font-bold">Choose your side</h2>
+<span class="material-symbols-outlined text-white/30 text-lg">dark_mode</span>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<!-- Light Mode Option -->
+<div class="group relative cursor-pointer">
+<div class="relative w-full aspect-[4/5] rounded-2xl overflow-hidden border-2 border-transparent transition-all duration-300 opacity-60 group-hover:opacity-80">
+<div class="absolute inset-0 bg-[#f0f2f5] flex flex-col p-3">
+<div class="w-full h-8 bg-white rounded-lg mb-2 shadow-sm"></div>
+<div class="w-2/3 h-3 bg-gray-200 rounded mb-4"></div>
+<div class="flex gap-2 mb-2">
+<div class="w-8 h-8 rounded-full bg-gray-300"></div>
+<div class="flex-1 h-12 bg-white rounded-tr-xl rounded-br-xl rounded-bl-xl shadow-sm p-2"></div>
+</div>
+<div class="flex gap-2 justify-end mb-2">
+<div class="flex-1 h-12 bg-[#7f13ec]/20 rounded-tl-xl rounded-bl-xl rounded-br-xl p-2"></div>
+</div>
+</div>
+</div>
+<p class="text-center mt-3 text-sm font-medium text-white/60">Light Mode</p>
+</div>
+<!-- Dark Mode Option (Selected) -->
+<div class="group relative cursor-pointer">
+<div class="absolute -top-2 -right-2 z-10 bg-primary text-white rounded-full p-1 shadow-glow scale-100 transition-transform">
+<span class="material-symbols-outlined text-sm font-bold">check</span>
+</div>
+<div class="relative w-full aspect-[4/5] rounded-2xl overflow-hidden border-2 border-primary shadow-[0_0_20px_-5px_rgba(127,19,236,0.3)] transition-all duration-300">
+<div class="absolute inset-0 bg-[#1E1E1E] flex flex-col p-3">
+<div class="w-full h-8 bg-[#2A2A2A] rounded-lg mb-2"></div>
+<div class="w-2/3 h-3 bg-[#333] rounded mb-4"></div>
+<div class="flex gap-2 mb-2">
+<div class="w-8 h-8 rounded-full bg-[#333]"></div>
+<div class="flex-1 h-12 bg-[#2A2A2A] rounded-tr-xl rounded-br-xl rounded-bl-xl p-2"></div>
+</div>
+<div class="flex gap-2 justify-end mb-2">
+<div class="flex-1 h-12 bg-[#7f13ec] rounded-tl-xl rounded-bl-xl rounded-br-xl p-2"></div>
+</div>
+</div>
+<!-- Subtle sheen overlay -->
+<div class="absolute inset-0 bg-gradient-to-tr from-white/5 to-transparent pointer-events-none"></div>
+</div>
+<p class="text-center mt-3 text-sm font-bold text-white">Dark Mode</p>
+</div>
+</div>
+</section>
+<!-- Accent Colors Section -->
+<section class="flex flex-col gap-4">
+<div class="px-5 flex items-center justify-between">
+<h2 class="text-white text-lg font-bold">Pick your vibe</h2>
+<span class="text-xs font-semibold text-primary">Original</span>
+</div>
+<div class="w-full overflow-x-auto hide-scrollbar px-5 pb-4">
+<div class="flex gap-5 min-w-max">
+<!-- Original Purple -->
+<label class="group relative cursor-pointer flex flex-col items-center gap-2">
+<input checked="" class="peer sr-only" name="vibe" type="radio"/>
+<div class="h-14 w-14 rounded-full bg-[#7f13ec] ring-2 ring-offset-4 ring-offset-[#121212] ring-transparent peer-checked:ring-[#7f13ec] transition-all flex items-center justify-center shadow-lg shadow-purple-900/40">
+<div class="w-full h-full rounded-full bg-gradient-to-tr from-[#620db8] to-[#9d4bf5]"></div>
+</div>
+<span class="text-xs text-white/50 font-medium peer-checked:text-white peer-checked:font-bold transition-colors">Umi Purp</span>
+</label>
+<!-- Neon Blue -->
+<label class="group relative cursor-pointer flex flex-col items-center gap-2">
+<input class="peer sr-only" name="vibe" type="radio"/>
+<div class="h-14 w-14 rounded-full bg-[#00e5ff] ring-2 ring-offset-4 ring-offset-[#121212] ring-transparent peer-checked:ring-[#00e5ff] transition-all flex items-center justify-center shadow-lg shadow-cyan-900/40">
+<div class="w-full h-full rounded-full bg-gradient-to-tr from-[#00b8cc] to-[#5ffaff]"></div>
+</div>
+<span class="text-xs text-white/50 font-medium peer-checked:text-white peer-checked:font-bold transition-colors">Cyber</span>
+</label>
+<!-- Rose Gold -->
+<label class="group relative cursor-pointer flex flex-col items-center gap-2">
+<input class="peer sr-only" name="vibe" type="radio"/>
+<div class="h-14 w-14 rounded-full bg-[#ff4081] ring-2 ring-offset-4 ring-offset-[#121212] ring-transparent peer-checked:ring-[#ff4081] transition-all flex items-center justify-center shadow-lg shadow-pink-900/40">
+<div class="w-full h-full rounded-full bg-gradient-to-tr from-[#cc0052] to-[#ff80ab]"></div>
+</div>
+<span class="text-xs text-white/50 font-medium peer-checked:text-white peer-checked:font-bold transition-colors">Rose</span>
+</label>
+<!-- Cyber Green -->
+<label class="group relative cursor-pointer flex flex-col items-center gap-2">
+<input class="peer sr-only" name="vibe" type="radio"/>
+<div class="h-14 w-14 rounded-full bg-[#00ff66] ring-2 ring-offset-4 ring-offset-[#121212] ring-transparent peer-checked:ring-[#00ff66] transition-all flex items-center justify-center shadow-lg shadow-green-900/40">
+<div class="w-full h-full rounded-full bg-gradient-to-tr from-[#00cc52] to-[#66ff99]"></div>
+</div>
+<span class="text-xs text-white/50 font-medium peer-checked:text-white peer-checked:font-bold transition-colors">Toxic</span>
+</label>
+<!-- Sunset Orange -->
+<label class="group relative cursor-pointer flex flex-col items-center gap-2">
+<input class="peer sr-only" name="vibe" type="radio"/>
+<div class="h-14 w-14 rounded-full bg-[#ff9100] ring-2 ring-offset-4 ring-offset-[#121212] ring-transparent peer-checked:ring-[#ff9100] transition-all flex items-center justify-center shadow-lg shadow-orange-900/40">
+<div class="w-full h-full rounded-full bg-gradient-to-tr from-[#e65100] to-[#ffb74d]"></div>
+</div>
+<span class="text-xs text-white/50 font-medium peer-checked:text-white peer-checked:font-bold transition-colors">Sunset</span>
+</label>
+</div>
+</div>
+</section>
+<!-- Chat Bubble Style Section -->
+<section class="flex flex-col gap-4">
+<h2 class="text-white text-lg font-bold px-5">Bubble aesthetics</h2>
+<div class="w-full overflow-x-auto hide-scrollbar px-5 pb-2">
+<div class="flex gap-4 min-w-max">
+<!-- Standard Style -->
+<div class="flex flex-col gap-3 w-40 snap-center">
+<div class="h-24 bg-surface-dark border border-white/5 rounded-2xl flex items-center justify-center p-4 relative overflow-hidden group cursor-pointer hover:border-white/20 transition-colors">
+<div class="bg-primary text-white text-sm py-2 px-4 rounded-t-2xl rounded-bl-2xl shadow-sm">
+                                    Hola! 👋
+                                </div>
+</div>
+<p class="text-center text-sm font-medium text-white/60">Standard</p>
+</div>
+<!-- Glassmorphism Style (Selected) -->
+<div class="flex flex-col gap-3 w-40 snap-center">
+<div class="h-24 bg-[#1E1E1E] border-2 border-primary rounded-2xl flex items-center justify-center p-4 relative overflow-hidden cursor-pointer shadow-[0_0_15px_-5px_rgba(127,19,236,0.3)]">
+<!-- Background decoration for glass effect context -->
+<div class="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1550684848-fac1c5b4e853?q=80&amp;w=2070&amp;auto=format&amp;fit=crop')] bg-cover opacity-20 blur-sm" data-alt="Abstract colorful blurred background pattern"></div>
+<div class="relative bg-white/10 backdrop-blur-md border border-white/20 text-white text-sm py-2 px-4 rounded-2xl shadow-lg">
+                                    Que onda? ✨
+                                </div>
+<div class="absolute top-2 right-2 bg-primary w-2 h-2 rounded-full"></div>
+</div>
+<p class="text-center text-sm font-bold text-white">Glassy</p>
+</div>
+<!-- Bordered Style -->
+<div class="flex flex-col gap-3 w-40 snap-center">
+<div class="h-24 bg-surface-dark border border-white/5 rounded-2xl flex items-center justify-center p-4 relative overflow-hidden group cursor-pointer hover:border-white/20 transition-colors">
+<div class="bg-transparent border-2 border-primary text-primary font-bold text-sm py-2 px-4 rounded-xl">
+                                    Vamos! 🚀
+                                </div>
+</div>
+<p class="text-center text-sm font-medium text-white/60">Bordered</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Text Size Section -->
+<section class="flex flex-col gap-6 px-5 pt-2">
+<div class="flex items-center justify-between mb-2">
+<h2 class="text-white text-lg font-bold">Text Size</h2>
+<span class="text-white/60 text-sm font-medium">16px (Default)</span>
+</div>
+<!-- Preview Box -->
+<div class="w-full bg-surface-dark border border-white/5 rounded-2xl p-6 flex flex-col gap-2 min-h-[100px] justify-center transition-all duration-300">
+<p class="text-white font-medium leading-relaxed transition-all duration-300" style="font-size: 1rem;">
+                        The quick brown fox jumps over the lazy dog.
+                    </p>
+<p class="text-primary font-bold transition-all duration-300" style="font-size: 1rem;">
+                        #UmiGoStyle
+                    </p>
+</div>
+<!-- Slider Controls -->
+<div class="flex items-center gap-4 py-2">
+<span class="material-symbols-outlined text-white/40 text-sm">text_fields</span>
+<div class="relative flex-1 h-6 flex items-center">
+<!-- Track background -->
+<div class="absolute w-full h-1.5 bg-[#333] rounded-full"></div>
+<!-- Active track (visual only since input range styling is tricky with variable widths) -->
+<div class="absolute w-1/2 h-1.5 bg-primary rounded-full"></div>
+<!-- Steps dots -->
+<div class="absolute w-full flex justify-between px-0.5 pointer-events-none">
+<div class="w-1.5 h-1.5 bg-white/20 rounded-full"></div>
+<div class="w-1.5 h-1.5 bg-white/20 rounded-full"></div>
+<div class="w-1.5 h-1.5 bg-white/20 rounded-full"></div>
+<div class="w-1.5 h-1.5 bg-white/20 rounded-full"></div>
+<div class="w-1.5 h-1.5 bg-white/20 rounded-full"></div>
+</div>
+<input class="w-full absolute z-10 opacity-0 cursor-pointer h-full" max="24" min="12" step="2" type="range" value="16"/>
+<!-- Custom Thumb visual positioned at 50% -->
+<div class="absolute left-1/2 -translate-x-1/2 w-6 h-6 bg-primary rounded-full border-2 border-white shadow-glow cursor-pointer pointer-events-none"></div>
+</div>
+<span class="material-symbols-outlined text-white text-xl">text_fields</span>
+</div>
+</section>
+</main>
+</div>
+</body></html>

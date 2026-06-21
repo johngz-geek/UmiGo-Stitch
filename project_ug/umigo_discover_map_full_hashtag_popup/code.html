@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>UmiGo Heatmap Hub</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Config -->
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#ff3366",
+                        "background-light": "#f8f5f6",
+                        "background-dark": "#230f14",
+                        "surface-dark": "#181012",
+                    },
+                    fontFamily: {
+                        "display": ["Space Grotesk", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.5rem",
+                        "lg": "1rem",
+                        "xl": "1.5rem",
+                        "2xl": "2rem",
+                        "3xl": "2.5rem", // Extra rounding for that distinct look
+                        "full": "9999px"
+                    },
+                    animation: {
+                        'pulse-fast': 'pulse 1.5s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        /* Hide scrollbar for Chrome, Safari and Opera */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        /* Hide scrollbar for IE, Edge and Firefox */
+        .no-scrollbar {
+            -ms-overflow-style: none;  /* IE and Edge */
+            scrollbar-width: none;  /* Firefox */
+        }
+        
+        .glass-panel {
+            background: rgba(35, 15, 20, 0.85);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .avatar-ring {
+            box-shadow: 0 0 0 2px #230f14, 0 0 0 4px #ff3366;
+        }
+        
+        .avatar-ring-subtle {
+            box-shadow: 0 0 0 2px #230f14, 0 0 0 3px rgba(255, 51, 102, 0.5);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-white font-display overflow-hidden select-none">
+<!-- Main Container -->
+<div class="relative flex h-screen w-full flex-col overflow-hidden bg-background-dark">
+<!-- 1. Map Layer -->
+<div class="absolute inset-0 z-0">
+<!-- Dark Map Background -->
+<div class="h-full w-full bg-cover bg-center opacity-60 grayscale-[30%] contrast-125" data-alt="Dark stylized map of Mexico City streets at night" data-location="Mexico City" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAgDm6n4VBmiIcGDiBW8FkTw8DYOWpfzdKCCb6swL9_uhW4UfrscExE8YxpfgswKjaVj-McH-4TeI_NmqaTOSOwTaAIzG3vlEUz9YgO3ALw0hXCKdLwOdJgTvouAFxsq4Uc_WpvuFWcKY_si9qQQe-FSQDzOPRXS-toI02VUOOuSKUYhSYmS-UYcCvDnnwYI1wvQLqt8EiRSpAo-wHQ0kGU2MqtT58Ma3GbJrkooDU7UaDeOI97nUG3xZhRsuqKtd5nRz1K9XcI3Os');">
+</div>
+<!-- Map Gradients for Legibility -->
+<div class="absolute inset-0 bg-gradient-to-b from-background-dark/60 via-transparent to-background-dark/90"></div>
+<!-- Active Hotspot Indicator (The "Pin") -->
+<div class="absolute top-[25%] left-1/2 -translate-x-1/2 -translate-y-1/2 flex flex-col items-center">
+<div class="relative flex items-center justify-center">
+<div class="absolute h-24 w-24 rounded-full bg-primary/20 animate-pulse-fast blur-xl"></div>
+<div class="relative h-4 w-4 rounded-full bg-primary shadow-[0_0_20px_rgba(255,51,102,0.8)] border-2 border-white"></div>
+</div>
+<div class="mt-2 rounded-full bg-black/60 px-3 py-1 backdrop-blur-sm border border-white/10">
+<span class="text-xs font-bold text-white tracking-wide">Zócalo Sq.</span>
+</div>
+</div>
+</div>
+<!-- 2. Top UI Elements (Floating over map) -->
+<div class="absolute top-0 left-0 z-10 w-full p-4 pt-12 flex justify-between items-start bg-gradient-to-b from-black/50 to-transparent">
+<button class="flex h-10 w-10 items-center justify-center rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-white">
+<span class="material-symbols-outlined text-[20px]">arrow_back</span>
+</button>
+<div class="flex gap-2">
+<button class="flex h-10 w-10 items-center justify-center rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-white">
+<span class="material-symbols-outlined text-[20px]">search</span>
+</button>
+<button class="flex h-10 w-10 items-center justify-center rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-white">
+<span class="material-symbols-outlined text-[20px]">layers</span>
+</button>
+</div>
+</div>
+<!-- 3. Bottom Sheet / Popup -->
+<div class="absolute bottom-0 z-20 w-full glass-panel rounded-t-[2rem] flex flex-col max-h-[85vh] shadow-[0_-10px_40px_-5px_rgba(0,0,0,0.5)]">
+<!-- Drag Handle -->
+<div class="flex w-full justify-center pt-3 pb-1">
+<div class="h-1.5 w-12 rounded-full bg-white/20"></div>
+</div>
+<!-- Scrollable Content -->
+<div class="flex-1 overflow-y-auto overflow-x-hidden no-scrollbar pb-28">
+<!-- Header Section -->
+<div class="px-6 pt-4 pb-2">
+<div class="flex items-start justify-between">
+<h1 class="text-4xl font-bold tracking-tight text-white mb-2 shadow-primary/20 drop-shadow-sm">
+                            #ZocaloMusic
+                        </h1>
+<button class="p-2 -mr-2 text-white/50 hover:text-white transition-colors">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+<div class="flex items-center gap-4 text-sm font-medium">
+<div class="flex items-center gap-1.5 text-primary">
+<span class="relative flex h-2.5 w-2.5">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
+<span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-primary"></span>
+</span>
+<span class="tracking-wide text-xs font-bold uppercase">Live Now</span>
+</div>
+<div class="h-1 w-1 rounded-full bg-white/20"></div>
+<div class="flex items-center gap-1 text-[#bc9aa2]">
+<span class="material-symbols-outlined text-[16px]">location_on</span>
+<span>42 people nearby</span>
+</div>
+</div>
+</div>
+<!-- Divider -->
+<div class="mx-6 my-4 border-t border-white/5"></div>
+<!-- Live Listen Section -->
+<div class="mb-6">
+<div class="flex items-center justify-between px-6 mb-3">
+<h3 class="text-lg font-bold text-white tracking-tight">Live Listen</h3>
+<span class="text-xs font-medium text-primary cursor-pointer">View all</span>
+</div>
+<!-- Horizontal Scroll Avatars -->
+<div class="flex gap-5 overflow-x-auto px-6 pb-4 no-scrollbar items-center">
+<!-- User 1 (Active Speaking) -->
+<div class="flex flex-col items-center gap-2 flex-shrink-0 group cursor-pointer">
+<div class="relative">
+<img class="h-16 w-16 rounded-full object-cover avatar-ring transition-transform group-active:scale-95" data-alt="Portrait of a young woman with curly hair" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCc2Dnd84mQvjCvCQzT3HDOG693A6MxqlCW3XTxzLiPVRWJfJ19Z0wmYQ9bvCbDoe8bDmUob_7LhTOiSBj9is_6kEoKE_hy_vkNfLN20SDUZLhziIfuOdJ-HxR4rwJhplHhuKYQgTLQDdqqY4z1cK-WRCQm6U12XbcTPVTjkIZLnTaPKuTwtl5LGsefvCS6fBk9rAbTYjAumCKABdR8-j5K-BOgFn7TerYmunMlrBh90ZMAzvikTkZbv6ir54kF3si_lHjlmA5SpGs"/>
+<div class="absolute -bottom-1 -right-1 bg-primary text-white rounded-full p-1 border-2 border-[#230f14] flex items-center justify-center">
+<span class="material-symbols-outlined text-[12px]">graphic_eq</span>
+</div>
+</div>
+<span class="text-xs font-medium text-white/90">Sofia</span>
+</div>
+<!-- User 2 (Listening) -->
+<div class="flex flex-col items-center gap-2 flex-shrink-0 group cursor-pointer">
+<div class="relative">
+<img class="h-16 w-16 rounded-full object-cover avatar-ring-subtle opacity-90 transition-transform group-active:scale-95" data-alt="Portrait of a young man with serious expression" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCZLom7-1CWnAGI9VBS0C899yeJvz7fCZ78ZWfIWeevwfMaFusjvUZ-1PH5arSxeVg3p9pMPQpyKr7SDoVQ1UBvGSpXx997vaLnRaQP8uoJ3-svDVXT59LWJFgWmYoCfv0UC5HiTdrYzPwArfdMMcEOByUX91DSR4AJKI1hmTXjy7RxiJX0AiPQKkxMynnbdL8j_9edG8z4cTnBHjLApR9e020IiNgb_BexFnWTNaLeEwMGwTdAtih7geHsfPB_UMUkx9uxRWL7aRA"/>
+</div>
+<span class="text-xs font-medium text-white/60">Mateo</span>
+</div>
+<!-- User 3 (Listening) -->
+<div class="flex flex-col items-center gap-2 flex-shrink-0 group cursor-pointer">
+<div class="relative">
+<img class="h-16 w-16 rounded-full object-cover avatar-ring-subtle opacity-90 transition-transform group-active:scale-95" data-alt="Portrait of a woman smiling with sunglasses" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDyspNyf8OYUsmOq50xTVOwgvlCsH0HbeJjXTtRoxjzWPm8lFs5H3MRtPtVeVzUZX4VvNfIeigS5E5COhXrP7RxSpLrv6Wa7e0-Tb02c2c0mihn_hcclUigA6gBtjV1dcF34YYWMHPw5iY7xFbJVXTgN13X21IXbAza72BB4JQgylL-b-DjcCR6ofWpkhf9rQ1m6dIcwBpvdhG4zZNP6Cf_NTbUrP4VK6I_BH8D-yeQcygC7wLaYGLxctLna71vg3cysiB9jexvVss"/>
+</div>
+<span class="text-xs font-medium text-white/60">Ana</span>
+</div>
+<!-- User 4 (Listening) -->
+<div class="flex flex-col items-center gap-2 flex-shrink-0 group cursor-pointer">
+<div class="relative">
+<img class="h-16 w-16 rounded-full object-cover avatar-ring-subtle opacity-90 transition-transform group-active:scale-95" data-alt="Portrait of a man smiling" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBtMqWx7qSxTIQ3dP6yFBbv3-Bhc4Dmh5YYoDFZyN6sY3-bYOxSsJxJogf4-dm5fwoeA-2hfgGFam8BL33-PVZt9_k5lpUbsJK_TWzfIa5BGxy-glTavK0QahGPx7Q9bhDFksJGK7Abtog5WqKps6E5w6Sny0_J5x1GAaFReeJTPg35sPqc_qNKXxmNHAc8g5qB3ma3LXigGqRbnK4tRb_JESgnyp-4BBAYcsvo0ipzvUBDrTAj0tVcBvUe09rO9UtAIN7JGaW_2XE"/>
+</div>
+<span class="text-xs font-medium text-white/60">Luis</span>
+</div>
+<!-- Peek More Button -->
+<div class="flex flex-col items-center gap-2 flex-shrink-0">
+<button class="h-16 w-16 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-white/50 hover:bg-white/10 transition-colors">
+<span class="material-symbols-outlined">add</span>
+</button>
+<span class="text-xs font-medium text-transparent">More</span>
+</div>
+</div>
+</div>
+<!-- Recent Moments Section -->
+<div class="px-6">
+<h3 class="text-lg font-bold text-white tracking-tight mb-4">Recent Moments</h3>
+<div class="grid grid-cols-2 gap-4">
+<!-- Moment Card 1 -->
+<div class="relative aspect-[4/5] w-full overflow-hidden rounded-2xl bg-[#281b1e] group cursor-pointer">
+<img class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110 opacity-80" data-alt="Crowd at a concert with purple lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDhDw7zeSAkEwn8lu8mqJpDyBEEF3u8DzKXPSxSteXh0CmMn4ItMztSJ_zYEPfByUnI4ibbvSvDvTJlnI6_E9FHA6clB9O6e9R_VRNIA9tnp0w6Bgm0wHoTJ6c874jDiH0BBtNF9yAs9ysgv8QDOzztk5DXKEEq_C0WS19vOoAXKKyjMpORg7pj2e0jDMEudEGEag9Y6KvK1QwF6O1D3cn0EjORLJB_TQG_LqeAruhR0noXdI58NSU6Ib2N8PF7F1KakWcqOdkZRyc"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent"></div>
+<!-- Play Icon -->
+<div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 h-12 w-12 rounded-full bg-white/10 backdrop-blur-sm border border-white/20 flex items-center justify-center transition-transform group-hover:scale-110">
+<span class="material-symbols-outlined text-white fill-1">play_arrow</span>
+</div>
+<!-- User Info -->
+<div class="absolute bottom-3 left-3 flex items-center gap-2">
+<img class="h-6 w-6 rounded-full border border-white/30" data-alt="User avatar small" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAVlqaFG-uOb6ShBA2HQDlVzKX3u544mFlwQhI4r_1uZat-WQXvdXy_3Zfk34PXVhKhAmgFllKmxW6Sm-Ddij1_npkOuUB6tocJ3gbDu5R5FRWJ0fl7Zjw2peB3m7XTuP03jC_I1s6bO1Y0OtZZkxB44eX_B4RCzvKe_3NGsOsViVyUIWM5M5IYo3a7JbRvD2sN1peHzWSKqo-9HrX7xRnZJcKHWsUa7Z6YjozU-sIPSqgjX-HTlyZl4DT_qb7iLTeXfBAamaC-LeQ"/>
+<span class="text-xs font-medium text-white truncate max-w-[80px]">@dani_music</span>
+</div>
+<!-- Timestamp -->
+<div class="absolute top-3 right-3 px-2 py-0.5 rounded-full bg-black/40 backdrop-blur-md border border-white/10">
+<span class="text-[10px] font-bold text-white/80">2m ago</span>
+</div>
+</div>
+<!-- Moment Card 2 -->
+<div class="relative aspect-[4/5] w-full overflow-hidden rounded-2xl bg-[#281b1e] group cursor-pointer">
+<img class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110 opacity-80" data-alt="Street food vendor at night with steam" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBqgs1Vbn3Wy2a0jjyaRYBdMR1NThmCeWaKVuNDzObuNjTwJpOCPbpJHcx8eB1fSjEFpdcA-iBo6EUXn0Ji6grh3Js-c6iQgaSQ3mP9n0Ap0utaNPOTa0d0DE0TJUDtKjfv_0pl-WvZSToqvWqqqZK1JA4WxYMDVBKonYVpkdCx3hWeIkT1WdsPYM7iVt_3MYsWukBGfeT1q9DEQMg6AbrnrxMLPIFfYQlZyhvvJiKG7Cnfx-im0kFzOMtjun2wwglLDhm5nS4aFcU"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent"></div>
+<!-- Play Icon -->
+<div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 h-12 w-12 rounded-full bg-white/10 backdrop-blur-sm border border-white/20 flex items-center justify-center transition-transform group-hover:scale-110">
+<span class="material-symbols-outlined text-white fill-1">play_arrow</span>
+</div>
+<!-- User Info -->
+<div class="absolute bottom-3 left-3 flex items-center gap-2">
+<img class="h-6 w-6 rounded-full border border-white/30" data-alt="User avatar small" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBeQzaxdZD28Fv4Fk-i9M-rHMWknxbvlsFjr6xxL8fSkbUfoBcJVLxhBI1Gd--vawsYgWl0Cltk_SMBnvgKJFxcgkKVPoYrXsnjUNXdFyFdBglO0pObCN-hel2-y3kx1oAMv7FORSyNYWY5N0XLBy_v5cqmxiCAG10rof9ou-tcX8JQJB8DtZ5BfHTmWdwEqUZuQggH9oh_QLacQmCbux4fCd3RfHbMAMzB373_llg96vET7SOQUM1dtBGfEuywgEuJcpGVHTBhnjw"/>
+<span class="text-xs font-medium text-white truncate max-w-[80px]">@juan_taco</span>
+</div>
+<!-- Timestamp -->
+<div class="absolute top-3 right-3 px-2 py-0.5 rounded-full bg-black/40 backdrop-blur-md border border-white/10">
+<span class="text-[10px] font-bold text-white/80">15m ago</span>
+</div>
+</div>
+<!-- Moment Card 3 -->
+<div class="relative aspect-[4/5] w-full overflow-hidden rounded-2xl bg-[#281b1e] group cursor-pointer">
+<img class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110 opacity-80" data-alt="Blurred lights of city traffic at night" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB5GJYsHHMeeOpwjzj1iw5H21TNoNkuZ8jrSXWEW-ASjLAelaqAoZUefZVy3Wu3Y2rTrrvTvjCUGLjccmvhUL_XXfp8P7c2oKvSjQDSAbKUqpYhbe98Esfqgo2zhvnPlPEcHZnzuybDVuGTdKWcOXd_mvSHcVPdlOEs3clIvWOSUqP1zv5_BvYpALumRFgZGE7TUhfW40mvqEJHPNyrH-etNBjJdi9EnCswxZAWR29DxP9byAWqmo3Aq_aaJO8hcz3L4-hNKx3tO8U"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent"></div>
+<div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 h-12 w-12 rounded-full bg-white/10 backdrop-blur-sm border border-white/20 flex items-center justify-center transition-transform group-hover:scale-110">
+<span class="material-symbols-outlined text-white fill-1">play_arrow</span>
+</div>
+<!-- User Info -->
+<div class="absolute bottom-3 left-3 flex items-center gap-2">
+<img class="h-6 w-6 rounded-full border border-white/30" data-alt="User avatar small" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAR9uVr4ZVGgAtWIv6lxFOjpnRdMZ5Y79fn8TCBSoiAKLgZMX0erdPAEoxdEO62RyUJzykV1Rhp0nxSQ21HGWhbelTeWHn2wL6__uww7Z838r48uo0TgV5D3apcitzeWDzdYxxw9JZoeSlFEWbhTrz-u9U677jduaDYoY4MrKoYS_l4pcwDwkyzrAhr9YYC04leQV9p2CY4Z7mjnQOjyukZxTyxX9Dy11YvljlDPDm0VJvDZcx2ifRcpnO-jvS7VO9Db5dlwAuApo4"/>
+<span class="text-xs font-medium text-white truncate max-w-[80px]">@sofia_luz</span>
+</div>
+</div>
+<!-- Moment Card 4 -->
+<div class="relative aspect-[4/5] w-full overflow-hidden rounded-2xl bg-[#281b1e] group cursor-pointer">
+<img class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110 opacity-80" data-alt="Neon sign on a brick wall" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDeBycU79ku4_tLUD4rXrrZrUtQCE7KZ_RAsp5HxDv8dt0-zfS_W3-BMdw5jUq42lYqX7SxGwbWQ_BSsgy_ANzYOSHvwbhLwBelHTc35m2LI2ymDioMcrL12qbWdmw1rtuTh3lZUmMp2zyQEuWY2vGiOLo1nUCLISAuU-B_TKEvPVTAuKq7SVck5GgBcc586-n8UkDa804CzXfvAcD7ZzZOqIz5kx1dTaUlICwtHwqN8xTkTypqA4M1UMsZnJNKImE2aJIWUMSUkW4"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent"></div>
+<div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 h-12 w-12 rounded-full bg-white/10 backdrop-blur-sm border border-white/20 flex items-center justify-center transition-transform group-hover:scale-110">
+<span class="material-symbols-outlined text-white fill-1">play_arrow</span>
+</div>
+<!-- User Info -->
+<div class="absolute bottom-3 left-3 flex items-center gap-2">
+<img class="h-6 w-6 rounded-full border border-white/30" data-alt="User avatar small" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA3oS7zkX9JBZ1MsSZIcsWO2ieP1ajsunz0EvPVfgh3g2gcrzX6FEQLXJD-PAVknxOGTWgZVTJYJqL-BwPyj1Y9qwGxeLWC9Dog1wzrtl7PW3IUd1DTa1YcoHYbH3Whgo0fe9Y8Gas5T-5it_ZpZzwWHkyZPzYXdfiJLKwpMu1zv4BQaIZiG6oxKVDQnH64eEfjjJbtVFotW50YkThWdty4BblO4B9AkphH2MWOlX3LddW7e-ryPAucIUazohFwqJa2d4kKBFpxEfo"/>
+<span class="text-xs font-medium text-white truncate max-w-[80px]">@alex_g</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Fixed Floating CTA -->
+<div class="absolute bottom-0 left-0 w-full p-6 pt-0 bg-gradient-to-t from-background-dark via-background-dark/90 to-transparent">
+<button class="relative w-full overflow-hidden rounded-2xl h-14 group shadow-[0_8px_20px_rgba(138,43,226,0.3)] hover:shadow-[0_10px_30px_rgba(255,140,0,0.4)] transition-all duration-300 transform active:scale-[0.98]">
+<!-- Gradient Background -->
+<div class="absolute inset-0 bg-gradient-to-r from-[#8A2BE2] to-[#FF8C00] transition-transform duration-500 group-hover:scale-105"></div>
+<!-- Button Content -->
+<div class="relative flex items-center justify-center gap-3 h-full">
+<span class="text-white font-bold text-lg tracking-wide">Jump into Room</span>
+<div class="flex items-center justify-center bg-white/20 rounded-full h-6 px-2">
+<span class="text-white text-xs font-bold">42</span>
+</div>
+<span class="material-symbols-outlined text-white group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</div>
+</button>
+</div>
+</div>
+</div>
+</body></html>

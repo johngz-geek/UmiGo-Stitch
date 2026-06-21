@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>UmiGo Quick Chat</title>
+<link href="https://fonts.googleapis.com/css2?family=Spline+Sans:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#ff00ff",
+                        "secondary": "#ff8000",
+                        "accent": "#19E6E6",
+                        "background-light": "#f1f2f4",
+                        "background-dark": "#1a1a1a",
+                        "surface-dark": "#241e24",
+                    },
+                    fontFamily: {
+                        "display": ["Spline Sans", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.5rem",
+                        "lg": "1rem",
+                        "xl": "1.5rem",
+                        "2xl": "2rem",
+                        "full": "9999px"
+                    },
+                    boxShadow: {
+                        "glow-primary": "0 0 20px -5px rgba(255, 0, 255, 0.6)",
+                        "glow-orange": "0 0 20px -5px rgba(255, 128, 0, 0.6)",
+                        "glow-mixed": "0 0 25px -5px rgba(255, 60, 128, 0.7)",
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        /* Custom scrollbar hide for cleaner look */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        
+        /* Waveform Animation */
+        .wave-bar {
+            animation: wave 1.2s ease-in-out infinite;
+        }
+        .wave-bar:nth-child(odd) {
+            animation-duration: 0.8s;
+        }
+        .wave-bar:nth-child(2n) {
+            animation-duration: 1.1s;
+        }
+        .wave-bar:nth-child(3n) {
+            animation-duration: 1.3s;
+        }
+        @keyframes wave {
+            0%, 100% { transform: scaleY(0.5); }
+            50% { transform: scaleY(1); }
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-dark text-white font-display overflow-hidden select-none">
+<!-- Main Container simulating phone screen -->
+<div class="relative flex h-screen w-full flex-col mx-auto max-w-md bg-background-dark overflow-hidden shadow-2xl">
+<!-- Background Ambient Gradients -->
+<div class="absolute top-[-10%] left-[-20%] w-[80%] h-[40%] bg-primary/20 rounded-full blur-[100px] pointer-events-none z-0"></div>
+<div class="absolute bottom-[10%] right-[-10%] w-[70%] h-[40%] bg-secondary/20 rounded-full blur-[80px] pointer-events-none z-0"></div>
+<!-- Header -->
+<header class="relative z-20 flex items-center justify-between px-4 py-3 bg-background-dark/30 backdrop-blur-md border-b border-white/5">
+<div class="flex items-center gap-3">
+<div class="relative group cursor-pointer">
+<!-- Avatar with pulsing glow -->
+<div class="absolute inset-0 rounded-full bg-secondary blur-md opacity-40 animate-pulse"></div>
+<div class="relative size-11 rounded-full p-[2px] bg-gradient-to-tr from-secondary to-primary">
+<img alt="Portrait of a young man smiling" class="w-full h-full object-cover rounded-full border-2 border-background-dark" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCwFi8JgBnHGICvYJR6WWNq3lvWjmdCFXbPjYFoe5G-mYRlzYoC9kRepxx8jSEIWsi7c2YHaFUY-PF4qQW67ydbEbNQOZLgManwDTQn-sMu5QTUDRX7flQs4HMwj3eHAK0-OePMIDWCa38EwFppx-RqoYHAxS7njAe3SdEwg2dKjienNLPd3ZIOrSUeuBkVpBfBokRZ70YxhGz5im2TLWpIl8D6sdhTmDvQuxO9sfklZuz5zYFrLc4omWEL8uqUy9aWN2TICo-Wc4s"/>
+</div>
+<div class="absolute bottom-0 right-0 size-3 bg-green-500 rounded-full border-2 border-background-dark"></div>
+</div>
+<div class="flex flex-col">
+<h2 class="text-white text-lg font-bold leading-none tracking-tight">Mateo, 22</h2>
+<span class="text-xs font-medium text-white/50 tracking-wider uppercase mt-1">Online</span>
+</div>
+</div>
+<div class="px-3 py-1 rounded-full bg-white/5 border border-white/10 backdrop-blur-sm">
+<p class="text-primary text-xs font-bold tracking-wider uppercase">Quick Chat</p>
+</div>
+</header>
+<!-- Chat Area -->
+<main class="flex-1 overflow-y-auto no-scrollbar relative z-10 px-4 py-4 flex flex-col gap-6 w-full">
+<!-- Time separator -->
+<div class="w-full flex justify-center">
+<span class="text-[10px] font-medium text-white/30 uppercase tracking-widest">Today 9:41 PM</span>
+</div>
+<!-- Icebreaker Card -->
+<div class="w-full flex justify-center mb-2">
+<div class="relative w-full overflow-hidden rounded-2xl bg-gradient-to-b from-white/10 to-white/5 border border-white/10 backdrop-blur-sm p-0.5">
+<div class="bg-background-dark/60 p-4 rounded-[14px]">
+<div class="flex items-start gap-4">
+<div class="p-2.5 bg-gradient-to-br from-primary to-secondary rounded-xl shrink-0 text-white shadow-glow-mixed">
+<span class="material-symbols-outlined text-[24px]">local_fire_department</span>
+</div>
+<div class="flex flex-col gap-1">
+<h3 class="text-white text-lg font-bold leading-tight bg-clip-text text-transparent bg-gradient-to-r from-primary to-secondary">It's a Match!</h3>
+<p class="text-gray-300 text-sm font-medium leading-relaxed">
+                                    You both like <span class="text-white font-bold">#TrapLatino</span>. Don't be shy, say hi! 👋
+                                </p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Incoming Voice Message -->
+<div class="flex items-end gap-3 mr-8 group">
+<img alt="Portrait of Mateo" class="size-8 rounded-full object-cover mb-1 border border-white/10 opacity-80" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDCXzP_Bw_UQvjkv4fZrf8VSZpaS4komRVhgfrZ5G68OH-ZdjQiaEvM_iVu35mmXlFpF1tic1RDo0BQrAnFDCcn39meIa_SOWkfBwFepo3S6TQtc5Nad2oZxwXnpqsIYqPxhEZ0p1SHaWtX8wy-5XTIsiL3f9ZyG3JMdneyWHyIxLG1pyYQoj38XzuVXfUisyfib3h3-GH5yHe2tV4DPPnsrEpZwZEUSBHrkcYAmJCB_MkNANl0Fu106LFTMMZ-tZQDnmgIwPq-JV8"/>
+<div class="flex flex-col gap-1">
+<span class="text-xs text-white/40 ml-1">Mateo</span>
+<div class="relative p-3 bg-surface-dark rounded-2xl rounded-bl-sm border border-white/5 flex items-center gap-3 pr-5">
+<button class="size-8 rounded-full bg-accent/20 flex items-center justify-center text-accent hover:bg-accent hover:text-black transition-colors">
+<span class="material-symbols-outlined text-[20px] fill-1">play_arrow</span>
+</button>
+<!-- Mini Waveform Visualization -->
+<div class="flex items-center gap-[2px] h-6">
+<div class="w-1 bg-accent/50 rounded-full h-[40%] wave-bar"></div>
+<div class="w-1 bg-accent/50 rounded-full h-[70%] wave-bar"></div>
+<div class="w-1 bg-accent rounded-full h-[100%] wave-bar"></div>
+<div class="w-1 bg-accent rounded-full h-[60%] wave-bar"></div>
+<div class="w-1 bg-accent/50 rounded-full h-[30%] wave-bar"></div>
+<div class="w-1 bg-accent/30 rounded-full h-[50%] wave-bar"></div>
+<div class="w-1 bg-accent/30 rounded-full h-[40%] wave-bar"></div>
+<div class="w-1 bg-accent/20 rounded-full h-[30%] wave-bar"></div>
+</div>
+<span class="text-xs font-mono text-accent">0:15</span>
+</div>
+</div>
+</div>
+<!-- Outgoing Text Message -->
+<div class="flex items-end gap-3 justify-end ml-8">
+<div class="flex flex-col items-end gap-1">
+<div class="relative px-4 py-3 bg-gradient-to-br from-primary to-purple-700 rounded-2xl rounded-br-sm text-white shadow-glow-primary border border-white/10">
+<p class="text-[15px] font-medium leading-normal">Hey! That playlist is fire 🔥</p>
+</div>
+<span class="text-[10px] text-white/30 font-medium flex items-center gap-1">
+                        Read <span class="material-symbols-outlined text-[12px] text-accent">done_all</span>
+</span>
+</div>
+</div>
+<!-- Placeholder for scrolling effect -->
+<div class="h-20 w-full"></div>
+</main>
+<!-- Floating Gift Icon (Contextual) -->
+<div class="absolute bottom-[100px] right-4 z-30">
+<button class="size-10 rounded-full bg-white/10 backdrop-blur-md border border-white/10 flex items-center justify-center text-secondary hover:scale-110 hover:bg-white/20 transition-all shadow-lg">
+<span class="material-symbols-outlined text-[20px]">redeem</span>
+</button>
+</div>
+<!-- Input Deck -->
+<div class="relative z-30 w-full px-4 pb-6 pt-2 bg-gradient-to-t from-background-dark via-background-dark to-transparent">
+<!-- Main Control Bar -->
+<div class="flex items-center justify-between gap-4">
+<!-- Left: Quick Greet -->
+<button class="group flex flex-col items-center gap-1">
+<div class="size-12 rounded-full bg-surface-dark border border-white/10 flex items-center justify-center group-active:scale-95 transition-transform">
+<span class="text-xl filter grayscale group-hover:grayscale-0 transition-all">👋</span>
+</div>
+<span class="text-[10px] font-bold text-white/40 uppercase tracking-wide">Greet</span>
+</button>
+<!-- Center: Hold to Talk (Focal Point) -->
+<div class="relative group cursor-pointer -mt-4">
+<!-- Outer Glow Ring -->
+<div class="absolute inset-[-4px] rounded-full bg-gradient-to-tr from-primary to-secondary opacity-30 blur-md group-hover:opacity-50 transition-opacity duration-300"></div>
+<!-- Main Button -->
+<button class="relative size-20 rounded-full bg-gradient-to-tr from-primary to-secondary shadow-glow-mixed flex flex-col items-center justify-center gap-1 text-white border-4 border-background-dark active:scale-95 transition-all duration-150 z-10">
+<span class="material-symbols-outlined text-[32px]">mic</span>
+<span class="text-[10px] font-bold tracking-widest uppercase">Hold</span>
+</button>
+</div>
+<!-- Right: Text Input/Keyboard -->
+<button class="group flex flex-col items-center gap-1">
+<div class="size-12 rounded-full bg-surface-dark border border-white/10 flex items-center justify-center text-white/70 group-hover:text-white group-active:scale-95 transition-all">
+<span class="material-symbols-outlined text-[24px]">keyboard</span>
+</div>
+<span class="text-[10px] font-bold text-white/40 uppercase tracking-wide">Type</span>
+</button>
+</div>
+<!-- Hint Text -->
+<div class="w-full text-center mt-3">
+<p class="text-[11px] text-white/20 font-medium">Release to send • Slide up to cancel</p>
+</div>
+</div>
+</div>
+</body></html>

@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>UmiGo Sign-Up</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#7f13ec",
+                        "secondary-orange": "#FF6B00",
+                        "background-light": "#f7f6f8",
+                        "background-dark": "#191022", // Deep charcoal/purple base
+                        "surface-dark": "#2d2438",
+                    },
+                    fontFamily: {
+                        "display": ["Plus Jakarta Sans", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "1rem", 
+                        "lg": "2rem", 
+                        "xl": "3rem", 
+                        "full": "9999px"
+                    },
+                    boxShadow: {
+                        "neon": "0 0 20px rgba(127, 19, 236, 0.4)",
+                        "neon-hover": "0 0 30px rgba(255, 107, 0, 0.5)",
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        /* Custom gradient text utility */
+        .text-gradient {
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-image: linear-gradient(to right, #7f13ec, #FF6B00);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-dark font-display text-white antialiased selection:bg-primary selection:text-white">
+<div class="relative flex min-h-screen w-full flex-col overflow-x-hidden max-w-md mx-auto shadow-2xl bg-background-dark">
+<!-- Top Bar -->
+<div class="flex items-center justify-between p-4 z-10">
+<button class="flex size-10 items-center justify-center rounded-full bg-white/5 hover:bg-white/10 transition-colors text-white">
+<span class="material-symbols-outlined">arrow_back_ios_new</span>
+</button>
+<div class="w-10"></div> <!-- Spacer for balance -->
+</div>
+<!-- Scrollable Content Area -->
+<div class="flex-1 flex flex-col px-6 pb-8">
+<!-- Hero / Logo Section -->
+<div class="mt-4 mb-8 flex flex-col items-center justify-center">
+<!-- Logo Graphic -->
+<div class="relative mb-6 group cursor-pointer">
+<div class="absolute -inset-1 rounded-full bg-gradient-to-br from-primary to-secondary-orange blur opacity-40 group-hover:opacity-60 transition duration-500"></div>
+<div class="relative flex size-24 items-center justify-center rounded-3xl bg-[#2a2235] border border-white/10 shadow-neon">
+<!-- Simulated U/G Speech Bubbles -->
+<div class="relative size-full flex items-center justify-center">
+<span class="material-symbols-outlined text-5xl text-transparent bg-clip-text bg-gradient-to-br from-primary to-secondary-orange">
+                                forum
+                            </span>
+<div class="absolute inset-0 flex items-center justify-center pt-1 font-bold text-white text-lg tracking-tighter">
+                                UG
+                            </div>
+</div>
+</div>
+</div>
+<h1 class="text-3xl font-bold tracking-tight text-white text-center mb-2">Create Account</h1>
+<p class="text-white/60 text-sm font-medium text-center">Join the vibe and connect with your voice.</p>
+</div>
+<!-- Form Fields -->
+<div class="flex flex-col gap-4 w-full mb-8">
+<!-- Full Name -->
+<div class="relative group">
+<div class="absolute -inset-0.5 rounded-full bg-gradient-to-r from-primary/50 to-secondary-orange/50 opacity-0 group-focus-within:opacity-100 transition duration-300 blur-sm"></div>
+<div class="relative flex items-center bg-[#251b2e] rounded-full border border-white/5 focus-within:border-white/20 h-14 px-4 transition-colors">
+<span class="material-symbols-outlined text-white/40 mr-3">person</span>
+<input class="w-full bg-transparent border-none text-white placeholder-white/40 focus:ring-0 text-base font-medium h-full p-0" placeholder="Full Name" type="text"/>
+</div>
+</div>
+<!-- Email -->
+<div class="relative group">
+<div class="absolute -inset-0.5 rounded-full bg-gradient-to-r from-primary/50 to-secondary-orange/50 opacity-0 group-focus-within:opacity-100 transition duration-300 blur-sm"></div>
+<div class="relative flex items-center bg-[#251b2e] rounded-full border border-white/5 focus-within:border-white/20 h-14 px-4 transition-colors">
+<span class="material-symbols-outlined text-white/40 mr-3">mail</span>
+<input class="w-full bg-transparent border-none text-white placeholder-white/40 focus:ring-0 text-base font-medium h-full p-0" placeholder="Email Address" type="email"/>
+</div>
+</div>
+<!-- Birthday -->
+<div class="relative group">
+<div class="absolute -inset-0.5 rounded-full bg-gradient-to-r from-primary/50 to-secondary-orange/50 opacity-0 group-focus-within:opacity-100 transition duration-300 blur-sm"></div>
+<div class="relative flex items-center bg-[#251b2e] rounded-full border border-white/5 focus-within:border-white/20 h-14 px-4 transition-colors">
+<span class="material-symbols-outlined text-white/40 mr-3">cake</span>
+<input class="w-full bg-transparent border-none text-white placeholder-white/40 focus:ring-0 text-base font-medium h-full p-0 [color-scheme:dark]" onblur="(this.type='text')" onfocus="(this.type='date')" placeholder="Birthday" type="text"/>
+</div>
+</div>
+</div>
+<!-- Primary Action -->
+<button class="relative w-full h-14 rounded-full bg-gradient-to-r from-primary to-secondary-orange text-white font-bold text-lg shadow-lg shadow-primary/25 hover:shadow-secondary-orange/40 hover:scale-[1.01] active:scale-[0.98] transition-all duration-300 flex items-center justify-center gap-2 group">
+<span>Continue</span>
+<span class="material-symbols-outlined group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</button>
+<!-- Social Auth Divider -->
+<div class="relative flex py-8 items-center">
+<div class="flex-grow border-t border-white/10"></div>
+<span class="flex-shrink-0 mx-4 text-white/40 text-sm font-medium">Or sign up with</span>
+<div class="flex-grow border-t border-white/10"></div>
+</div>
+<!-- Social Buttons -->
+<div class="flex gap-4 justify-center">
+<!-- Apple -->
+<button class="flex-1 h-12 bg-white rounded-full flex items-center justify-center gap-2 hover:bg-gray-100 transition-colors text-black font-semibold">
+<svg class="w-5 h-5" fill="currentColor" viewbox="0 0 24 24">
+<path d="M17.5 13.5C17.5 16.5 20 18.2 20.1 18.2C20 18.3 19.6 19.8 18.4 21.5C17.4 23 16.3 22.9 15.2 23C14.1 23 13.7 22.3 12.5 22.3C11.3 22.3 10.9 23 9.9 23C8.8 23 7.7 22.9 6.7 21.5C4.6 18.5 4.6 14.1 6.8 11.5C7.9 10.2 9.5 9.4 10.8 9.4C12 9.4 12.9 10.2 13.6 10.2C14.3 10.2 15.6 9.3 17 9.3C17.6 9.3 19.2 9.5 20.3 11.1C20.2 11.2 17.5 12 17.5 13.5ZM14.9 6.8C15.5 6.1 15.9 5.1 15.8 4.2C14.9 4.3 13.8 4.8 13.2 5.5C12.7 6.1 12.2 7.1 12.4 8C13.3 8.1 14.4 7.5 14.9 6.8Z"></path>
+</svg>
+                    Apple
+                </button>
+<!-- Google -->
+<button class="flex-1 h-12 bg-[#251b2e] border border-white/10 rounded-full flex items-center justify-center gap-2 hover:bg-white/5 transition-colors text-white font-semibold">
+<svg class="w-5 h-5" viewbox="0 0 24 24">
+<path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"></path>
+<path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"></path>
+<path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"></path>
+<path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"></path>
+</svg>
+                    Google
+                </button>
+</div>
+<!-- Footer Link -->
+<div class="mt-auto pt-8 text-center">
+<p class="text-white/60 text-sm">
+                    Already have an account? 
+                    <a class="font-bold text-white hover:text-primary transition-colors ml-1" href="#">Log In</a>
+</p>
+</div>
+</div>
+</div>
+</body></html>

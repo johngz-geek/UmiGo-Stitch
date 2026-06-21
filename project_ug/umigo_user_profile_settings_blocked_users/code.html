@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>UmiGo Blocked Users</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#7f13ec",
+                        "background-light": "#f7f6f8",
+                        "background-dark": "#191022",
+                        "surface-dark": "#241830",
+                        "text-secondary": "#ad92c9",
+                    },
+                    fontFamily: {
+                        "display": ["Plus Jakarta Sans", "sans-serif"]
+                    },
+                    borderRadius: { "DEFAULT": "1rem", "lg": "2rem", "xl": "3rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display antialiased selection:bg-primary/30 selection:text-white">
+<div class="relative flex h-full min-h-screen w-full flex-col overflow-x-hidden max-w-md mx-auto shadow-2xl bg-background-light dark:bg-background-dark">
+<!-- Header -->
+<header class="flex items-center px-4 pt-6 pb-2 justify-between sticky top-0 z-10 bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-md transition-colors">
+<button class="text-gray-800 dark:text-white flex size-10 shrink-0 items-center justify-center rounded-full hover:bg-gray-200 dark:hover:bg-surface-dark transition-colors ripple">
+<span class="material-symbols-outlined text-[24px]">arrow_back</span>
+</button>
+<h2 class="text-gray-900 dark:text-white text-lg font-bold leading-tight tracking-[-0.015em] flex-1 text-center pr-10">
+                Blocked Users
+            </h2>
+</header>
+<!-- Search Bar -->
+<div class="px-5 py-2">
+<div class="relative flex w-full items-center h-12 rounded-full bg-white dark:bg-surface-dark shadow-sm border border-gray-200 dark:border-white/5 transition-all focus-within:ring-2 focus-within:ring-primary focus-within:border-primary">
+<div class="absolute left-4 flex items-center justify-center pointer-events-none text-gray-400 dark:text-text-secondary">
+<span class="material-symbols-outlined text-[20px]">search</span>
+</div>
+<input class="h-full w-full bg-transparent border-none py-0 pl-12 pr-4 text-base text-gray-900 dark:text-white placeholder:text-gray-400 dark:placeholder:text-text-secondary focus:ring-0 rounded-full" placeholder="Search blocked accounts..." type="text"/>
+</div>
+</div>
+<!-- Meta Text -->
+<div class="px-6 py-2">
+<p class="text-gray-500 dark:text-text-secondary text-xs font-semibold uppercase tracking-wider">Total: 12 users</p>
+</div>
+<!-- Blocked List -->
+<div class="flex-1 flex flex-col px-4 gap-3 pb-8">
+<!-- List Item 1 -->
+<div class="group flex items-center justify-between p-4 rounded-3xl bg-white dark:bg-surface-dark shadow-sm hover:shadow-md transition-all duration-300 border border-transparent hover:border-primary/10">
+<div class="flex items-center gap-4">
+<div class="bg-center bg-no-repeat bg-cover rounded-full size-12 shadow-inner ring-2 ring-white dark:ring-white/5" data-alt="Portrait of Mateo Silva" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAPBodlpwALB8t9aK14vwM9jVBLf7Mt78O7woM9IKe8FU9oqOi2wCNZipQioo9wwikjF5PHeVyqYKP0YQXBb4hrmD2fu8n601DUKI5BOdN67RdqyWno_hPKn4Nd14-aZk0CIam9EQN3X5GSkvVMO9P2-x8Wukfc_I1EKB5vbXsob_b5Tx5FU8LQ5NKyRu2v3KOKnmQ8i9aY4McpDfwHDPNR6qxftkU6I1oT45YHuC48PrOpGeUYi97T1OLOkJoMxSU-Nk1aNEePyHc");'></div>
+<div class="flex flex-col justify-center">
+<p class="text-gray-900 dark:text-white text-base font-bold leading-tight">Mateo Silva</p>
+<p class="text-gray-500 dark:text-text-secondary text-sm font-medium">Blocked Oct 24, 2023</p>
+</div>
+</div>
+<button class="relative overflow-hidden rounded-full h-9 px-5 border border-gray-300 dark:border-primary/40 text-primary dark:text-white bg-transparent hover:bg-primary hover:border-primary hover:text-white dark:hover:bg-primary transition-all duration-300 active:scale-95 group/btn">
+<span class="text-xs font-bold tracking-wide relative z-10">Unblock</span>
+</button>
+</div>
+<!-- List Item 2 -->
+<div class="group flex items-center justify-between p-4 rounded-3xl bg-white dark:bg-surface-dark shadow-sm hover:shadow-md transition-all duration-300 border border-transparent hover:border-primary/10">
+<div class="flex items-center gap-4">
+<div class="bg-center bg-no-repeat bg-cover rounded-full size-12 shadow-inner ring-2 ring-white dark:ring-white/5" data-alt="Portrait of Sofia Rodriguez" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuB5M9Ldk5g91cMqtZ3zWv7ykMWpFS0EI7d3nManAKGaSMYJIQv3c1IaHTTFyVni6wUSpVS9tfO694IYV--x8cYSkFnz5MldK6-GDn1UyH5sUmq3CPHBkC0uUBguhqWc_8N_I4m1TmMNElAYvDTrwOj0NpjiDvAROE0mSJO9pZd2_IX9IaCm3WbU2heLw0aeNqmyJ9JTriYAt9ekona8E5-UGB-9NCHFFKYPbqarGb9w0TxLuhjmw4Gud2FvU63_5eIPscygL4C7TdA");'></div>
+<div class="flex flex-col justify-center">
+<p class="text-gray-900 dark:text-white text-base font-bold leading-tight">Sofia Rodriguez</p>
+<p class="text-gray-500 dark:text-text-secondary text-sm font-medium">Blocked Sep 12, 2023</p>
+</div>
+</div>
+<button class="relative overflow-hidden rounded-full h-9 px-5 border border-gray-300 dark:border-primary/40 text-primary dark:text-white bg-transparent hover:bg-primary hover:border-primary hover:text-white dark:hover:bg-primary transition-all duration-300 active:scale-95">
+<span class="text-xs font-bold tracking-wide">Unblock</span>
+</button>
+</div>
+<!-- List Item 3 -->
+<div class="group flex items-center justify-between p-4 rounded-3xl bg-white dark:bg-surface-dark shadow-sm hover:shadow-md transition-all duration-300 border border-transparent hover:border-primary/10">
+<div class="flex items-center gap-4">
+<div class="bg-center bg-no-repeat bg-cover rounded-full size-12 shadow-inner ring-2 ring-white dark:ring-white/5" data-alt="Portrait of Lucas Oliveira" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCTanuaEctRmqqR1lTD7XspL36K4vgNUbQp1B5KfiJb7UZRF47mfmf7JQd9xgXOQRmOH2cExdPY4GYoOk3tbQ1d_jb5t3yH0QL5zddvm7arbe2I7QgNQCUwHsokiurlbVT2tSuuYQxG_xV6GpvHA7yA_UbZWXCKtf-yGQ3gNE21gjASIc-au6zS63wmQRnUIxdoJBLcNBA5PwA04zNZXu5mFxFuZXIzmQvLWdHo24pFqxSnGgMhLbwM8F695nu7X20GCeJUjKBpIng");'></div>
+<div class="flex flex-col justify-center">
+<p class="text-gray-900 dark:text-white text-base font-bold leading-tight">Lucas Oliveira</p>
+<p class="text-gray-500 dark:text-text-secondary text-sm font-medium">Blocked Aug 05, 2023</p>
+</div>
+</div>
+<button class="relative overflow-hidden rounded-full h-9 px-5 border border-gray-300 dark:border-primary/40 text-primary dark:text-white bg-transparent hover:bg-primary hover:border-primary hover:text-white dark:hover:bg-primary transition-all duration-300 active:scale-95">
+<span class="text-xs font-bold tracking-wide">Unblock</span>
+</button>
+</div>
+<!-- List Item 4 -->
+<div class="group flex items-center justify-between p-4 rounded-3xl bg-white dark:bg-surface-dark shadow-sm hover:shadow-md transition-all duration-300 border border-transparent hover:border-primary/10">
+<div class="flex items-center gap-4">
+<div class="bg-center bg-no-repeat bg-cover rounded-full size-12 shadow-inner ring-2 ring-white dark:ring-white/5" data-alt="Portrait of Isabella Costa" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCSsm3i8swivO4GTVx0ZF3fKwNFfAFJyMokeFS9VX4JtSAOmOqT73qBvCQndJ5u0fwHx0WDIdnmaqdBBk9H5lnoBy0Y8faqDAmRu1JDM-xGO47Z1cA11mdKsiooYBRjNPXGNPqZcirmip0WFatFJildXMDW2XjCEL5GUm9VM1ca9rggsUXvTk5UJvF3t60hgkYl1JkfVYadMUWHtICkd-PeTSYMnwFoyFztWcOYNCx2GsEAMCoAhEMozls1G_gmyJaTIsU9-l8u3Bk");'></div>
+<div class="flex flex-col justify-center">
+<p class="text-gray-900 dark:text-white text-base font-bold leading-tight">Isabella Costa</p>
+<p class="text-gray-500 dark:text-text-secondary text-sm font-medium">Blocked Jul 19, 2023</p>
+</div>
+</div>
+<button class="relative overflow-hidden rounded-full h-9 px-5 border border-gray-300 dark:border-primary/40 text-primary dark:text-white bg-transparent hover:bg-primary hover:border-primary hover:text-white dark:hover:bg-primary transition-all duration-300 active:scale-95">
+<span class="text-xs font-bold tracking-wide">Unblock</span>
+</button>
+</div>
+<!-- List Item 5 -->
+<div class="group flex items-center justify-between p-4 rounded-3xl bg-white dark:bg-surface-dark shadow-sm hover:shadow-md transition-all duration-300 border border-transparent hover:border-primary/10">
+<div class="flex items-center gap-4">
+<div class="bg-center bg-no-repeat bg-cover rounded-full size-12 shadow-inner ring-2 ring-white dark:ring-white/5" data-alt="Portrait of Alejandro Rossi" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAdGt7d_vJCMx4mR547LvK5SE_33AwBOQrXc9z930auUWrW_hi2bBQwfuw_ABp-ast_paXK30-UL9KD6yhoY_AB5UllRUq4bdKPcnfjcp4VxyEfY-3xXsnGbmZwbSjeLOPHxiXrTgQa5LiotfPtjTOQw9cy6vdQx-YAxt4CTzAXXDoK5CA64gPqn7lJpSyN_WNjEomF4yw1zbp7OXhpaSoQ8vMnQzrZqJVZ7jJ_RxyJ7L4SOIYZF8HiQQBrPRs4kQEnXJZFaVqyJv4");'></div>
+<div class="flex flex-col justify-center">
+<p class="text-gray-900 dark:text-white text-base font-bold leading-tight">Alejandro Rossi</p>
+<p class="text-gray-500 dark:text-text-secondary text-sm font-medium">Blocked Jun 02, 2023</p>
+</div>
+</div>
+<button class="relative overflow-hidden rounded-full h-9 px-5 border border-gray-300 dark:border-primary/40 text-primary dark:text-white bg-transparent hover:bg-primary hover:border-primary hover:text-white dark:hover:bg-primary transition-all duration-300 active:scale-95">
+<span class="text-xs font-bold tracking-wide">Unblock</span>
+</button>
+</div>
+<!-- Empty State Illustration (Hidden, can be toggled by removing 'hidden' class and hiding the list above) -->
+<div class="hidden flex-col items-center justify-center flex-1 min-h-[400px] text-center px-8">
+<div class="relative mb-6">
+<div class="absolute inset-0 bg-primary/20 blur-3xl rounded-full scale-150"></div>
+<span class="material-symbols-outlined text-primary text-[64px] relative z-10">verified_user</span>
+</div>
+<h3 class="text-xl font-bold text-gray-900 dark:text-white mb-2">No blocked users</h3>
+<p class="text-gray-500 dark:text-text-secondary text-sm">Your list is clear. Everyone is welcome!</p>
+</div>
+</div>
+</div>
+</body></html>

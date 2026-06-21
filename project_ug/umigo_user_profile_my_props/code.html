@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>UmiGo My Props Inventory</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,typography"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#9333ea", // Vibrant Purple
+                        secondary: "#f97316", // Vibrant Orange
+                        "background-light": "#f8fafc",
+                        "background-dark": "#0f172a", // Deep Charcoal
+                        "card-light": "#ffffff",
+                        "card-dark": "#1e293b",
+                    },
+                    fontFamily: {
+                        display: ["Plus Jakarta Sans", "sans-serif"],
+                    },
+                    borderRadius: {
+                        DEFAULT: "1.25rem",
+                    },
+                    animation: {
+                        'spin-slow': 'spin 8s linear infinite',
+                    }
+                },
+            },
+        };
+    </script>
+<style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; -webkit-tap-highlight-color: transparent; }
+        .custom-scrollbar::-webkit-scrollbar { display: none; }
+        .custom-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        .glass-card {
+            background: linear-gradient(135deg, rgba(30, 41, 59, 0.7) 0%, rgba(15, 23, 42, 0.9) 100%);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+        }
+        .neon-border {
+            box-shadow: 0 0 15px rgba(34, 211, 238, 0.5), inset 0 0 10px rgba(34, 211, 238, 0.3);
+        }
+        .aura-effect {
+            background: radial-gradient(circle, rgba(147, 51, 234, 0.4) 0%, rgba(147, 51, 234, 0) 70%);
+            animation: pulse-aura 3s ease-in-out infinite;
+        }
+        @keyframes pulse-aura {
+            0%, 100% { opacity: 0.6; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.1); }
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-dark text-slate-100 min-h-screen flex justify-center">
+<div class="w-full max-w-[430px] min-h-screen bg-background-dark relative flex flex-col shadow-2xl overflow-hidden">
+<div class="h-12 px-8 flex items-center justify-between sticky top-0 bg-background-dark/90 backdrop-blur-md z-30 pt-2">
+<span class="font-bold text-sm text-white">9:41</span>
+<div class="flex items-center space-x-2 text-white">
+<span class="material-icons-round text-[16px]">signal_cellular_alt</span>
+<span class="material-icons-round text-[16px]">wifi</span>
+<span class="material-icons-round text-[16px]">battery_full</span>
+</div>
+</div>
+<header class="flex items-center px-6 py-3 z-20 sticky top-12 bg-background-dark/95 backdrop-blur-sm">
+<button class="p-2 -ml-2 rounded-full hover:bg-slate-800/50 transition-colors flex items-center justify-center">
+<span class="material-icons-round text-slate-200">arrow_back</span>
+</button>
+<h1 class="text-lg font-bold text-white ml-2">My Props</h1>
+</header>
+<main class="flex-grow flex flex-col overflow-y-auto custom-scrollbar pb-10">
+<div class="px-6 mb-8 mt-2">
+<div class="glass-card rounded-[24px] p-6 relative overflow-hidden group">
+<div class="absolute top-0 right-0 w-64 h-64 bg-primary/20 rounded-full blur-[60px] pointer-events-none -translate-y-1/2 translate-x-1/2"></div>
+<div class="flex justify-between items-center mb-6 relative z-10">
+<span class="text-xs font-bold text-slate-400 uppercase tracking-wider">Currently Using</span>
+<div class="px-2 py-1 rounded-lg bg-white/5 border border-white/10 flex items-center gap-1">
+<span class="material-icons-round text-cyan-400 text-[10px]">auto_awesome</span>
+<span class="text-[10px] text-cyan-200 font-medium">Preview Mode</span>
+</div>
+</div>
+<div class="flex flex-col items-center relative z-10">
+<div class="relative mb-4">
+<div class="aura-effect absolute -inset-6 rounded-full z-0"></div>
+<div class="relative w-28 h-28 rounded-full z-10 p-[4px] border-[3px] border-cyan-400 neon-border bg-slate-900">
+<img alt="Matias Gomez Avatar" class="w-full h-full rounded-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAqVRM-Y4CleN8YcfbwtPH1MtlQvbCoLSWxSkhJX-TdclepflfqwalR0lwtqCtsHUq9h2ypnEx12v_v0o07YBJhx_on02F7l99AC7hEuHZ12lIY05QDfHuI30_jRCTYaWd-mFg5znKnXT-s6Z8JPXgb8vSBE6HbRpJVhtWRN2XTzDRZhSoBx_agjMjGC7iS-9btkpY5I6-xaHfBmWrIp7oPaAF6RKjPdKvYZUnbFysx3Xe67IZGogl4b_aNrpPekDL-HTh45bXLX0U"/>
+</div>
+<div class="absolute -bottom-2 -right-2 bg-gradient-to-r from-primary to-secondary text-white text-[10px] font-bold px-2 py-0.5 rounded-full border border-background-dark z-20 shadow-lg">
+                            LVL 25
+                        </div>
+</div>
+<h2 class="text-lg font-bold text-white mb-1">Neon Wolf Frame</h2>
+<div class="flex items-center gap-2">
+<span class="text-xs font-medium text-slate-400">Entry Effect:</span>
+<span class="text-xs font-bold text-primary">Cosmic Aura</span>
+</div>
+</div>
+</div>
+</div>
+<div class="pl-6 pr-0 mb-6 overflow-x-auto custom-scrollbar w-full">
+<div class="flex gap-3 w-max pr-6">
+<button class="px-5 py-2.5 rounded-full bg-slate-100 text-background-dark font-bold text-sm shadow-lg shadow-white/5">
+                    All
+                </button>
+<button class="px-5 py-2.5 rounded-full bg-card-dark border border-slate-700 text-slate-400 font-medium text-sm hover:text-white hover:border-slate-500 transition-all whitespace-nowrap">
+                    Frames
+                </button>
+<button class="px-5 py-2.5 rounded-full bg-card-dark border border-slate-700 text-slate-400 font-medium text-sm hover:text-white hover:border-slate-500 transition-all whitespace-nowrap">
+                    Entry Effects
+                </button>
+<button class="px-5 py-2.5 rounded-full bg-card-dark border border-slate-700 text-slate-400 font-medium text-sm hover:text-white hover:border-slate-500 transition-all whitespace-nowrap">
+                    Chat Bubbles
+                </button>
+<button class="px-5 py-2.5 rounded-full bg-card-dark border border-slate-700 text-slate-400 font-medium text-sm hover:text-white hover:border-slate-500 transition-all whitespace-nowrap">
+                    Rides
+                </button>
+</div>
+</div>
+<div class="px-6 grid grid-cols-2 gap-4 pb-20">
+<div class="bg-card-dark rounded-[24px] p-4 border border-primary/40 relative overflow-hidden group shadow-[0_0_15px_rgba(147,51,234,0.15)]">
+<div class="absolute top-3 right-3 z-20">
+<span class="px-2 py-1 rounded-md bg-primary/20 border border-primary/30 text-primary text-[10px] font-bold uppercase tracking-wide">In Use</span>
+</div>
+<div class="aspect-square bg-slate-800/50 rounded-2xl mb-3 flex items-center justify-center relative overflow-hidden">
+<div class="absolute inset-0 bg-gradient-to-br from-cyan-500/10 to-blue-600/10"></div>
+<span class="material-symbols-outlined text-5xl text-cyan-400 drop-shadow-[0_0_8px_rgba(34,211,238,0.5)]">
+                        filter_center_focus
+                    </span>
+</div>
+<h3 class="font-bold text-white text-sm mb-1 truncate">Neon Wolf</h3>
+<div class="flex items-center gap-1 mb-3">
+<span class="material-icons-round text-emerald-400 text-[10px]">all_inclusive</span>
+<p class="text-[10px] text-slate-400 font-medium">Permanent</p>
+</div>
+<button class="w-full py-2.5 rounded-full bg-slate-800 text-xs font-bold text-slate-500 cursor-default opacity-50" disabled="">
+                    Selected
+                </button>
+</div>
+<div class="bg-card-dark rounded-[24px] p-4 border border-slate-800 relative overflow-hidden group hover:border-slate-600 transition-colors">
+<div class="aspect-square bg-slate-800/50 rounded-2xl mb-3 flex items-center justify-center relative overflow-hidden">
+<span class="material-symbols-outlined text-5xl text-amber-400">
+                        stars
+                    </span>
+</div>
+<h3 class="font-bold text-white text-sm mb-1 truncate">Golden Phoenix</h3>
+<div class="flex items-center gap-1 mb-3">
+<span class="material-icons-round text-amber-500 text-[10px]">schedule</span>
+<p class="text-[10px] text-amber-500 font-medium">12 Days Left</p>
+</div>
+<button class="w-full py-2.5 rounded-full bg-gradient-to-r from-slate-700 to-slate-600 hover:from-primary hover:to-secondary text-xs font-bold text-white transition-all shadow-lg active:scale-95">
+                    Use
+                </button>
+</div>
+<div class="bg-card-dark rounded-[24px] p-4 border border-slate-800 relative overflow-hidden group hover:border-slate-600 transition-colors">
+<div class="aspect-square bg-slate-800/50 rounded-2xl mb-3 flex items-center justify-center relative overflow-hidden">
+<span class="material-symbols-outlined text-5xl text-fuchsia-400">
+                        blur_on
+                    </span>
+</div>
+<h3 class="font-bold text-white text-sm mb-1 truncate">Cosmic Aura</h3>
+<div class="flex items-center gap-1 mb-3">
+<span class="material-icons-round text-emerald-400 text-[10px]">all_inclusive</span>
+<p class="text-[10px] text-slate-400 font-medium">Permanent</p>
+</div>
+<button class="w-full py-2.5 rounded-full bg-gradient-to-r from-slate-700 to-slate-600 hover:from-primary hover:to-secondary text-xs font-bold text-white transition-all shadow-lg active:scale-95">
+                    Use
+                </button>
+</div>
+<div class="bg-card-dark rounded-[24px] p-4 border border-slate-800/50 relative overflow-hidden group opacity-60 grayscale hover:grayscale-0 hover:opacity-100 transition-all">
+<div class="absolute top-3 right-3 z-20">
+<span class="material-icons-round text-slate-500 text-sm">lock</span>
+</div>
+<div class="aspect-square bg-slate-800/30 rounded-2xl mb-3 flex items-center justify-center relative overflow-hidden">
+<span class="material-symbols-outlined text-5xl text-slate-500">
+                        chat_bubble
+                    </span>
+</div>
+<h3 class="font-bold text-slate-300 text-sm mb-1 truncate">Ghost Bubble</h3>
+<div class="flex items-center gap-1 mb-3">
+<p class="text-[10px] text-slate-500 font-medium">Expired</p>
+</div>
+<button class="w-full py-2.5 rounded-full bg-slate-800/50 text-xs font-bold text-slate-500 cursor-not-allowed border border-slate-700">
+                    Locked
+                </button>
+</div>
+<div class="bg-card-dark rounded-[24px] p-4 border border-slate-800 relative overflow-hidden group hover:border-slate-600 transition-colors">
+<div class="aspect-square bg-slate-800/50 rounded-2xl mb-3 flex items-center justify-center relative overflow-hidden">
+<span class="material-symbols-outlined text-5xl text-rose-400">
+                        rocket_launch
+                    </span>
+</div>
+<h3 class="font-bold text-white text-sm mb-1 truncate">Nebula Rocket</h3>
+<div class="flex items-center gap-1 mb-3">
+<span class="material-icons-round text-emerald-400 text-[10px]">all_inclusive</span>
+<p class="text-[10px] text-slate-400 font-medium">Permanent</p>
+</div>
+<button class="w-full py-2.5 rounded-full bg-gradient-to-r from-slate-700 to-slate-600 hover:from-primary hover:to-secondary text-xs font-bold text-white transition-all shadow-lg active:scale-95">
+                    Use
+                </button>
+</div>
+<div class="bg-card-dark rounded-[24px] p-4 border border-slate-800 relative overflow-hidden group hover:border-slate-600 transition-colors">
+<div class="aspect-square bg-slate-800/50 rounded-2xl mb-3 flex items-center justify-center relative overflow-hidden">
+<span class="material-symbols-outlined text-5xl text-lime-400">
+                        spa
+                    </span>
+</div>
+<h3 class="font-bold text-white text-sm mb-1 truncate">Jungle Vines</h3>
+<div class="flex items-center gap-1 mb-3">
+<span class="material-icons-round text-amber-500 text-[10px]">schedule</span>
+<p class="text-[10px] text-amber-500 font-medium">3 Days Left</p>
+</div>
+<button class="w-full py-2.5 rounded-full bg-gradient-to-r from-slate-700 to-slate-600 hover:from-primary hover:to-secondary text-xs font-bold text-white transition-all shadow-lg active:scale-95">
+                    Use
+                </button>
+</div>
+</div>
+</main>
+<div class="absolute bottom-2 left-1/2 -translate-x-1/2 w-32 h-1.5 bg-slate-700/80 rounded-full z-[60]"></div>
+</div>
+
+</body></html>

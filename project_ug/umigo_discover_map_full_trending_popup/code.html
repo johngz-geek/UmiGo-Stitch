@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>UmiGo - Map Hotspot View</title>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Configuration -->
+<script>
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "primary": "#f91fe7",
+              "background-light": "#f8f5f8",
+              "background-dark": "#230f21",
+              "accent-orange": "#ff6437",
+            },
+            fontFamily: {
+              "display": ["Space Grotesk", "sans-serif"]
+            },
+            borderRadius: {
+                "DEFAULT": "1rem", 
+                "lg": "2rem", 
+                "xl": "3rem", 
+                "full": "9999px"
+            },
+            animation: {
+                'blob': 'blob 7s infinite',
+                'float': 'float 6s ease-in-out infinite',
+                'float-delayed': 'float 6s ease-in-out 3s infinite',
+            },
+            keyframes: {
+                blob: {
+                    '0%': { transform: 'translate(0px, 0px) scale(1)' },
+                    '33%': { transform: 'translate(30px, -50px) scale(1.1)' },
+                    '66%': { transform: 'translate(-20px, 20px) scale(0.9)' },
+                    '100%': { transform: 'translate(0px, 0px) scale(1)' },
+                },
+                float: {
+                    '0%, 100%': { transform: 'translateY(0)' },
+                    '50%': { transform: 'translateY(-10px)' },
+                }
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        /* Custom utilities for specific visual effects */
+        .glass-panel {
+            background: rgba(35, 15, 33, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .map-dark-overlay {
+            background: linear-gradient(to bottom, rgba(35, 15, 33, 0.3), rgba(35, 15, 33, 0.8));
+        }
+
+        /* Hide scrollbar */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-dark text-white font-display antialiased overflow-hidden h-screen w-full relative selection:bg-primary selection:text-white">
+<!-- Background Map Layer -->
+<div class="absolute inset-0 z-0 bg-background-dark">
+<!-- Map Image with Dark Mode styling implied -->
+<div class="absolute inset-0 bg-cover bg-center opacity-60 grayscale-[40%] contrast-125" data-alt="Dark aerial map view of a city street grid at night" data-location="Mexico City" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCreqliGJnDLsACIQyc4BQMSqqg_uIs8n7TxTXIRQwSJrc6XCpJ3lln8HTIetIBlURuC7hgQrAW9MhCoitDC_yDK9H4Yj6wmTheAYZ3BfZq5B8XJDxY0Es9u7wDYGc0yK518CwGk645OQjKLsqxB_Qug1KAE2Mgl9zgqJu5nEsxa6hWzp4syA1Hxi6GwrPzEdtn2aMMbRUZxa0MuIYpmP95lk_pFNxwxGaqdQer3fULgwkFeMcUX9vEotvM4qRV9j4PaA-7Dg1XHgo');">
+</div>
+<!-- Map Vignette & Overlay -->
+<div class="absolute inset-0 bg-[#230f21]/60 mix-blend-multiply"></div>
+<div class="absolute inset-0 bg-gradient-to-b from-[#230f21]/40 via-transparent to-[#230f21] pointer-events-none"></div>
+</div>
+<!-- Heat Aura Effect (Hotspot Center) -->
+<div class="absolute top-[40%] left-1/2 -translate-x-1/2 -translate-y-1/2 w-full h-full pointer-events-none z-0 overflow-hidden">
+<!-- Inner fiery core -->
+<div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-64 h-64 bg-accent-orange/30 rounded-full blur-[60px] animate-pulse"></div>
+<!-- Outer magenta glow -->
+<div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-primary/20 rounded-full blur-[80px]"></div>
+<!-- Radar ripples simulation -->
+<div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-40 h-40 border border-primary/30 rounded-full opacity-50 scale-150"></div>
+<div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-20 h-20 border border-accent-orange/50 rounded-full opacity-70"></div>
+</div>
+<!-- Top Navigation -->
+<div class="absolute top-0 left-0 w-full z-40 pt-14 pb-4 px-5 flex justify-between items-center pointer-events-none">
+<!-- Back Button -->
+<button class="pointer-events-auto w-12 h-12 flex items-center justify-center rounded-full glass-panel shadow-lg hover:bg-white/10 transition-colors group">
+<span class="material-symbols-outlined text-white group-hover:-translate-x-0.5 transition-transform">arrow_back</span>
+</button>
+<!-- Live Indicator -->
+<div class="pointer-events-auto flex items-center gap-2 px-4 py-2 rounded-full glass-panel bg-[#230f21]/80 shadow-lg border-primary/20">
+<span class="relative flex h-3 w-3">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
+<span class="relative inline-flex rounded-full h-3 w-3 bg-primary"></span>
+</span>
+<span class="text-sm font-bold tracking-wide text-primary">LIVE</span>
+</div>
+</div>
+<!-- Floating Social Elements Area (Interactive Layer) -->
+<div class="absolute inset-0 z-10 pointer-events-none">
+<!-- User 1: Sofia -->
+<div class="absolute top-[28%] left-[10%] flex flex-col items-start gap-2 animate-[float_5s_ease-in-out_infinite]">
+<div class="glass-panel px-4 py-2.5 rounded-2xl rounded-bl-none text-sm font-medium shadow-[0_4px_20px_rgba(0,0,0,0.3)] pointer-events-auto max-w-[200px]">
+                This beat is sick! 🎵
+            </div>
+<div class="relative">
+<div class="w-12 h-12 rounded-full p-1 bg-gradient-to-tr from-accent-orange to-primary shadow-lg pointer-events-auto">
+<img alt="Sofia avatar smiling" class="w-full h-full rounded-full object-cover border-2 border-background-dark" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDmmDFKunC47d666bOKgs0zmT5rXIrg4ipTu2HHoMjI2Fd4fj0Yfwg_gp2kkZieluPosyabiws0l1NhBWBuHPW5yM7p6OMWlSP16Vq9dyhhiO3hWkqYAdNBar64zOp2K7RBYvWVJut2WOAhOe-h6nCXkVlJVeUqr9k93ClnynA6McWhMOHYByIWqoMC6Bl8M3XkI-JBdKLXpZpb49swSm-jGRCv7JS8HXfsuq-moMzzJmNmTlyJIKH4zHd8nb3rflEYaXtyJ_6kzG4"/>
+</div>
+<div class="absolute -bottom-1 -right-1 bg-background-dark rounded-full p-0.5">
+<span class="material-symbols-outlined text-accent-orange text-[16px] font-bold">bolt</span>
+</div>
+</div>
+</div>
+<!-- User 2: Mateo -->
+<div class="absolute top-[35%] right-[8%] flex flex-col items-end gap-2 animate-[float_6s_ease-in-out_1s_infinite]">
+<div class="glass-panel px-4 py-2.5 rounded-2xl rounded-br-none text-sm font-medium shadow-[0_4px_20px_rgba(0,0,0,0.3)] pointer-events-auto text-right max-w-[180px]">
+                Waiting for the crew... 🥤
+            </div>
+<div class="relative">
+<div class="w-10 h-10 rounded-full p-0.5 bg-white/20 shadow-lg pointer-events-auto backdrop-blur-sm">
+<img alt="Mateo avatar looking cool" class="w-full h-full rounded-full object-cover border-2 border-background-dark" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAChqIsPUqSj63gyuA5HA9gNfWfv9sDgjY1WvDl2tq7UURtkGaMKZz9tt_fB6ANYxRAmzaqSvzajMs5SvaBRJPbJGabDIutDrZmwdEtlk2R_j_sHd_QDYB-h8By7ET0hvqLQ2q-6maz-vsLhEgFnfqaIeu6YgJBIGXw1_vHVHU-9GItHSNQhsnqpU57q6n4hE2tTjTsMNeaZW26tEmBSNk5f-bZa86J8KnPFKsldUuOYGFwTOa-dbNCbPrihaabB2kTKBpS0RBjBgg"/>
+</div>
+</div>
+</div>
+<!-- Floating Reactions -->
+<div class="absolute top-[45%] left-[30%] animate-bounce opacity-80 pointer-events-auto">
+<div class="w-10 h-10 rounded-full bg-accent-orange/20 flex items-center justify-center border border-accent-orange/40 backdrop-blur-md">
+<span class="text-xl">🔥</span>
+</div>
+</div>
+<div class="absolute top-[22%] right-[30%] animate-pulse opacity-60 pointer-events-auto">
+<div class="w-8 h-8 rounded-full bg-primary/20 flex items-center justify-center border border-primary/40 backdrop-blur-md">
+<span class="text-lg">🙌</span>
+</div>
+</div>
+<!-- Center Location Pin (Implicitly the hotspot) -->
+<div class="absolute top-[40%] left-1/2 -translate-x-1/2 -translate-y-1/2 flex flex-col items-center">
+<div class="relative">
+<div class="w-4 h-4 bg-white rounded-full shadow-[0_0_20px_rgba(255,255,255,0.8)] z-10 relative"></div>
+<div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-12 h-12 bg-white/10 rounded-full animate-ping"></div>
+</div>
+<p class="mt-2 text-[10px] font-bold tracking-[0.2em] text-white/60 uppercase">Hotspot</p>
+</div>
+</div>
+<!-- Bottom Sheet -->
+<div class="absolute bottom-0 left-0 w-full z-30 flex flex-col justify-end">
+<!-- Sheet Container -->
+<div class="w-full bg-background-dark rounded-t-[32px] border-t border-white/10 shadow-[0_-10px_40px_rgba(0,0,0,0.6)] relative overflow-hidden">
+<!-- Glow effect on top of sheet -->
+<div class="absolute top-0 left-1/2 -translate-x-1/2 w-2/3 h-1 bg-gradient-to-r from-transparent via-primary to-transparent opacity-50 blur-sm"></div>
+<div class="px-6 pt-3 pb-8 relative z-10">
+<!-- Drag Handle -->
+<div class="w-12 h-1 bg-white/10 rounded-full mx-auto mb-6"></div>
+<!-- Header Section -->
+<div class="flex items-start justify-between mb-4">
+<div>
+<div class="flex items-center gap-2 mb-1">
+<span class="material-symbols-outlined text-accent-orange text-[20px] fill-1">local_fire_department</span>
+<span class="text-accent-orange text-xs font-bold uppercase tracking-wider">Trending Now</span>
+</div>
+<h1 class="text-3xl font-bold text-white leading-tight mb-1">Reggaeton Pop-up</h1>
+<p class="text-white/50 text-sm font-medium">Calle 13, Medellín • <span class="text-primary">0.2 mi away</span></p>
+</div>
+<!-- Share Button (Secondary) -->
+<button class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-white/70 hover:bg-white/10 transition-colors border border-white/5">
+<span class="material-symbols-outlined text-[20px]">ios_share</span>
+</button>
+</div>
+<!-- Stats & Avatars Row -->
+<div class="flex items-center justify-between mb-8 bg-white/5 p-3 rounded-2xl border border-white/5">
+<div class="flex items-center gap-3">
+<!-- Avatar Pile -->
+<div class="flex -space-x-3 overflow-visible pl-1">
+<img alt="User 1" class="inline-block h-8 w-8 rounded-full ring-2 ring-background-dark object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC3hAXvyqXstr-SentPdXo5TB2Ucc36xEXXcYm07Jn9lkpoMYhMHa_gtt72d4w74R4IGOogFCz417Pupp3uCG6fj2SvvJR1bF8rzJ9ZcUqCvOF1iNsuiy0RBC0RHLiHxYWA0f82qJ4A5H4SeN4B9VQ7lipKiFjaESJF7tjkKxviiOeY8Y6jji1ZCAEdqZliwo10jhyQ4mpjK6jcHWFJMyzYVYAX1YR-oRu9G8vrM16Bzh6EKa0hLhLZ1d1qN2Xs3snrsF1ncqR7vSc"/>
+<img alt="User 2" class="inline-block h-8 w-8 rounded-full ring-2 ring-background-dark object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBWzr2F-HoSdy2dQ6OHZlsGiu2GeVj2vaEcPgrpn5U-XN6Ya3RNamRfNSpjEDyPqUi1-2zHitZrTNVHjBYZp41_3pf1cA3IfAicRBTXtmZpCjzKQPGUS4Kvw9_OuF23GxVlvIql80U-tS_RU-DN8Spq94ukROu5LeUi70H-yKGZhd2_1zzW2WuoDvNF91Y1Rg1E3W6biv0I8fwbrq9XG9by6qRu_RfisrEjlWgz_bQasOjOVwPVN7rE4h1q-Q1cAlD-hvbDNRVLZPs"/>
+<img alt="User 3" class="inline-block h-8 w-8 rounded-full ring-2 ring-background-dark object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCkDhutC3zt21LSnT6E_cDdJ-INxfx_i0VPlTC48ej_GanOWyFzVbWpodvd7CxHd661lSXeGFQNT0ma2O2vozhyGnegzyIUtARbQUq-rar9DefzAIMstoby_nQSWLsD_zOp2z5qnQsRNd2TLGzKCx-8vfKQZtOmadISWRuaEEeadNMZlZPO9zYbH4KAf380OV5TDOhA-zUIqQpWzY365AfXgdikwbXceGYEWkoU0emaUxsT3EfydBzR39VL4gjWrlFkmeCpWJcLF9o"/>
+<div class="h-8 w-8 rounded-full ring-2 ring-background-dark bg-[#3a2738] flex items-center justify-center text-[10px] font-bold text-white z-10">
+                                +21
+                             </div>
+</div>
+<div class="flex flex-col">
+<span class="text-white font-bold text-sm">24 People</span>
+<span class="text-white/40 text-xs">Vibing here</span>
+</div>
+</div>
+<div class="h-8 w-[1px] bg-white/10"></div>
+<div class="flex items-center gap-2 pr-2">
+<span class="material-symbols-outlined text-white/40 text-[18px]">schedule</span>
+<span class="text-white/60 text-xs font-medium">Started 10m ago</span>
+</div>
+</div>
+<!-- Main CTA -->
+<button class="w-full py-4 bg-primary text-white text-lg font-bold rounded-full shadow-[0_0_20px_rgba(249,31,231,0.4)] hover:shadow-[0_0_30px_rgba(249,31,231,0.6)] hover:bg-primary/90 transition-all flex items-center justify-center gap-2 relative overflow-hidden group">
+<span class="relative z-10">Jump In</span>
+<span class="material-symbols-outlined relative z-10 group-hover:translate-x-1 transition-transform">arrow_forward</span>
+<!-- Button inner glow -->
+<div class="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-700"></div>
+</button>
+</div>
+</div>
+</div>
+</body></html>

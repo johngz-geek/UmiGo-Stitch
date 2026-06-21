@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>UmiGo Room Settings</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;family=Noto+Sans:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#9900ff",
+                        "secondary": "#ff6600",
+                        "background-light": "#fafafa",
+                        "background-dark": "#131216",
+                        "glass-dark": "rgba(19, 18, 21, 0.6)",
+                        "glass-border": "rgba(255, 255, 255, 0.1)",
+                    },
+                    fontFamily: {
+                        "display": ["Space Grotesk", "sans-serif"],
+                        "body": ["Noto Sans", "sans-serif"],
+                    },
+                    borderRadius: {"DEFAULT": "0.5rem", "lg": "1rem", "xl": "1.5rem", "2xl": "1.5rem", "3xl": "2rem", "full": "9999px"},
+                    backdropBlur: {
+                        'xs': '2px',
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        /* Custom styles for glassmorphism not fully covered by Tailwind utilities */
+        .glass-panel {
+            background: linear-gradient(145deg, rgba(28, 15, 36, 0.7) 0%, rgba(19, 18, 21, 0.8) 100%);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.36), inset 0 0 0 1px rgba(255, 255, 255, 0.05);
+        }
+        
+        .toggle-checkbox:checked {
+            right: 0;
+            border-color: #9900ff;
+        }
+        .toggle-checkbox:checked + .toggle-label {
+            background-color: #9900ff;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="font-display bg-background-dark text-white h-screen w-full overflow-hidden relative">
+<!-- Background Layer (Simulated Active Room) -->
+<div class="absolute inset-0 z-0">
+<img alt="Blurred crowded party room with purple lights" class="w-full h-full object-cover filter blur-md scale-110 brightness-[0.6]" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAm9VE5E8Ru3zsmySMjTXmYOwTPXp22JZWXt_TMxHn5jRIIOkpFxyIfCEBvvoPwrqm-zA-ns0LkVhGTmLZC2ysQkVDbB8BoXTDXre0XmpyEjFXa-0m2mOxv1y5wJDqMNrHrxuRrSa-VsoEHXaiHDyT0IqYkigz4mVj6mPTM6dUefd3-RnJQV0vH3m9U7Av6ZJN5mHbtezTqhxxzoWss8KKDbm11_qr0W7Ucr3LQp-NgxA5illtZI_uAkTaQijpnKANtRmhYjrfT8-Q"/>
+<div class="absolute inset-0 bg-black/40 mix-blend-overlay"></div>
+</div>
+<!-- Main Content Container (Overlay) -->
+<div class="relative z-10 flex h-full w-full items-end sm:items-center justify-center p-4">
+<!-- Glass Card -->
+<div class="glass-panel w-full max-w-md rounded-[32px] overflow-hidden flex flex-col animate-fade-in-up">
+<!-- Header Section -->
+<div class="px-6 pt-8 pb-4">
+<div class="flex flex-col gap-1">
+<h2 class="text-white tracking-tight text-[32px] font-bold leading-tight drop-shadow-sm">Vibra CDMX</h2>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[#b48dce] text-[16px]">fingerprint</span>
+<p class="text-[#b48dce] text-sm font-medium tracking-wide uppercase">ID: 102938</p>
+</div>
+</div>
+<!-- Divider -->
+<div class="h-px w-full bg-gradient-to-r from-transparent via-white/20 to-transparent mt-6"></div>
+</div>
+<!-- Menu List -->
+<div class="flex flex-col px-4 pb-6 space-y-2">
+<!-- Item: Report -->
+<button class="group flex items-center gap-4 p-3 rounded-2xl hover:bg-white/5 transition-colors active:scale-[0.98] duration-200 w-full text-left">
+<div class="flex items-center justify-center rounded-xl bg-white/10 shrink-0 size-12 shadow-inner border border-white/5 group-hover:bg-primary/20 group-hover:border-primary/30 transition-colors">
+<span class="material-symbols-outlined text-white text-[24px]">shield</span>
+</div>
+<div class="flex-1 min-w-0">
+<p class="text-white text-lg font-medium leading-normal truncate">Report Room</p>
+<p class="text-white/40 text-xs font-normal truncate">Flag inappropriate content</p>
+</div>
+<div class="shrink-0 text-white/40">
+<span class="material-symbols-outlined">chevron_right</span>
+</div>
+</button>
+<!-- Item: Sound & Animation -->
+<div class="flex items-center gap-4 p-3 rounded-2xl w-full justify-between">
+<div class="flex items-center gap-4 flex-1">
+<div class="flex items-center justify-center rounded-xl bg-white/10 shrink-0 size-12 shadow-inner border border-white/5">
+<span class="material-symbols-outlined text-white text-[24px]">auto_awesome</span>
+</div>
+<div class="flex-1 min-w-0">
+<p class="text-white text-lg font-medium leading-normal truncate">Immersive FX</p>
+<p class="text-white/40 text-xs font-normal truncate">Sound &amp; Animation</p>
+</div>
+</div>
+<div class="shrink-0">
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox" value=""/>
+<div class="w-14 h-8 bg-white/10 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[4px] after:start-[4px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-6 after:w-6 after:transition-all peer-checked:bg-primary shadow-inner"></div>
+</label>
+</div>
+</div>
+<!-- Item: Mute Audio -->
+<div class="flex items-center gap-4 p-3 rounded-2xl w-full justify-between">
+<div class="flex items-center gap-4 flex-1">
+<div class="flex items-center justify-center rounded-xl bg-white/10 shrink-0 size-12 shadow-inner border border-white/5">
+<span class="material-symbols-outlined text-white text-[24px]">volume_off</span>
+</div>
+<div class="flex-1 min-w-0">
+<p class="text-white text-lg font-medium leading-normal truncate">Mute Audio</p>
+<p class="text-white/40 text-xs font-normal truncate">Turn off all sounds</p>
+</div>
+</div>
+<div class="shrink-0">
+<label class="relative inline-flex items-center cursor-pointer">
+<input class="sr-only peer" type="checkbox" value=""/>
+<div class="w-14 h-8 bg-white/10 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[4px] after:start-[4px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-6 after:w-6 after:transition-all peer-checked:bg-primary shadow-inner"></div>
+</label>
+</div>
+</div>
+<!-- Item: Float Mode -->
+<button class="group flex items-center gap-4 p-3 rounded-2xl hover:bg-white/5 transition-colors active:scale-[0.98] duration-200 w-full text-left">
+<div class="flex items-center justify-center rounded-xl bg-white/10 shrink-0 size-12 shadow-inner border border-white/5 group-hover:bg-primary/20 group-hover:border-primary/30 transition-colors">
+<span class="material-symbols-outlined text-white text-[24px]">picture_in_picture_alt</span>
+</div>
+<div class="flex-1 min-w-0">
+<p class="text-white text-lg font-medium leading-normal truncate">Float Mode</p>
+<p class="text-white/40 text-xs font-normal truncate">Keep watching while browsing</p>
+</div>
+<div class="shrink-0 text-white/40">
+<span class="material-symbols-outlined">open_in_new</span>
+</div>
+</button>
+</div>
+<!-- Footer Action -->
+<div class="p-6 pt-2">
+<button class="w-full relative group overflow-hidden rounded-2xl h-14 shadow-lg shadow-primary/20 hover:shadow-primary/40 transition-shadow duration-300">
+<div class="absolute inset-0 bg-gradient-to-r from-primary to-secondary transition-transform duration-300 group-hover:scale-105"></div>
+<div class="absolute inset-0 bg-white/0 group-hover:bg-white/10 transition-colors duration-300"></div>
+<span class="relative z-10 flex items-center justify-center gap-2 text-white font-bold text-lg tracking-wide uppercase">
+<span class="material-symbols-outlined text-[24px]">logout</span>
+                        Quit Room
+                    </span>
+</button>
+<div class="mt-4 flex justify-center">
+<button class="text-white/30 text-sm font-medium hover:text-white transition-colors py-2 px-4 rounded-full hover:bg-white/5">Close Settings</button>
+</div>
+</div>
+</div>
+</div>
+</body></html>

@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>UmiGo Language Preferences</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#7f13ec",
+                        "background-light": "#f7f6f8",
+                        "background-dark": "#191022",
+                        "surface-dark": "#241a30",
+                        "accent-orange": "#ff9f43",
+                    },
+                    fontFamily: {
+                        "display": ["Plus Jakarta Sans", "sans-serif"]
+                    },
+                    backgroundImage: {
+                        'gradient-primary': 'linear-gradient(135deg, #7f13ec 0%, #ff9f43 100%)',
+                        'gradient-glow': 'radial-gradient(circle at center, rgba(127, 19, 236, 0.4) 0%, transparent 70%)',
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        /* Custom Radio Button Styling */
+        .custom-radio:checked + div {
+            background-image: linear-gradient(135deg, #7f13ec 0%, #ff9f43 100%);
+            border-color: transparent;
+        }
+        .custom-radio:checked + div::after {
+            content: '';
+            display: block;
+            width: 10px;
+            height: 10px;
+            background-color: white;
+            border-radius: 50%;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+        /* Gradient Border Trick for Row (Optional if needed, sticking to design plan mostly) */
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display antialiased selection:bg-primary/30">
+<div class="relative flex h-full min-h-screen w-full flex-col max-w-md mx-auto overflow-hidden bg-background-light dark:bg-background-dark">
+<!-- Header -->
+<header class="flex items-center justify-between px-6 pt-8 pb-4 bg-background-light dark:bg-background-dark z-10">
+<button class="flex items-center justify-center w-10 h-10 rounded-full hover:bg-black/5 dark:hover:bg-white/5 transition-colors text-gray-800 dark:text-white">
+<span class="material-symbols-outlined text-[24px]">arrow_back_ios_new</span>
+</button>
+<h1 class="text-xl font-bold text-gray-900 dark:text-white tracking-tight">Language</h1>
+<div class="w-10"></div> <!-- Spacer for centering title -->
+</header>
+<!-- Main Content -->
+<main class="flex-1 px-6 flex flex-col">
+<p class="text-gray-500 dark:text-gray-400 text-base font-normal leading-relaxed pb-8 pt-2">
+                Choose your preferred language for the UmiGo interface. This will update your feed and settings.
+            </p>
+<!-- Language List -->
+<div class="flex flex-col gap-4">
+<!-- Item 1: Español -->
+<label class="group relative flex items-center justify-between p-4 bg-white dark:bg-surface-dark rounded-[24px] cursor-pointer border border-transparent hover:border-primary/20 transition-all active:scale-[0.99]">
+<div class="flex items-center gap-4">
+<div class="relative w-10 h-10 rounded-full overflow-hidden shadow-sm shrink-0">
+<img alt="Mexico Flag" class="w-full h-full object-cover" data-alt="Mexico Flag" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDVRAaRjPHdEYic-aujww0mcKyGMfbW8dUl4LeYmCi_j-T10GQhFmSHA8nPywuO051d6-IZvKg51_cE2ihAAnJAWEwi2G3wFNpcocVHr-ZxZ81pYP_IRTU03gmaZMAjzaaUKBFkBACJNuuDdZx-4NNjpXIWdEGbBLuctCyusYteVlGgmHM7rqdJoGrOzdfsX1xax53YupWhk6FwRocl8zHWE8mzUFvb9Q_ZrtM0dkij-ag9CEnplsvJq8TGakXzD8WKthaPjzdO2wQ"/>
+</div>
+<span class="text-gray-900 dark:text-white text-lg font-semibold">Español</span>
+</div>
+<div class="relative">
+<input class="custom-radio sr-only peer" name="language" type="radio"/>
+<div class="w-6 h-6 rounded-full border-2 border-gray-300 dark:border-gray-600 peer-focus:ring-2 peer-focus:ring-primary/50 relative transition-all duration-300"></div>
+</div>
+</label>
+<!-- Item 2: Português -->
+<label class="group relative flex items-center justify-between p-4 bg-white dark:bg-surface-dark rounded-[24px] cursor-pointer border border-transparent hover:border-primary/20 transition-all active:scale-[0.99]">
+<div class="flex items-center gap-4">
+<div class="relative w-10 h-10 rounded-full overflow-hidden shadow-sm shrink-0">
+<img alt="Brazil Flag" class="w-full h-full object-cover" data-alt="Brazil Flag" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAGEgSpXAWg_OkH-LfjH8IxHULN61EusCZMu219xs3Ff34y4O9Qpv9cWVJJp51F6AHrRBNorDGos5e5tk9QhiFOF--GTot5o3--rohmBp04hrgQ4eqkeM734CZeGiCFYHV_NG0ZWHjmgzWBC_3mp-Q9jz4yRjyEPZlVRCCaWMDUc8deT5buTfrFS-Jaz8akwErRU53ixDPzCvqIYvx3UXrE04qVTWLvhmrYzAYI_WzZGKT6WnupmPe2CVGVG_bAT6fpqtvjEuU3rXU"/>
+</div>
+<span class="text-gray-900 dark:text-white text-lg font-semibold">Português</span>
+</div>
+<div class="relative">
+<input class="custom-radio sr-only peer" name="language" type="radio"/>
+<div class="w-6 h-6 rounded-full border-2 border-gray-300 dark:border-gray-600 peer-focus:ring-2 peer-focus:ring-primary/50 relative transition-all duration-300"></div>
+</div>
+</label>
+<!-- Item 3: English (Selected) -->
+<label class="group relative flex items-center justify-between p-4 bg-white dark:bg-surface-dark rounded-[24px] cursor-pointer border border-primary/30 dark:border-primary/40 shadow-lg shadow-primary/5 transition-all active:scale-[0.99]">
+<div class="flex items-center gap-4">
+<div class="relative w-10 h-10 rounded-full overflow-hidden shadow-sm shrink-0">
+<img alt="USA Flag" class="w-full h-full object-cover" data-alt="USA Flag" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBXquAbFxYUqhge-J1od0vGSaBo4k3N1RDbunJFeWlwZ_DBKfcp9YwAv6WmnHUq3Tp2UkBHvg7-eIn0xZRejxk-gy2_X0niRZF4NA_H-Ggx0XwG7L9Ujs6Cac4BAwuqjSwvMgOvWqgUfxNJbdJIKnzQscJlY6ZVLPb6sOn5o8Av0LletGBncXoiMMI_UvUHAYG6HVYARtJcG8Q6kyVjbiMPsdGzj78c4cBY8BYrXgj9SLQlQgn4D4gVpQwnRUip6-4bZcxl3ue4Uh4"/>
+</div>
+<div class="flex flex-col items-start justify-center">
+<span class="text-gray-900 dark:text-white text-lg font-semibold leading-tight">English</span>
+<span class="inline-flex items-center mt-1 px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-gradient-to-r from-primary/10 to-accent-orange/10 text-primary dark:text-[#ad92c9]">
+                                Recommended
+                            </span>
+</div>
+</div>
+<div class="relative">
+<input checked="" class="custom-radio sr-only peer" name="language" type="radio"/>
+<div class="w-6 h-6 rounded-full border-2 border-gray-300 dark:border-gray-600 peer-focus:ring-2 peer-focus:ring-primary/50 relative transition-all duration-300 shadow-[0_0_15px_rgba(127,19,236,0.3)]"></div>
+</div>
+</label>
+</div>
+<!-- Spacer -->
+<div class="flex-1"></div>
+<!-- Footer Action -->
+<div class="pb-8 pt-6">
+<button class="w-full relative group overflow-hidden rounded-full p-[2px] active:scale-[0.98] transition-transform duration-200">
+<div class="absolute inset-0 bg-gradient-primary"></div>
+<div class="relative flex items-center justify-center gap-2 h-14 w-full bg-transparent rounded-full">
+<span class="text-white text-lg font-bold tracking-wide">Save Preferences</span>
+<span class="material-symbols-outlined text-white text-[20px]">check</span>
+</div>
+</button>
+</div>
+</main>
+</div>
+</body></html>
