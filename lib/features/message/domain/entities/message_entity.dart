@@ -15,6 +15,7 @@ class MessageEntity extends Equatable {
   final MessageStatus status;
   final int? voiceDurationSec;
   final String? giftEmoji;
+  final List<String> reactions;
 
   const MessageEntity({
     required this.id,
@@ -28,11 +29,42 @@ class MessageEntity extends Equatable {
     this.status = MessageStatus.sent,
     this.voiceDurationSec,
     this.giftEmoji,
+    this.reactions = const [],
   });
+
+  MessageEntity copyWith({
+    String? id,
+    String? conversationId,
+    String? senderId,
+    String? senderName,
+    String? senderAvatarUrl,
+    String? content,
+    MessageType? type,
+    DateTime? timestamp,
+    MessageStatus? status,
+    int? voiceDurationSec,
+    String? giftEmoji,
+    List<String>? reactions,
+  }) {
+    return MessageEntity(
+      id: id ?? this.id,
+      conversationId: conversationId ?? this.conversationId,
+      senderId: senderId ?? this.senderId,
+      senderName: senderName ?? this.senderName,
+      senderAvatarUrl: senderAvatarUrl ?? this.senderAvatarUrl,
+      content: content ?? this.content,
+      type: type ?? this.type,
+      timestamp: timestamp ?? this.timestamp,
+      status: status ?? this.status,
+      voiceDurationSec: voiceDurationSec ?? this.voiceDurationSec,
+      giftEmoji: giftEmoji ?? this.giftEmoji,
+      reactions: reactions ?? this.reactions,
+    );
+  }
 
   @override
   List<Object?> get props => [
         id, conversationId, senderId, senderName, senderAvatarUrl,
-        content, type, timestamp, status, voiceDurationSec, giftEmoji,
+        content, type, timestamp, status, voiceDurationSec, giftEmoji, reactions,
       ];
 }

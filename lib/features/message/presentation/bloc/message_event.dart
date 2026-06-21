@@ -14,10 +14,21 @@ class MessageEvent with _$MessageEvent {
     required String conversationId,
     required String content,
     required MessageType type,
+    int? voiceDurationSec,
+    String? giftEmoji,
   }) = _SendMessage;
 
   const factory MessageEvent.selectConversation(String conversationId) =
       _SelectConversation;
 
   const factory MessageEvent.tabChanged(int index) = _TabChanged;
+
+  const factory MessageEvent.addReaction({
+    required String messageId,
+    required String emoji,
+  }) = _AddReaction;
+
+  const factory MessageEvent.startVoiceCall(String conversationId) = _StartVoiceCall;
+
+  const factory MessageEvent.endVoiceCall() = _EndVoiceCall;
 }

@@ -33,6 +33,9 @@ class MessageBloc extends Bloc<MessageEvent, MessageState> {
       sendMessage: (e) async => _onSendMessage(e, emit),
       selectConversation: (e) async => _onSelectConversation(e.conversationId, emit),
       tabChanged: (e) async => _onTabChanged(e.index, emit),
+      addReaction: (e) async => _onAddReaction(e, emit),
+      startVoiceCall: (e) async => _onStartVoiceCall(e.conversationId, emit),
+      endVoiceCall: (_) async => _onEndVoiceCall(emit),
     );
   }
 
@@ -93,6 +96,8 @@ class MessageBloc extends Bloc<MessageEvent, MessageState> {
       type: event.type,
       timestamp: DateTime.now(),
       status: MessageStatus.sending,
+      voiceDurationSec: event.voiceDurationSec,
+      giftEmoji: event.giftEmoji,
     );
 
     emit(state.copyWith(
@@ -111,16 +116,7 @@ class MessageBloc extends Bloc<MessageEvent, MessageState> {
       (failure) {
         final updatedMessages = state.messages.map((msg) {
           if (msg.id == optimisticMessage.id) {
-            return MessageEntity(
-              id: msg.id,
-              conversationId: msg.conversationId,
-              senderId: msg.senderId,
-              senderName: msg.senderName,
-              content: msg.content,
-              type: msg.type,
-              timestamp: msg.timestamp,
-              status: MessageStatus.failed,
-            );
+            return msg.copyWith(status: MessageStatus.failed);
           }
           return msg;
         }).toList();
@@ -151,5 +147,24 @@ class MessageBloc extends Bloc<MessageEvent, MessageState> {
   void _onTabChanged(int index, Emitter<MessageState> emit) {
     final tab = MessageTab.values[index];
     emit(state.copyWith(activeTab: tab));
+  }
+
+  void _onAddReaction(dynamic e, Emitter<MessageState> emit) {
+    final updatedMessages = state.messages.map((msg) {
+      if (msg.id == e.messageId) {
+        final newReactions = List<String>.from(msg.reactions)..add(e.emoji as String);
+        return msg.copyWith(reactions: newReactions);
+      }
+      return msg;
+    }).toList();
+    emit(state.copyWith(messages: updatedMessages, selectedMessageId: null));
+  }
+
+  void _onStartVoiceCall(String conversationId, Emitter<MessageState> emit) {
+    emit(state.copyWith(isInVoiceCall: true, currentConversationId: conversationId));
+  }
+
+  void _onEndVoiceCall(Emitter<MessageState> emit) {
+    emit(state.copyWith(isInVoiceCall: false));
   }
 }

@@ -17,5 +17,7 @@ class MessageState with _$MessageState {
     @Default('') String errorMessage,
     @Default(MessageTab.all) MessageTab activeTab,
     @Default(0) int totalUnreadCount,
+    @Default(false) bool isInVoiceCall,
+    String? selectedMessageId,
   }) = _MessageState;
 }
