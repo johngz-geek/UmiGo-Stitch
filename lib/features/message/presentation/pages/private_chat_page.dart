@@ -47,7 +47,68 @@ class _PrivateChatPageState extends State<PrivateChatPage> {
   }
 
   void _showImagePicker(BuildContext context) {
-    // Implemented in Task 5
+    const mockImages = [
+      'https://images.unsplash.com/photo-1516483638261-f4dbaf036963?w=400',
+      'https://images.unsplash.com/photo-1523712999610-f77fbcfc3843?w=400',
+      'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=400',
+    ];
+
+    showModalBottomSheet(
+      context: context,
+      backgroundColor: Colors.transparent,
+      builder: (ctx) => Container(
+        decoration: const BoxDecoration(
+          color: Color(0xFF1A1A24),
+          borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
+        ),
+        padding: const EdgeInsets.all(20),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            const Text(
+              'Enviar imagen',
+              style: TextStyle(
+                color: Colors.white,
+                fontSize: 18,
+                fontWeight: FontWeight.w800,
+              ),
+            ),
+            const SizedBox(height: 16),
+            Row(
+              children: mockImages.map((url) {
+                return Expanded(
+                  child: GestureDetector(
+                    onTap: () {
+                      context.read<MessageBloc>().add(
+                        MessageEvent.sendMessage(
+                          conversationId: widget.conversation.id,
+                          content: url,
+                          type: MessageType.image,
+                        ),
+                      );
+                      Navigator.of(ctx).pop();
+                    },
+                    child: Container(
+                      height: 100,
+                      margin: const EdgeInsets.symmetric(horizontal: 6),
+                      decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(12),
+                        image: DecorationImage(
+                          image: NetworkImage(url),
+                          fit: BoxFit.cover,
+                        ),
+                      ),
+                    ),
+                  ),
+                );
+              }).toList(),
+            ),
+            const SizedBox(height: 24),
+          ],
+        ),
+      ),
+    );
   }
 
   @override
