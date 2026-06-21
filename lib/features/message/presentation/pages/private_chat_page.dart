@@ -8,6 +8,7 @@ import '../bloc/message_event.dart';
 import '../bloc/message_state.dart';
 import '../widgets/chat_bubble.dart';
 import '../widgets/gift_shop_panel.dart';
+import '../widgets/reaction_picker.dart';
 import '../widgets/voice_recorder_button.dart';
 
 class PrivateChatPage extends StatefulWidget {
@@ -160,7 +161,37 @@ class _PrivateChatPageState extends State<PrivateChatPage> {
                   itemCount: state.messages.length,
                   itemBuilder: (context, index) {
                     final msg = state.messages[index];
-                    return ChatBubble(message: msg, isMe: msg.senderId == 'currentUser');
+                    return ChatBubble(
+                      message: msg,
+                      isMe: msg.senderId == 'currentUser',
+                      onLongPress: () {
+                        showDialog(
+                          context: context,
+                          barrierColor: Colors.transparent,
+                          builder: (ctx) => Stack(
+                            children: [
+                              Positioned(
+                                bottom: MediaQuery.of(context).size.height * 0.4,
+                                left: 0,
+                                right: 0,
+                                child: Center(
+                                  child: ReactionPicker(
+                                    onSelected: (emoji) {
+                                      context.read<MessageBloc>().add(
+                                        MessageEvent.addReaction(
+                                          messageId: msg.id,
+                                          emoji: emoji,
+                                        ),
+                                      );
+                                    },
+                                  ),
+                                ),
+                              ),
+                            ],
+                          ),
+                        );
+                      },
+                    );
                   },
                 );
               },

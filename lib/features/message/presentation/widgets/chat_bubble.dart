@@ -20,7 +20,32 @@ class ChatBubble extends StatelessWidget {
   Widget build(BuildContext context) {
     return GestureDetector(
       onLongPress: onLongPress,
-      child: _buildContent(context),
+      child: Column(
+        crossAxisAlignment: isMe ? CrossAxisAlignment.end : CrossAxisAlignment.start,
+        children: [
+          _buildContent(context),
+          if (message.reactions.isNotEmpty)
+            Container(
+              margin: EdgeInsets.only(
+                left: isMe ? 0 : 12,
+                right: isMe ? 12 : 0,
+                top: 2,
+              ),
+              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+              decoration: BoxDecoration(
+                color: const Color(0xFF2A2A35),
+                borderRadius: BorderRadius.circular(12),
+                border: Border.all(color: Colors.white.withValues(alpha: 0.06)),
+              ),
+              child: Wrap(
+                spacing: 4,
+                children: message.reactions.map((emoji) {
+                  return Text(emoji, style: const TextStyle(fontSize: 14));
+                }).toList(),
+              ),
+            ),
+        ],
+      ),
     );
   }
 
