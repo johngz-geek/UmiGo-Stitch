@@ -34,6 +34,7 @@ import 'features/message/presentation/pages/family_voice_lounge_page.dart';
 import 'features/message/presentation/pages/global_chat_page.dart';
 import 'features/message/presentation/pages/official_event_detail_page.dart';
 import 'features/message/presentation/pages/official_messages_page.dart';
+import 'features/message/presentation/pages/private_chat_first_contact_page.dart';
 import 'features/message/presentation/pages/private_chat_page.dart';
 import 'features/shell/presentation/bloc/shell_bloc.dart';
 import 'features/shell/presentation/pages/shell_page.dart';
@@ -163,6 +164,13 @@ class App extends StatelessWidget {
       GoRoute(
         path: '/discover/quick-chat/end',
         builder: (_, __) => const QuickChatEndPage(),
+      ),
+      GoRoute(
+        path: '/message/first-contact',
+        builder: (context, state) {
+          final conv = state.extra as ConversationEntity;
+          return PrivateChatFirstContactPage(conversation: conv);
+        },
       ),
       GoRoute(
         path: '/message/chat',
