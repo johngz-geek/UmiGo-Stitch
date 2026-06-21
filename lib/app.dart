@@ -12,8 +12,16 @@ import 'features/discover/presentation/bloc/discover_bloc.dart';
 import 'features/discover/presentation/pages/discover_main_page.dart';
 import 'features/discover/presentation/pages/discover_map_full_page.dart';
 import 'features/discover/presentation/pages/game_match_gaming_room_page.dart';
+import 'features/discover/presentation/pages/hashtag_popup_page.dart';
+import 'features/discover/presentation/pages/hashtag_search_results_page.dart';
+import 'features/discover/presentation/pages/live_now_party_room_page.dart';
+import 'features/discover/presentation/pages/live_now_popup_page.dart';
+import 'features/discover/presentation/pages/location_chat_page.dart';
 import 'features/discover/presentation/pages/quick_chat_conversation_page.dart';
+import 'features/discover/presentation/pages/quick_chat_end_page.dart';
 import 'features/discover/presentation/pages/quick_chat_list_page.dart';
+import 'features/discover/presentation/pages/quick_chat_match_success_page.dart';
+import 'features/discover/presentation/pages/trending_popup_page.dart';
 import 'features/discover/presentation/pages/voice_call_icebreaker_page.dart';
 import 'features/discover/presentation/pages/voice_call_summary_page.dart';
 import 'features/discover/presentation/pages/voice_match_radar_page.dart';
@@ -107,6 +115,39 @@ class App extends StatelessWidget {
       GoRoute(
         path: '/discover/game-room',
         builder: (_, __) => const GameMatchGamingRoomPage(),
+      ),
+      // M3b: Discover popups and additional screens
+      GoRoute(
+        path: '/discover/hashtag-popup',
+        builder: (_, __) => const HashtagPopupPage(),
+      ),
+      GoRoute(
+        path: '/discover/hashtag-search',
+        builder: (_, __) => const HashtagSearchResultsPage(),
+      ),
+      GoRoute(
+        path: '/discover/live-now-popup',
+        builder: (_, __) => const LiveNowPopupPage(),
+      ),
+      GoRoute(
+        path: '/discover/party-room',
+        builder: (_, __) => const LiveNowPartyRoomPage(),
+      ),
+      GoRoute(
+        path: '/discover/location-chat',
+        builder: (_, __) => const LocationChatPage(),
+      ),
+      GoRoute(
+        path: '/discover/trending-popup',
+        builder: (_, __) => const TrendingPopupPage(),
+      ),
+      GoRoute(
+        path: '/discover/quick-chat/match-success',
+        builder: (_, __) => const QuickChatMatchSuccessPage(),
+      ),
+      GoRoute(
+        path: '/discover/quick-chat/end',
+        builder: (_, __) => const QuickChatEndPage(),
       ),
     ],
   );
