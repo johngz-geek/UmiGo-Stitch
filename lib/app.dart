@@ -7,6 +7,17 @@ import 'features/auth/presentation/bloc/auth_bloc.dart';
 import 'features/auth/presentation/pages/otp_page.dart';
 import 'features/auth/presentation/pages/sign_in_page.dart';
 import 'features/auth/presentation/pages/sign_up_page.dart';
+import 'features/discover/domain/entities/room_entity.dart';
+import 'features/discover/presentation/bloc/discover_bloc.dart';
+import 'features/discover/presentation/pages/discover_main_page.dart';
+import 'features/discover/presentation/pages/discover_map_full_page.dart';
+import 'features/discover/presentation/pages/game_match_gaming_room_page.dart';
+import 'features/discover/presentation/pages/quick_chat_conversation_page.dart';
+import 'features/discover/presentation/pages/quick_chat_list_page.dart';
+import 'features/discover/presentation/pages/voice_call_icebreaker_page.dart';
+import 'features/discover/presentation/pages/voice_call_summary_page.dart';
+import 'features/discover/presentation/pages/voice_match_radar_page.dart';
+import 'features/discover/presentation/pages/voice_match_success_page.dart';
 import 'features/shell/presentation/bloc/shell_bloc.dart';
 import 'features/shell/presentation/pages/shell_page.dart';
 import 'features/shell/presentation/widgets/tab_placeholder.dart';
@@ -45,12 +56,57 @@ class App extends StatelessWidget {
           );
         },
         routes: [
-          GoRoute(path: '/discover', builder: (_, __) => const TabPlaceholder(title: 'Discover', icon: Icons.explore)),
+          GoRoute(
+            path: '/discover',
+            builder: (_, __) => BlocProvider(
+              create: (_) => getIt<DiscoverBloc>(),
+              child: const DiscoverMainPage(),
+            ),
+          ),
           GoRoute(path: '/moment', builder: (_, __) => const TabPlaceholder(title: 'Moment', icon: Icons.bolt)),
           GoRoute(path: '/live', builder: (_, __) => const TabPlaceholder(title: 'Live', icon: Icons.mic)),
           GoRoute(path: '/message', builder: (_, __) => const TabPlaceholder(title: 'Message', icon: Icons.chat_bubble)),
           GoRoute(path: '/profile', builder: (_, __) => const TabPlaceholder(title: 'Profile', icon: Icons.person)),
         ],
+      ),
+      // Discover sub-routes (outside shell for full-screen experience)
+      GoRoute(
+        path: '/discover/map',
+        builder: (_, __) => const DiscoverMapFullPage(),
+      ),
+      GoRoute(
+        path: '/discover/voice-match',
+        builder: (_, __) => const VoiceMatchRadarPage(),
+      ),
+      GoRoute(
+        path: '/discover/voice-match/success',
+        builder: (_, __) => const VoiceMatchSuccessPage(),
+      ),
+      GoRoute(
+        path: '/discover/voice-call',
+        builder: (_, __) => const VoiceCallIcebreakerPage(),
+      ),
+      GoRoute(
+        path: '/discover/voice-call/summary',
+        builder: (_, __) => const VoiceCallSummaryPage(),
+      ),
+      GoRoute(
+        path: '/discover/quick-chat',
+        builder: (_, __) => BlocProvider(
+          create: (_) => getIt<DiscoverBloc>(),
+          child: const QuickChatListPage(),
+        ),
+      ),
+      GoRoute(
+        path: '/discover/quick-chat/conversation',
+        builder: (context, state) {
+          final chat = state.extra as QuickChatEntity?;
+          return QuickChatConversationPage(chat: chat);
+        },
+      ),
+      GoRoute(
+        path: '/discover/game-room',
+        builder: (_, __) => const GameMatchGamingRoomPage(),
       ),
     ],
   );
