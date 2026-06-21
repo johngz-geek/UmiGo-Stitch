@@ -26,6 +26,7 @@ dependencies:
   shimmer: ^3.0.0
   equatable: ^2.0.5
   dartz: ^0.10.1
+  mapbox_maps_flutter: ^2.25.0
 
 flutter:
   uses-material-design: true
