@@ -29,6 +29,8 @@ import 'features/discover/presentation/pages/voice_match_success_page.dart';
 import 'features/message/domain/entities/conversation_entity.dart';
 import 'features/message/presentation/bloc/message_bloc.dart';
 import 'features/message/presentation/pages/message_main_page.dart';
+import 'features/message/presentation/pages/family_chat_page.dart';
+import 'features/message/presentation/pages/family_voice_lounge_page.dart';
 import 'features/message/presentation/pages/global_chat_page.dart';
 import 'features/message/presentation/pages/private_chat_page.dart';
 import 'features/shell/presentation/bloc/shell_bloc.dart';
@@ -170,6 +172,14 @@ class App extends StatelessWidget {
       GoRoute(
         path: '/message/global-chat',
         builder: (_, __) => const GlobalChatPage(),
+      ),
+      GoRoute(
+        path: '/message/family-chat',
+        builder: (_, __) => const FamilyChatPage(),
+      ),
+      GoRoute(
+        path: '/message/family-voice',
+        builder: (_, __) => const FamilyVoiceLoungePage(),
       ),
     ],
   );

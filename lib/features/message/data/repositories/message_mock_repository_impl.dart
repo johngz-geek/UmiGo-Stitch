@@ -105,6 +105,44 @@ class MessageMockRepositoryImpl implements MessageRepository {
         timestamp: DateTime.now().subtract(const Duration(minutes: 4)),
       ),
     ],
+    'family': [
+      MessageEntity(
+        id: 'fm1',
+        conversationId: 'family',
+        senderId: 'mama',
+        senderName: 'Mama',
+        content: 'Cena hoy?',
+        type: MessageType.text,
+        timestamp: DateTime.now().subtract(const Duration(minutes: 30)),
+      ),
+      MessageEntity(
+        id: 'fm2',
+        conversationId: 'family',
+        senderId: 'papa',
+        senderName: 'Papa',
+        content: 'Si, a las 8',
+        type: MessageType.text,
+        timestamp: DateTime.now().subtract(const Duration(minutes: 25)),
+      ),
+      MessageEntity(
+        id: 'fm3',
+        conversationId: 'family',
+        senderId: 'luis',
+        senderName: 'Luis',
+        content: 'Yo llego tarde, sin mi',
+        type: MessageType.text,
+        timestamp: DateTime.now().subtract(const Duration(minutes: 20)),
+      ),
+      MessageEntity(
+        id: 'fm4',
+        conversationId: 'family',
+        senderId: 'ana',
+        senderName: 'Ana',
+        content: 'Traigan postre!',
+        type: MessageType.text,
+        timestamp: DateTime.now().subtract(const Duration(minutes: 15)),
+      ),
+    ],
   };
 
   @override
