@@ -1,0 +1,103 @@
+import 'package:dartz/dartz.dart';
+import '../../../../core/errors/failures.dart';
+import '../../domain/entities/conversation_entity.dart';
+import '../../domain/entities/message_entity.dart';
+import '../../domain/repositories/message_repository.dart';
+
+class MessageMockRepositoryImpl implements MessageRepository {
+  final List<ConversationEntity> _conversations = [
+    const ConversationEntity(
+      id: 'conv_1',
+      name: 'Mateo Garcia',
+      lastMessage: 'Nos vemos en la plaza?',
+      lastMessageTime: null,
+      unreadCount: 2,
+      isOnline: true,
+      type: ConversationType.private,
+    ),
+    const ConversationEntity(
+      id: 'conv_2',
+      name: 'Sofia Lopez',
+      lastMessage: 'What\'s up!',
+      lastMessageTime: null,
+      unreadCount: 0,
+      isOnline: false,
+      type: ConversationType.private,
+    ),
+    const ConversationEntity(
+      id: 'conv_3',
+      name: 'UmiGo Official',
+      lastMessage: 'Nuevo evento este finde',
+      lastMessageTime: null,
+      unreadCount: 1,
+      isOnline: false,
+      type: ConversationType.official,
+    ),
+    const ConversationEntity(
+      id: 'conv_family',
+      name: 'Los Lobos',
+      lastMessage: 'Mom: Cena hoy?',
+      lastMessageTime: null,
+      unreadCount: 0,
+      isOnline: true,
+      type: ConversationType.family,
+    ),
+  ];
+
+  final Map<String, List<MessageEntity>> _messages = {
+    'conv_1': [
+      MessageEntity(
+        id: 'm1',
+        conversationId: 'conv_1',
+        senderId: 'user_1',
+        senderName: 'Mateo Garcia',
+        content: 'Hey! Que tal?',
+        type: MessageType.text,
+        timestamp: DateTime.now().subtract(const Duration(minutes: 5)),
+      ),
+      MessageEntity(
+        id: 'm2',
+        conversationId: 'conv_1',
+        senderId: 'me',
+        senderName: 'Yo',
+        content: 'Todo bien, tu?',
+        type: MessageType.text,
+        timestamp: DateTime.now().subtract(const Duration(minutes: 4)),
+      ),
+    ],
+  };
+
+  @override
+  Future<Either<Failure, List<ConversationEntity>>> getConversations() async {
+    await Future.delayed(const Duration(milliseconds: 300));
+    return Right(_conversations);
+  }
+
+  @override
+  Future<Either<Failure, List<MessageEntity>>> getMessages(String conversationId) async {
+    await Future.delayed(const Duration(milliseconds: 200));
+    return Right(_messages[conversationId] ?? []);
+  }
+
+  @override
+  Future<Either<Failure, MessageEntity>> sendMessage({
+    required String conversationId,
+    required String senderId,
+    required String content,
+    required MessageType type,
+  }) async {
+    await Future.delayed(const Duration(milliseconds: 100));
+    final message = MessageEntity(
+      id: 'm_${DateTime.now().millisecondsSinceEpoch}',
+      conversationId: conversationId,
+      senderId: senderId,
+      senderName: 'Yo',
+      content: content,
+      type: type,
+      timestamp: DateTime.now(),
+      status: MessageStatus.sent,
+    );
+    _messages.putIfAbsent(conversationId, () => []).add(message);
+    return Right(message);
+  }
+}
