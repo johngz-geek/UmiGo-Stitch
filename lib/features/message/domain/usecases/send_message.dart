@@ -1,4 +1,5 @@
 import 'package:dartz/dartz.dart';
+import 'package:injectable/injectable.dart';
 import '../../../../core/errors/failures.dart';
 import '../../../../core/usecases/usecase.dart';
 import '../entities/message_entity.dart';
@@ -18,6 +19,7 @@ class SendMessageParams {
   });
 }
 
+@injectable
 class SendMessageUseCase implements UseCase<MessageEntity, SendMessageParams> {
   final MessageRepository _repository;
   const SendMessageUseCase(this._repository);

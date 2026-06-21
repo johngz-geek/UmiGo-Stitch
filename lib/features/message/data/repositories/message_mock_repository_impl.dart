@@ -1,9 +1,11 @@
 import 'package:dartz/dartz.dart';
+import 'package:injectable/injectable.dart';
 import '../../../../core/errors/failures.dart';
 import '../../domain/entities/conversation_entity.dart';
 import '../../domain/entities/message_entity.dart';
 import '../../domain/repositories/message_repository.dart';
 
+@Injectable(as: MessageRepository)
 class MessageMockRepositoryImpl implements MessageRepository {
   final List<ConversationEntity> _conversations = [
     const ConversationEntity(

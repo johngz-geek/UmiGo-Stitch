@@ -1,5 +1,6 @@
 // lib/features/message/presentation/bloc/message_bloc.dart
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:injectable/injectable.dart';
 import '../../../../core/usecases/usecase.dart';
 import '../../domain/entities/message_entity.dart';
 import '../../domain/usecases/get_conversations.dart';
@@ -8,6 +9,7 @@ import '../../domain/usecases/send_message.dart';
 import 'message_event.dart';
 import 'message_state.dart';
 
+@injectable
 class MessageBloc extends Bloc<MessageEvent, MessageState> {
   final GetConversationsUseCase _getConversations;
   final GetMessagesUseCase _getMessages;
