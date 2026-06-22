@@ -89,3 +89,60 @@ Task 9: complete (commits 4f614c7..d447e8a, review clean)
 **Total commits:** ~12
 **Build status:** `flutter build apk --debug` SUCCESS
 **Analysis status:** 0 errors, 0 warnings (70 pre-existing info lints)
+
+---
+
+## M4b — Message Enhanced Interactions
+
+**Plan:** docs/superpowers/plans/2026-06-22-message-module-m4b.md
+**Started:** 2026-06-22
+**Base commit:** d447e8a
+
+| Task | Description | Status | Commits | Review |
+|------|-------------|--------|---------|--------|
+| 1 | Extend Domain & Bloc for M4b | completed | d447e8a..f21a091 | clean |
+| 2 | Multi-Type Chat Bubble | completed | f21a091..dc1e4ee | clean (minor: VoiceBubble missing Align wrapper — fixed) |
+| 3 | Gift Shop Panel | completed | 2bf792f..6acd794 | clean |
+| 4 | Voice Recorder Input | completed | 6acd794..19a70c4 | clean |
+| 5 | Image Share & Fullscreen Viewer | completed | 19a70c4..0960157 | clean |
+| 6 | Chat Reaction System | completed | 0960157..307bde6 | clean |
+| 7 | 1-on-1 Voice Call Page | completed | 307bde6..72b174b | clean |
+
+---
+
+## M4b Complete
+
+**Date completed:** 2026-06-22
+**Plan:** docs/superpowers/plans/2026-06-22-message-module-m4b.md
+**Base commit:** d447e8a
+**Final commit:** 72b174b
+**Total commits:** 8
+**Build status:** `flutter build apk --debug` SUCCESS
+**Analysis status:** 0 errors, 0 warnings (70 pre-existing info lints)
+
+---
+
+## M5a — Profile Core
+
+**Plan:** docs/superpowers/plans/2026-06-22-profile-module-m5a.md
+**Started:** 2026-06-22
+**Base commit:** 72b174b
+
+| Task | Description | Status | Commits | Review |
+|------|-------------|--------|---------|--------|
+| 1 | Internationalization Foundation | completed | 72b174b..eac39be | clean |
+| 2 | Profile Domain & Data Layer | pending | | |
+| 3 | Profile Main Page | pending | | |
+| 4 | Edit Profile Page | pending | | |
+| 5 | Settings Hub + Theme Appearance | pending | | |
+| 6 | Account Settings | pending | | |
+| 7 | Privacy + Notification Settings | pending | | |
+| 8 | Language + Blocked Users | pending | | |
+| 9 | About Us + Level Hub | pending | | |
+| 10 | Replace Hardcoded Strings + Build | pending | | |
+
+Task 1: complete (commits 72b174b..eac39be, review clean)
+- Minor finding: `synthetic-package: false` omitted from l10n.yaml because deprecated in Flutter 3.22+; implementer documented justification
+
+Task 2: complete (commits eac39be..a901eae, review clean)
+- Fixed missing import for `ProfileEntity` in `profile_bloc.dart` (implementer oversight, caught in analyze)

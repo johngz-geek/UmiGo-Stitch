@@ -466,6 +466,12 @@ abstract class AppLocalizations {
   /// **'Hall of Fame'**
   String get hallOfFame;
 
+  /// No description provided for @loadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Error'**
+  String get loadError;
+
   /// No description provided for @voiceBio.
   ///
   /// In en, this message translates to:

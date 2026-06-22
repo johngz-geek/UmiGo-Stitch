@@ -76,6 +76,8 @@
   "moments": "Moments",
   "hallOfFame": "Hall of Fame",
 
+  "loadError": "Error",
+
   "voiceBio": "Voice Bio",
   "changeFrame": "Change Frame",
   "available": "Available",

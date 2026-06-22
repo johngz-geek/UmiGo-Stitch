@@ -39,6 +39,8 @@ import 'features/message/presentation/pages/private_chat_first_contact_page.dart
 import 'features/message/presentation/pages/one_on_one_voice_call_page.dart';
 import 'features/message/presentation/pages/private_chat_page.dart';
 import 'features/profile/presentation/bloc/locale_cubit.dart';
+import 'features/profile/presentation/bloc/profile_bloc.dart';
+import 'features/profile/presentation/pages/profile_main_page.dart';
 import 'features/shell/presentation/bloc/shell_bloc.dart';
 import 'features/shell/presentation/pages/shell_page.dart';
 import 'features/shell/presentation/widgets/tab_placeholder.dart';
@@ -94,7 +96,13 @@ class App extends StatelessWidget {
             path: '/message',
             builder: (_, __) => const MessageMainPage(),
           ),
-          GoRoute(path: '/profile', builder: (_, __) => const TabPlaceholder(title: 'Profile', icon: Icons.person)),
+          GoRoute(
+            path: '/profile',
+            builder: (_, __) => BlocProvider(
+              create: (_) => getIt<ProfileBloc>(),
+              child: const ProfileMainPage(),
+            ),
+          ),
         ],
       ),
       // Discover sub-routes (outside shell for full-screen experience)

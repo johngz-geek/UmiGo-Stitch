@@ -196,6 +196,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get hallOfFame => 'Hall of Fame';
 
   @override
+  String get loadError => 'Error';
+
+  @override
   String get voiceBio => 'Voice Bio';
 
   @override
