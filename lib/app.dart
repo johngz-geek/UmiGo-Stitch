@@ -42,6 +42,8 @@ import 'features/profile/presentation/bloc/locale_cubit.dart';
 import 'features/profile/presentation/bloc/profile_bloc.dart';
 import 'features/profile/presentation/pages/edit_profile_page.dart';
 import 'features/profile/presentation/pages/profile_main_page.dart';
+import 'features/profile/presentation/pages/settings_page.dart';
+import 'features/profile/presentation/pages/theme_appearance_page.dart';
 import 'features/shell/presentation/bloc/shell_bloc.dart';
 import 'features/shell/presentation/pages/shell_page.dart';
 import 'features/shell/presentation/widgets/tab_placeholder.dart';
@@ -108,8 +110,13 @@ class App extends StatelessWidget {
       ),
       GoRoute(
         path: '/profile/edit',
-        builder: (_, __) => const EditProfilePage(),
+        builder: (context, state) => BlocProvider<ProfileBloc>(
+          create: (_) => getIt<ProfileBloc>(),
+          child: const EditProfilePage(),
+        ),
       ),
+      GoRoute(path: '/profile/settings', builder: (_, __) => const SettingsPage()),
+      GoRoute(path: '/profile/settings/theme', builder: (_, __) => const ThemeAppearancePage()),
       GoRoute(
         path: '/discover/map',
         builder: (_, __) => const DiscoverMapFullPage(),

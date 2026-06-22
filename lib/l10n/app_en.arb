@@ -88,5 +88,9 @@
 
   "spanish": "Español",
   "english": "English",
-  "portuguese": "Português"
+  "portuguese": "Português",
+
+  "male": "Male",
+  "female": "Female",
+  "dangerZone": "Danger Zone"
 }

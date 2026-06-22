@@ -70,5 +70,9 @@
   "security": "Segurança",
   "spanish": "Español",
   "english": "English",
-  "portuguese": "Português"
+  "portuguese": "Português",
+
+  "male": "Masculino",
+  "female": "Feminino",
+  "dangerZone": "Zona de perigo"
 }

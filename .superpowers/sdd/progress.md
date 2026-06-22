@@ -146,3 +146,6 @@ Task 1: complete (commits 72b174b..eac39be, review clean)
 
 Task 2: complete (commits eac39be..a901eae, review clean)
 - Fixed missing import for `ProfileEntity` in `profile_bloc.dart` (implementer oversight, caught in analyze)
+
+Task 3: complete (commits a901eae..d68fa9a, review clean after fix)
+- Reviewer found missing `profile_stat_card.dart` + hardcoded "Error" text; fixer resolved both

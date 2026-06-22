@@ -224,4 +224,13 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get portuguese => 'Português';
+
+  @override
+  String get male => 'Masculino';
+
+  @override
+  String get female => 'Feminino';
+
+  @override
+  String get dangerZone => 'Zona de perigo';
 }

@@ -525,6 +525,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Português'**
   String get portuguese;
+
+  /// No description provided for @male.
+  ///
+  /// In en, this message translates to:
+  /// **'Male'**
+  String get male;
+
+  /// No description provided for @female.
+  ///
+  /// In en, this message translates to:
+  /// **'Female'**
+  String get female;
+
+  /// No description provided for @dangerZone.
+  ///
+  /// In en, this message translates to:
+  /// **'Danger Zone'**
+  String get dangerZone;
 }
 
 class _AppLocalizationsDelegate
