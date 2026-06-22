@@ -1,0 +1,224 @@
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+import 'app_localizations.dart';
+
+// ignore_for_file: type=lint
+
+/// The translations for Portuguese (`pt`).
+class AppLocalizationsPt extends AppLocalizations {
+  AppLocalizationsPt([String locale = 'pt']) : super(locale);
+
+  @override
+  String get appTitle => 'UmiGo';
+
+  @override
+  String get tabDiscover => 'Descobrir';
+
+  @override
+  String get tabMoment => 'Momentos';
+
+  @override
+  String get tabLive => 'Ao vivo';
+
+  @override
+  String get tabMessage => 'Mensagens';
+
+  @override
+  String get tabProfile => 'Perfil';
+
+  @override
+  String get editProfile => 'Editar perfil';
+
+  @override
+  String get settings => 'Configurações';
+
+  @override
+  String get accountSettings => 'Configurações da conta';
+
+  @override
+  String get privacySettings => 'Privacidade';
+
+  @override
+  String get notificationSettings => 'Notificações';
+
+  @override
+  String get themeAppearance => 'Tema e aparência';
+
+  @override
+  String get language => 'Idioma';
+
+  @override
+  String get blockedUsers => 'Usuários bloqueados';
+
+  @override
+  String get aboutUs => 'Sobre nós';
+
+  @override
+  String get logout => 'Sair';
+
+  @override
+  String get deleteAccount => 'Excluir conta';
+
+  @override
+  String get nickname => 'Apelido';
+
+  @override
+  String get bio => 'Biografia';
+
+  @override
+  String get birthday => 'Aniversário';
+
+  @override
+  String get gender => 'Gênero';
+
+  @override
+  String get save => 'Salvar';
+
+  @override
+  String get cancel => 'Cancelar';
+
+  @override
+  String get phoneNumber => 'Telefone';
+
+  @override
+  String get emailAddress => 'E-mail';
+
+  @override
+  String get password => 'Senha';
+
+  @override
+  String get linkedAccounts => 'Contas vinculadas';
+
+  @override
+  String get accountRegion => 'Região';
+
+  @override
+  String get darkMode => 'Modo escuro';
+
+  @override
+  String get lightMode => 'Modo claro';
+
+  @override
+  String get systemDefault => 'Padrão do sistema';
+
+  @override
+  String get onlineStatus => 'Status online';
+
+  @override
+  String get profileVisibility => 'Visibilidade do perfil';
+
+  @override
+  String get allowVisitors => 'Permitir visitantes';
+
+  @override
+  String get messageNotifications => 'Notificações de mensagens';
+
+  @override
+  String get giftNotifications => 'Notificações de presentes';
+
+  @override
+  String get liveNotifications => 'Notificações de ao vivo';
+
+  @override
+  String get searchBlocked => 'Buscar contas bloqueadas...';
+
+  @override
+  String get unblock => 'Desbloquear';
+
+  @override
+  String blockedDate(String date) {
+    return 'Bloqueado em $date';
+  }
+
+  @override
+  String get version => 'Versão';
+
+  @override
+  String get termsOfService => 'Termos de serviço';
+
+  @override
+  String get privacyPolicy => 'Política de privacidade';
+
+  @override
+  String get contactUs => 'Fale conosco';
+
+  @override
+  String get levelHub => 'Central de níveis';
+
+  @override
+  String get charmLevel => 'Nível de charme';
+
+  @override
+  String get battleLevel => 'Nível de batalha';
+
+  @override
+  String get currentLevel => 'Nível atual';
+
+  @override
+  String get nextLevel => 'Próximo nível';
+
+  @override
+  String levelProgress(int current, int total) {
+    return '$current / $total XP';
+  }
+
+  @override
+  String get followers => 'Seguidores';
+
+  @override
+  String get following => 'Seguindo';
+
+  @override
+  String get likes => 'Curtidas';
+
+  @override
+  String get wallet => 'Carteira';
+
+  @override
+  String get level => 'Nível';
+
+  @override
+  String get tasks => 'Tarefas';
+
+  @override
+  String get store => 'Loja';
+
+  @override
+  String get gifts => 'Presentes';
+
+  @override
+  String get medals => 'Medalhas';
+
+  @override
+  String get moments => 'Momentos';
+
+  @override
+  String get hallOfFame => 'Hall da Fama';
+
+  @override
+  String get voiceBio => 'Bio em voz';
+
+  @override
+  String get changeFrame => 'Moldura';
+
+  @override
+  String get available => 'Disponível';
+
+  @override
+  String get uid => 'UID';
+
+  @override
+  String get copy => 'Copiar';
+
+  @override
+  String get security => 'Segurança';
+
+  @override
+  String get spanish => 'Español';
+
+  @override
+  String get english => 'English';
+
+  @override
+  String get portuguese => 'Português';
+}

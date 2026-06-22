@@ -1,0 +1,90 @@
+{
+  "@@locale": "en",
+  "appTitle": "UmiGo",
+  "@appTitle": {"description": "App name"},
+
+  "tabDiscover": "Discover",
+  "tabMoment": "Moments",
+  "tabLive": "Live",
+  "tabMessage": "Messages",
+  "tabProfile": "Profile",
+
+  "editProfile": "Edit Profile",
+  "settings": "Settings",
+  "accountSettings": "Account Settings",
+  "privacySettings": "Privacy",
+  "notificationSettings": "Notifications",
+  "themeAppearance": "Theme & Appearance",
+  "language": "Language",
+  "blockedUsers": "Blocked Users",
+  "aboutUs": "About Us",
+  "logout": "Log out",
+  "deleteAccount": "Delete Account",
+
+  "nickname": "Nickname",
+  "bio": "Bio",
+  "birthday": "Birthday",
+  "gender": "Gender",
+  "save": "Save",
+  "cancel": "Cancel",
+
+  "phoneNumber": "Phone Number",
+  "emailAddress": "Email Address",
+  "password": "Password",
+  "linkedAccounts": "Linked Accounts",
+  "accountRegion": "Region",
+
+  "darkMode": "Dark Mode",
+  "lightMode": "Light Mode",
+  "systemDefault": "System Default",
+
+  "onlineStatus": "Online Status",
+  "profileVisibility": "Profile Visibility",
+  "allowVisitors": "Allow Visitors",
+
+  "messageNotifications": "Message Notifications",
+  "giftNotifications": "Gift Notifications",
+  "liveNotifications": "Live Notifications",
+
+  "searchBlocked": "Search blocked accounts...",
+  "unblock": "Unblock",
+  "blockedDate": "Blocked on {date}",
+  "@blockedDate": {"placeholders": {"date": {"type": "String"}}},
+
+  "version": "Version",
+  "termsOfService": "Terms of Service",
+  "privacyPolicy": "Privacy Policy",
+  "contactUs": "Contact Us",
+
+  "levelHub": "Level Hub",
+  "charmLevel": "Charm Level",
+  "battleLevel": "Battle Level",
+  "currentLevel": "Current Level",
+  "nextLevel": "Next Level",
+  "levelProgress": "{current} / {total} XP",
+  "@levelProgress": {"placeholders": {"current": {"type": "int"}, "total": {"type": "int"}}},
+
+  "followers": "Followers",
+  "following": "Following",
+  "likes": "Likes",
+  "wallet": "Wallet",
+  "level": "Level",
+  "tasks": "Tasks",
+  "store": "Store",
+  "gifts": "Gifts",
+  "medals": "Medals",
+  "moments": "Moments",
+  "hallOfFame": "Hall of Fame",
+
+  "voiceBio": "Voice Bio",
+  "changeFrame": "Change Frame",
+  "available": "Available",
+
+  "uid": "UID",
+  "copy": "Copy",
+  "security": "Security",
+
+  "spanish": "Español",
+  "english": "English",
+  "portuguese": "Português"
+}

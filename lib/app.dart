@@ -1,6 +1,7 @@
 // lib/app.dart
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:go_router/go_router.dart';
 import 'config/app_theme.dart';
 import 'features/auth/presentation/bloc/auth_bloc.dart';
@@ -37,10 +38,12 @@ import 'features/message/presentation/pages/official_messages_page.dart';
 import 'features/message/presentation/pages/private_chat_first_contact_page.dart';
 import 'features/message/presentation/pages/one_on_one_voice_call_page.dart';
 import 'features/message/presentation/pages/private_chat_page.dart';
+import 'features/profile/presentation/bloc/locale_cubit.dart';
 import 'features/shell/presentation/bloc/shell_bloc.dart';
 import 'features/shell/presentation/pages/shell_page.dart';
 import 'features/shell/presentation/widgets/tab_placeholder.dart';
 import 'injection.dart';
+import 'l10n/generated/app_localizations.dart';
 
 class App extends StatelessWidget {
   App({super.key});
@@ -216,11 +219,27 @@ class App extends StatelessWidget {
       providers: [
         BlocProvider(create: (_) => getIt<AuthBloc>()),
       ],
-      child: MaterialApp.router(
-        title: 'UmiGo',
-        debugShowCheckedModeBanner: false,
-        theme: AppTheme.darkTheme,
-        routerConfig: _router,
+      child: BlocBuilder<LocaleCubit, Locale>(
+        builder: (context, locale) {
+          return MaterialApp.router(
+            title: 'UmiGo',
+            debugShowCheckedModeBanner: false,
+            theme: AppTheme.darkTheme,
+            locale: locale,
+            supportedLocales: const [
+              Locale('en'),
+              Locale('es'),
+              Locale('pt'),
+            ],
+            localizationsDelegates: const [
+              AppLocalizations.delegate,
+              GlobalMaterialLocalizations.delegate,
+              GlobalWidgetsLocalizations.delegate,
+              GlobalCupertinoLocalizations.delegate,
+            ],
+            routerConfig: _router,
+          );
+        },
       ),
     );
   }
