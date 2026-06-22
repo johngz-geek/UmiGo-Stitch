@@ -47,6 +47,8 @@ import 'features/profile/presentation/pages/account_settings_page.dart';
 import 'features/profile/presentation/pages/theme_appearance_page.dart';
 import 'features/profile/presentation/pages/privacy_settings_page.dart';
 import 'features/profile/presentation/pages/notification_settings_page.dart';
+import 'features/profile/presentation/pages/language_settings_page.dart';
+import 'features/profile/presentation/pages/blocked_users_page.dart';
 import 'features/shell/presentation/bloc/shell_bloc.dart';
 import 'features/shell/presentation/pages/shell_page.dart';
 import 'features/shell/presentation/widgets/tab_placeholder.dart';
@@ -123,6 +125,8 @@ class App extends StatelessWidget {
       GoRoute(path: '/profile/settings/account', builder: (_, __) => const AccountSettingsPage()),
       GoRoute(path: '/profile/settings/privacy', builder: (_, __) => const PrivacySettingsPage()),
       GoRoute(path: '/profile/settings/notifications', builder: (_, __) => const NotificationSettingsPage()),
+      GoRoute(path: '/profile/settings/language', builder: (_, __) => const LanguageSettingsPage()),
+      GoRoute(path: '/profile/settings/blocked', builder: (_, __) => const BlockedUsersPage()),
       GoRoute(
         path: '/discover/map',
         builder: (_, __) => const DiscoverMapFullPage(),
