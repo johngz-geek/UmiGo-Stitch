@@ -121,5 +121,20 @@
   "all": "All",
   "friends": "Friends",
   "official": "Official",
-  "sendImage": "Send image"
+  "sendImage": "Send image",
+
+  "withdraw": "Withdraw",
+  "coins": "Coins",
+  "diamonds": "Diamonds",
+  "withdrawalMethod": "Withdrawal Method",
+  "amount": "Amount",
+  "confirm": "Confirm",
+  "withdrawalSuccess": "Withdrawal request submitted",
+
+  "dailyTasks": "Daily Tasks",
+  "weeklyTasks": "Weekly Tasks",
+  "claim": "Claim",
+  "claimed": "Claimed",
+  "taskReward": "+{coins} coins",
+  "@taskReward": {"placeholders": {"coins": {"type": "int"}}}
 }

@@ -687,6 +687,78 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Send image'**
   String get sendImage;
+
+  /// No description provided for @withdraw.
+  ///
+  /// In en, this message translates to:
+  /// **'Withdraw'**
+  String get withdraw;
+
+  /// No description provided for @coins.
+  ///
+  /// In en, this message translates to:
+  /// **'Coins'**
+  String get coins;
+
+  /// No description provided for @diamonds.
+  ///
+  /// In en, this message translates to:
+  /// **'Diamonds'**
+  String get diamonds;
+
+  /// No description provided for @withdrawalMethod.
+  ///
+  /// In en, this message translates to:
+  /// **'Withdrawal Method'**
+  String get withdrawalMethod;
+
+  /// No description provided for @amount.
+  ///
+  /// In en, this message translates to:
+  /// **'Amount'**
+  String get amount;
+
+  /// No description provided for @confirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm'**
+  String get confirm;
+
+  /// No description provided for @withdrawalSuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Withdrawal request submitted'**
+  String get withdrawalSuccess;
+
+  /// No description provided for @dailyTasks.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily Tasks'**
+  String get dailyTasks;
+
+  /// No description provided for @weeklyTasks.
+  ///
+  /// In en, this message translates to:
+  /// **'Weekly Tasks'**
+  String get weeklyTasks;
+
+  /// No description provided for @claim.
+  ///
+  /// In en, this message translates to:
+  /// **'Claim'**
+  String get claim;
+
+  /// No description provided for @claimed.
+  ///
+  /// In en, this message translates to:
+  /// **'Claimed'**
+  String get claimed;
+
+  /// No description provided for @taskReward.
+  ///
+  /// In en, this message translates to:
+  /// **'+{coins} coins'**
+  String taskReward(int coins);
 }
 
 class _AppLocalizationsDelegate

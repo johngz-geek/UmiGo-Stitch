@@ -40,6 +40,8 @@ import 'features/message/presentation/pages/one_on_one_voice_call_page.dart';
 import 'features/message/presentation/pages/private_chat_page.dart';
 import 'features/profile/presentation/bloc/locale_cubit.dart';
 import 'features/profile/presentation/bloc/profile_bloc.dart';
+import 'features/profile/presentation/bloc/tasks_bloc.dart';
+import 'features/profile/presentation/bloc/wallet_bloc.dart';
 import 'features/profile/presentation/pages/edit_profile_page.dart';
 import 'features/profile/presentation/pages/profile_main_page.dart';
 import 'features/profile/presentation/pages/settings_page.dart';
@@ -51,6 +53,9 @@ import 'features/profile/presentation/pages/language_settings_page.dart';
 import 'features/profile/presentation/pages/blocked_users_page.dart';
 import 'features/profile/presentation/pages/about_us_page.dart';
 import 'features/profile/presentation/pages/level_hub_page.dart';
+import 'features/profile/presentation/pages/wallet_page.dart';
+import 'features/profile/presentation/pages/withdrawal_page.dart';
+import 'features/profile/presentation/pages/tasks_page.dart';
 import 'features/shell/presentation/bloc/shell_bloc.dart';
 import 'features/shell/presentation/pages/shell_page.dart';
 import 'features/shell/presentation/widgets/tab_placeholder.dart';
@@ -131,6 +136,21 @@ class App extends StatelessWidget {
       GoRoute(path: '/profile/settings/blocked', builder: (_, __) => const BlockedUsersPage()),
       GoRoute(path: '/profile/settings/about', builder: (_, __) => const AboutUsPage()),
       GoRoute(path: '/profile/level', builder: (_, __) => const LevelHubPage()),
+      GoRoute(
+        path: '/profile/wallet',
+        builder: (_, __) => BlocProvider(
+          create: (_) => getIt<WalletBloc>(),
+          child: const WalletPage(),
+        ),
+      ),
+      GoRoute(path: '/profile/wallet/withdrawal', builder: (_, __) => const WithdrawalPage()),
+      GoRoute(
+        path: '/profile/tasks',
+        builder: (_, __) => BlocProvider(
+          create: (_) => getIt<TasksBloc>(),
+          child: const TasksPage(),
+        ),
+      ),
       GoRoute(
         path: '/discover/map',
         builder: (_, __) => const DiscoverMapFullPage(),

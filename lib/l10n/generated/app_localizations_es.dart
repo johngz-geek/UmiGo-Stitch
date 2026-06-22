@@ -314,4 +314,42 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get sendImage => 'Enviar imagen';
+
+  @override
+  String get withdraw => 'Retirar';
+
+  @override
+  String get coins => 'Monedas';
+
+  @override
+  String get diamonds => 'Diamantes';
+
+  @override
+  String get withdrawalMethod => 'Método de retiro';
+
+  @override
+  String get amount => 'Cantidad';
+
+  @override
+  String get confirm => 'Confirmar';
+
+  @override
+  String get withdrawalSuccess => 'Solicitud de retiro enviada';
+
+  @override
+  String get dailyTasks => 'Tareas diarias';
+
+  @override
+  String get weeklyTasks => 'Tareas semanales';
+
+  @override
+  String get claim => 'Reclamar';
+
+  @override
+  String get claimed => 'Reclamado';
+
+  @override
+  String taskReward(int coins) {
+    return '+$coins monedas';
+  }
 }

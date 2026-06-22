@@ -103,5 +103,20 @@
   "all": "Todos",
   "friends": "Amigos",
   "official": "Oficial",
-  "sendImage": "Enviar imagen"
+  "sendImage": "Enviar imagen",
+
+  "withdraw": "Retirar",
+  "coins": "Monedas",
+  "diamonds": "Diamantes",
+  "withdrawalMethod": "Método de retiro",
+  "amount": "Cantidad",
+  "confirm": "Confirmar",
+  "withdrawalSuccess": "Solicitud de retiro enviada",
+
+  "dailyTasks": "Tareas diarias",
+  "weeklyTasks": "Tareas semanales",
+  "claim": "Reclamar",
+  "claimed": "Reclamado",
+  "taskReward": "+{coins} monedas",
+  "@taskReward": {"placeholders": {"coins": {"type": "int"}}}
 }
