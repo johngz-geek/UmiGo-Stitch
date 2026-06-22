@@ -371,6 +371,30 @@ class AppLocalizationsEs extends AppLocalizations {
   String get noGiftsYet => 'Aún no hay regalos';
 
   @override
+  String get noRankingsYet => 'Aún no hay clasificaciones';
+
+  @override
+  String get noMedalsYet => 'Aún no hay medallas';
+
+  @override
+  String get justNow => 'Justo ahora';
+
+  @override
+  String minutesAgo(int minutes) {
+    return 'hace ${minutes}m';
+  }
+
+  @override
+  String hoursAgo(int hours) {
+    return 'hace ${hours}h';
+  }
+
+  @override
+  String daysAgo(int days) {
+    return 'hace ${days}d';
+  }
+
+  @override
   String get allMedals => 'Todas';
 
   @override

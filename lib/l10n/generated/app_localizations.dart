@@ -790,6 +790,42 @@ abstract class AppLocalizations {
   /// **'No gifts yet'**
   String get noGiftsYet;
 
+  /// No description provided for @noRankingsYet.
+  ///
+  /// In en, this message translates to:
+  /// **'No rankings yet'**
+  String get noRankingsYet;
+
+  /// No description provided for @noMedalsYet.
+  ///
+  /// In en, this message translates to:
+  /// **'No medals yet'**
+  String get noMedalsYet;
+
+  /// No description provided for @justNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Just now'**
+  String get justNow;
+
+  /// No description provided for @minutesAgo.
+  ///
+  /// In en, this message translates to:
+  /// **'{minutes}m ago'**
+  String minutesAgo(int minutes);
+
+  /// No description provided for @hoursAgo.
+  ///
+  /// In en, this message translates to:
+  /// **'{hours}h ago'**
+  String hoursAgo(int hours);
+
+  /// No description provided for @daysAgo.
+  ///
+  /// In en, this message translates to:
+  /// **'{days}d ago'**
+  String daysAgo(int days);
+
   /// No description provided for @allMedals.
   ///
   /// In en, this message translates to:

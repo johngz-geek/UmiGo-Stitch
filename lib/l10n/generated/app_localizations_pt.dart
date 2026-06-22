@@ -371,6 +371,30 @@ class AppLocalizationsPt extends AppLocalizations {
   String get noGiftsYet => 'Nenhum presente ainda';
 
   @override
+  String get noRankingsYet => 'Nenhuma classificação ainda';
+
+  @override
+  String get noMedalsYet => 'Nenhuma medalha ainda';
+
+  @override
+  String get justNow => 'Agora mesmo';
+
+  @override
+  String minutesAgo(int minutes) {
+    return 'há ${minutes}m';
+  }
+
+  @override
+  String hoursAgo(int hours) {
+    return 'há ${hours}h';
+  }
+
+  @override
+  String daysAgo(int days) {
+    return 'há ${days}d';
+  }
+
+  @override
   String get allMedals => 'Todas';
 
   @override

@@ -126,7 +126,7 @@ class _RankingList extends StatelessWidget {
     if (items.isEmpty) {
       return Center(
         child: Text(
-          AppLocalizations.of(context)!.noGiftsYet,
+          AppLocalizations.of(context)!.noRankingsYet,
           style: TextStyle(color: Colors.white.withValues(alpha: 0.5)),
         ),
       );

@@ -140,7 +140,7 @@ class _MedalGrid extends StatelessWidget {
     if (medals.isEmpty) {
       return Center(
         child: Text(
-          AppLocalizations.of(context)!.noGiftsYet,
+          AppLocalizations.of(context)!.noMedalsYet,
           style: TextStyle(color: Colors.white.withValues(alpha: 0.5)),
         ),
       );
