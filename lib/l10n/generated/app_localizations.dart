@@ -549,6 +549,144 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'2FA'**
   String get twoFactorAuth;
+
+  /// No description provided for @welcome.
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome'**
+  String get welcome;
+
+  /// No description provided for @enterPhoneToStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your phone number to get started'**
+  String get enterPhoneToStart;
+
+  /// No description provided for @continueButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get continueButton;
+
+  /// No description provided for @newHereCreateAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'New here? Create account'**
+  String get newHereCreateAccount;
+
+  /// No description provided for @verification.
+  ///
+  /// In en, this message translates to:
+  /// **'Verification'**
+  String get verification;
+
+  /// No description provided for @enterCodeSentTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the code sent to {phone}'**
+  String enterCodeSentTo(String phone);
+
+  /// No description provided for @demoUse.
+  ///
+  /// In en, this message translates to:
+  /// **'(Demo: use 123456)'**
+  String get demoUse;
+
+  /// No description provided for @verify.
+  ///
+  /// In en, this message translates to:
+  /// **'Verify'**
+  String get verify;
+
+  /// No description provided for @resendIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Resend in {seconds}s'**
+  String resendIn(int seconds);
+
+  /// No description provided for @resendCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Resend code'**
+  String get resendCode;
+
+  /// No description provided for @typeMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Type a message...'**
+  String get typeMessage;
+
+  /// No description provided for @online.
+  ///
+  /// In en, this message translates to:
+  /// **'Online'**
+  String get online;
+
+  /// No description provided for @placeholderNextModule.
+  ///
+  /// In en, this message translates to:
+  /// **'This section will be implemented in the next module'**
+  String get placeholderNextModule;
+
+  /// No description provided for @signUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign Up'**
+  String get signUp;
+
+  /// No description provided for @tagline.
+  ///
+  /// In en, this message translates to:
+  /// **'Connect. Talk. Have fun.'**
+  String get tagline;
+
+  /// No description provided for @globalChat.
+  ///
+  /// In en, this message translates to:
+  /// **'Global Chat'**
+  String get globalChat;
+
+  /// No description provided for @members.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} members'**
+  String members(String count);
+
+  /// No description provided for @family.
+  ///
+  /// In en, this message translates to:
+  /// **'Family'**
+  String get family;
+
+  /// No description provided for @onlineCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} online'**
+  String onlineCount(String count);
+
+  /// No description provided for @all.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get all;
+
+  /// No description provided for @friends.
+  ///
+  /// In en, this message translates to:
+  /// **'Friends'**
+  String get friends;
+
+  /// No description provided for @official.
+  ///
+  /// In en, this message translates to:
+  /// **'Official'**
+  String get official;
+
+  /// No description provided for @sendImage.
+  ///
+  /// In en, this message translates to:
+  /// **'Send image'**
+  String get sendImage;
 }
 
 class _AppLocalizationsDelegate

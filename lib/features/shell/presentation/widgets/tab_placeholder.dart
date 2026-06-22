@@ -2,6 +2,7 @@
 import 'package:flutter/material.dart';
 import '../../../../config/app_colors.dart';
 import '../../../../config/app_text_styles.dart';
+import '../../../../l10n/generated/app_localizations.dart';
 
 class TabPlaceholder extends StatelessWidget {
   final String title;
@@ -11,6 +12,7 @@ class TabPlaceholder extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     return Center(
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
@@ -20,7 +22,7 @@ class TabPlaceholder extends StatelessWidget {
           Text(title, style: AppTextStyles.headline),
           const SizedBox(height: 8),
           Text(
-            'Esta sección se implementará en el próximo módulo',
+            l10n.placeholderNextModule,
             style: AppTextStyles.bodyMedium,
             textAlign: TextAlign.center,
           ),

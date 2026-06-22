@@ -10,6 +10,7 @@ import '../widgets/chat_bubble.dart';
 import '../widgets/gift_shop_panel.dart';
 import '../widgets/reaction_picker.dart';
 import '../widgets/voice_recorder_button.dart';
+import '../../../../l10n/generated/app_localizations.dart';
 
 class PrivateChatPage extends StatefulWidget {
   final ConversationEntity conversation;
@@ -48,6 +49,7 @@ class _PrivateChatPageState extends State<PrivateChatPage> {
   }
 
   void _showImagePicker(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     const mockImages = [
       'https://images.unsplash.com/photo-1516483638261-f4dbaf036963?w=400',
       'https://images.unsplash.com/photo-1523712999610-f77fbcfc3843?w=400',
@@ -67,8 +69,8 @@ class _PrivateChatPageState extends State<PrivateChatPage> {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const Text(
-              'Enviar imagen',
+            Text(
+              l10n.sendImage,
               style: TextStyle(
                 color: Colors.white,
                 fontSize: 18,
@@ -114,6 +116,7 @@ class _PrivateChatPageState extends State<PrivateChatPage> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     return Scaffold(
       backgroundColor: const Color(0xFF0B0B0E),
       appBar: AppBar(
@@ -223,7 +226,7 @@ class _PrivateChatPageState extends State<PrivateChatPage> {
                       controller: _controller,
                       style: const TextStyle(color: Colors.white),
                       decoration: InputDecoration(
-                        hintText: 'Escribe un mensaje...',
+                        hintText: l10n.typeMessage,
                         hintStyle: TextStyle(color: Colors.white.withValues(alpha: 0.3)),
                         filled: true,
                         fillColor: Colors.white.withValues(alpha: 0.05),

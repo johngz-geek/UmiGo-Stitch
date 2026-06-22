@@ -236,4 +236,82 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get twoFactorAuth => '2FA';
+
+  @override
+  String get welcome => 'Welcome';
+
+  @override
+  String get enterPhoneToStart => 'Enter your phone number to get started';
+
+  @override
+  String get continueButton => 'Continue';
+
+  @override
+  String get newHereCreateAccount => 'New here? Create account';
+
+  @override
+  String get verification => 'Verification';
+
+  @override
+  String enterCodeSentTo(String phone) {
+    return 'Enter the code sent to $phone';
+  }
+
+  @override
+  String get demoUse => '(Demo: use 123456)';
+
+  @override
+  String get verify => 'Verify';
+
+  @override
+  String resendIn(int seconds) {
+    return 'Resend in ${seconds}s';
+  }
+
+  @override
+  String get resendCode => 'Resend code';
+
+  @override
+  String get typeMessage => 'Type a message...';
+
+  @override
+  String get online => 'Online';
+
+  @override
+  String get placeholderNextModule =>
+      'This section will be implemented in the next module';
+
+  @override
+  String get signUp => 'Sign Up';
+
+  @override
+  String get tagline => 'Connect. Talk. Have fun.';
+
+  @override
+  String get globalChat => 'Global Chat';
+
+  @override
+  String members(String count) {
+    return '$count members';
+  }
+
+  @override
+  String get family => 'Family';
+
+  @override
+  String onlineCount(String count) {
+    return '$count online';
+  }
+
+  @override
+  String get all => 'All';
+
+  @override
+  String get friends => 'Friends';
+
+  @override
+  String get official => 'Official';
+
+  @override
+  String get sendImage => 'Send image';
 }

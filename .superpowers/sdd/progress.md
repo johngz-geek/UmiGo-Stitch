@@ -156,3 +156,13 @@ Task 4: complete (commits d68fa9a..fec599a, review clean after fix)
 
 Task 5: complete (commits fec599a..55c1f06, review clean after fix)
 - Implementer noted "Danger Zone" hardcoded + theme local state; controller fixed hardcoded string with ARB key
+
+Task 6: complete (commits 55c1f06..d56ab10, review clean after fix)
+- Controller found hardcoded '2FA' in quick scan; fixed with ARB key across all three languages
+
+Task 7: complete (commits d56ab10..2783cd6, review clean)
+- Implementer self-fixed deprecated `activeColor` → `activeTrackColor` on Switch widgets
+
+Task 8: complete (commits 2783cd6..9b658e8, review clean)
+
+Task 9: complete (commits 9b658e8..0d9f7db, review clean)

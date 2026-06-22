@@ -7,6 +7,7 @@ import '../bloc/message_event.dart';
 import '../bloc/message_state.dart';
 import '../widgets/conversation_list_item.dart';
 import '../widgets/global_chat_card.dart';
+import '../../../../l10n/generated/app_localizations.dart';
 
 class MessageMainPage extends StatefulWidget {
   const MessageMainPage({super.key});
@@ -29,6 +30,7 @@ class _MessageMainPageState extends State<MessageMainPage> {
       body: SafeArea(
         child: BlocBuilder<MessageBloc, MessageState>(
           builder: (context, state) {
+            final l10n = AppLocalizations.of(context)!;
             final filtered = state.conversations.where((c) {
               return switch (state.activeTab) {
                 MessageTab.all => true,
@@ -45,7 +47,7 @@ class _MessageMainPageState extends State<MessageMainPage> {
                     child: Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
-                        const Text('Mensajes', style: TextStyle(color: Colors.white, fontSize: 28, fontWeight: FontWeight.w800)),
+                        Text(l10n.tabMessage, style: const TextStyle(color: Colors.white, fontSize: 28, fontWeight: FontWeight.w800)),
                         Row(
                           children: [
                             _CircleButton(icon: Icons.search, onTap: () {}),
@@ -64,8 +66,8 @@ class _MessageMainPageState extends State<MessageMainPage> {
                       children: [
                         Expanded(
                           child: GlobalChatCard(
-                            title: 'Global Chat',
-                            subtitle: '1,204 miembros',
+                            title: l10n.globalChat,
+                            subtitle: l10n.members('1,204'),
                             icon: Icons.public,
                             gradientColors: const [Color(0xFF8B5CF6), Color(0xFFF97316)],
                             onTap: () => context.push('/message/global-chat'),
@@ -74,8 +76,8 @@ class _MessageMainPageState extends State<MessageMainPage> {
                         const SizedBox(width: 10),
                         Expanded(
                           child: GlobalChatCard(
-                            title: 'Family',
-                            subtitle: '5 en linea',
+                            title: l10n.family,
+                            subtitle: l10n.onlineCount('5'),
                             icon: Icons.family_restroom,
                             gradientColors: const [Color(0xFF3B82F6), Color(0xFF06B6D4)],
                             onTap: () => context.push('/message/family-chat'),
@@ -90,7 +92,7 @@ class _MessageMainPageState extends State<MessageMainPage> {
                     padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
                     child: Row(
                       children: List.generate(3, (index) {
-                        final labels = ['Todos', 'Amigos', 'Oficial'];
+                        final labels = [l10n.all, l10n.friends, l10n.official];
                         final isActive = state.activeTab.index == index;
                         return Expanded(
                           child: GestureDetector(

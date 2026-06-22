@@ -2,6 +2,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
+import '../../../../l10n/generated/app_localizations.dart';
 import '../../../../config/app_colors.dart';
 import '../../../../config/app_text_styles.dart';
 import '../../../../shared/widgets/ug_button.dart';
@@ -32,6 +33,7 @@ class _OtpPageState extends State<OtpPage> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     return Scaffold(
       appBar: AppBar(leading: BackButton(onPressed: () => context.pop())),
       body: SafeArea(
@@ -53,15 +55,15 @@ class _OtpPageState extends State<OtpPage> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   const SizedBox(height: 24),
-                  Text('Verificación', style: AppTextStyles.displayMedium),
+                  Text(l10n.verification, style: AppTextStyles.displayMedium),
                   const SizedBox(height: 8),
                   Text(
-                    'Ingresa el código enviado a +52 ${widget.phone}',
+                    l10n.enterCodeSentTo('+52 ${widget.phone}'),
                     style: AppTextStyles.bodyMedium,
                   ),
                   const SizedBox(height: 8),
                   Text(
-                    '(Demo: usa 123456)',
+                    l10n.demoUse,
                     style: AppTextStyles.bodySmall.copyWith(color: AppColors.textMuted),
                   ),
                   const SizedBox(height: 48),
@@ -73,7 +75,7 @@ class _OtpPageState extends State<OtpPage> {
                   SizedBox(
                     width: double.infinity,
                     child: UgButton(
-                      text: 'Verificar',
+                      text: l10n.verify,
                       variant: UgButtonVariant.gradient,
                       isLoading: state.isLoading,
                       onPressed: _otp.length == 6
@@ -85,13 +87,13 @@ class _OtpPageState extends State<OtpPage> {
                   Center(
                     child: state.resendSeconds > 0
                         ? Text(
-                            'Reenviar en ${state.resendSeconds}s',
+                            l10n.resendIn(state.resendSeconds),
                             style: AppTextStyles.bodyMedium,
                           )
                         : TextButton(
                             onPressed: () => context.read<AuthBloc>().add(const AuthEvent.sendOtpPressed()),
                             child: Text(
-                              'Reenviar código',
+                              l10n.resendCode,
                               style: AppTextStyles.bodyMedium.copyWith(color: AppColors.primary),
                             ),
                           ),

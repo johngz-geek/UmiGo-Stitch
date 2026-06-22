@@ -4,6 +4,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import '../../../../config/app_colors.dart';
 import '../../../../config/app_text_styles.dart';
+import '../../../../l10n/generated/app_localizations.dart';
 import '../../../../shared/widgets/ug_button.dart';
 import '../../../../shared/widgets/ug_gradient_text.dart';
 import '../bloc/auth_bloc.dart';
@@ -17,6 +18,7 @@ class SignInPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final phoneController = TextEditingController();
+    final l10n = AppLocalizations.of(context)!;
 
     return Scaffold(
       body: SafeArea(
@@ -38,13 +40,13 @@ class SignInPage extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   const SizedBox(height: 40),
-                  const UgGradientText(
-                    text: 'Bienvenido',
+                  UgGradientText(
+                    text: l10n.welcome,
                     style: AppTextStyles.displayLarge,
                   ),
                   const SizedBox(height: 8),
                   Text(
-                    'Ingresa tu número para comenzar',
+                    l10n.enterPhoneToStart,
                     style: AppTextStyles.bodyMedium,
                   ),
                   const SizedBox(height: 48),
@@ -58,7 +60,7 @@ class SignInPage extends StatelessWidget {
                   SizedBox(
                     width: double.infinity,
                     child: UgButton(
-                      text: 'Continuar',
+                      text: l10n.continueButton,
                       variant: UgButtonVariant.gradient,
                       isLoading: state.isLoading,
                       onPressed: state.phone.length >= 10
@@ -71,7 +73,7 @@ class SignInPage extends StatelessWidget {
                     child: TextButton(
                       onPressed: () {},
                       child: Text(
-                        '¿Nuevo aquí? Crear cuenta',
+                        l10n.newHereCreateAccount,
                         style: AppTextStyles.bodyMedium.copyWith(color: AppColors.primary),
                       ),
                     ),
