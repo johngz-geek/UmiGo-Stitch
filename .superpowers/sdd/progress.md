@@ -166,3 +166,42 @@ Task 7: complete (commits d56ab10..2783cd6, review clean)
 Task 8: complete (commits 2783cd6..9b658e8, review clean)
 
 Task 9: complete (commits 9b658e8..0d9f7db, review clean)
+
+Task 10: complete (commits 0d9f7db..ae0e908, review clean)
+- Replaced hardcoded strings in auth (sign_in, sign_up, otp), shell (tab_placeholder), message (message_main, private_chat)
+- Added missing ARB keys across all three languages
+- flutter analyze: 0 errors; flutter build apk --debug: SUCCESS
+
+---
+
+## M5a Complete
+
+**Date completed:** 2026-06-22
+**Plan:** docs/superpowers/plans/2026-06-22-profile-module-m5a.md
+**Base commit:** 72b174b
+**Final commit:** ae0e908
+**Total commits:** ~10
+**Build status:** `flutter build apk --debug` SUCCESS
+**Analysis status:** 0 errors, ~68 pre-existing info lints (prefer_const_constructors)
+
+
+---
+
+## M5b — Profile Extended
+
+**Plan:** docs/superpowers/plans/2026-06-22-profile-module-m5b.md
+**Started:** 2026-06-22
+**Base commit:** ae0e908
+
+| Task | Description | Status | Commits | Review |
+|------|-------------|--------|---------|--------|
+| 1 | Extend Domain & Data Layer for M5b | pending | | |
+| 2 | Wallet Pages (My Assets + Withdrawal) | pending | | |
+| 3 | Tasks Page | pending | | |
+| 4 | Gifts Collection Page | pending | | |
+| 5 | Medals Page | pending | | |
+| 6 | Hall of Fame Page | pending | | |
+| 7 | Profile Moments Page | pending | | |
+| 8 | Visitor Log + Voice Match History | pending | | |
+| 9 | Wire Profile Main + ARB keys + Build | pending | | |
+
