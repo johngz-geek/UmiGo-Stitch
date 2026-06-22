@@ -16,6 +16,7 @@ class WalletMockRepositoryImpl implements WalletRepository {
         amount: 50,
         isIncome: true,
         date: DateTime.now().subtract(const Duration(days: 1)),
+        currencyType: CurrencyType.coin,
       ),
       TransactionEntity(
         id: 't2',
@@ -23,6 +24,7 @@ class WalletMockRepositoryImpl implements WalletRepository {
         amount: 120,
         isIncome: false,
         date: DateTime.now().subtract(const Duration(days: 2)),
+        currencyType: CurrencyType.coin,
       ),
       TransactionEntity(
         id: 't3',
@@ -30,6 +32,7 @@ class WalletMockRepositoryImpl implements WalletRepository {
         amount: 200,
         isIncome: true,
         date: DateTime.now().subtract(const Duration(days: 3)),
+        currencyType: CurrencyType.coin,
       ),
       TransactionEntity(
         id: 't4',
@@ -37,6 +40,7 @@ class WalletMockRepositoryImpl implements WalletRepository {
         amount: 75,
         isIncome: true,
         date: DateTime.now().subtract(const Duration(days: 4)),
+        currencyType: CurrencyType.diamond,
       ),
       TransactionEntity(
         id: 't5',
@@ -44,6 +48,7 @@ class WalletMockRepositoryImpl implements WalletRepository {
         amount: 300,
         isIncome: false,
         date: DateTime.now().subtract(const Duration(days: 5)),
+        currencyType: CurrencyType.diamond,
       ),
       TransactionEntity(
         id: 't6',
@@ -51,6 +56,7 @@ class WalletMockRepositoryImpl implements WalletRepository {
         amount: 500,
         isIncome: true,
         date: DateTime.now().subtract(const Duration(days: 6)),
+        currencyType: CurrencyType.coin,
       ),
     ],
   );

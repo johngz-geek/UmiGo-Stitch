@@ -278,8 +278,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String get online => 'Online';
 
   @override
-  String get placeholderNextModule =>
-      'Esta seção será implementada no próximo módulo';
+  String get placeholderNextModule => 'Esta seção será implementada no próximo módulo';
 
   @override
   String get signUp => 'Cadastrar';
@@ -352,4 +351,25 @@ class AppLocalizationsPt extends AppLocalizations {
   String taskReward(int coins) {
     return '+$coins moedas';
   }
+
+  @override
+  String get noTasks => 'Nenhuma tarefa disponível';
+
+  @override
+  String get noTransactions => 'Nenhuma transação';
+
+  @override
+  String get paypal => 'PayPal';
+
+  @override
+  String get bankTransfer => 'Transferência bancária';
+
+  @override
+  String get crypto => 'Cripto';
+
+  @override
+  String get invalidAmount => 'Por favor, insira um valor válido';
+
+  @override
+  String get amountMustBePositive => 'O valor deve ser maior que zero';
 }

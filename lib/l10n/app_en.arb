@@ -136,5 +136,13 @@
   "claim": "Claim",
   "claimed": "Claimed",
   "taskReward": "+{coins} coins",
-  "@taskReward": {"placeholders": {"coins": {"type": "int"}}}
+  "@taskReward": {"placeholders": {"coins": {"type": "int"}}},
+
+  "noTasks": "No tasks available",
+  "noTransactions": "No transactions",
+  "paypal": "PayPal",
+  "bankTransfer": "Bank Transfer",
+  "crypto": "Crypto",
+  "invalidAmount": "Please enter a valid amount",
+  "amountMustBePositive": "Amount must be greater than zero"
 }

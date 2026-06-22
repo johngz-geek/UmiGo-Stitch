@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import '../../../../l10n/generated/app_localizations.dart';
+import '../../domain/entities/task_entity.dart';
 import '../bloc/tasks_bloc.dart';
 import '../bloc/tasks_event.dart';
 import '../bloc/tasks_state.dart';
@@ -64,15 +65,23 @@ class _TasksPageState extends State<TasksPage> with SingleTickerProviderStateMix
               child: CircularProgressIndicator(color: Color(0xFF8B5CF6)),
             );
           }
+          if (state.errorMessage.isNotEmpty) {
+            return Center(
+              child: Text(
+                state.errorMessage,
+                style: const TextStyle(color: Colors.red),
+              ),
+            );
+          }
           final tasks = state.tasks;
           return TabBarView(
             controller: _tabController,
             children: [
               _TaskList(
-                tasks: tasks.where((t) => t.id.startsWith('task_')).toList(),
+                tasks: tasks.where((t) => t.taskType == TaskType.daily).toList(),
               ),
               _TaskList(
-                tasks: tasks.where((t) => !t.id.startsWith('task_')).toList(),
+                tasks: tasks.where((t) => t.taskType == TaskType.weekly).toList(),
               ),
             ],
           );
@@ -83,15 +92,16 @@ class _TasksPageState extends State<TasksPage> with SingleTickerProviderStateMix
 }
 
 class _TaskList extends StatelessWidget {
-  final List<dynamic> tasks;
+  final List<TaskEntity> tasks;
   const _TaskList({required this.tasks});
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     if (tasks.isEmpty) {
       return Center(
         child: Text(
-          'No tasks available',
+          l10n.noTasks,
           style: TextStyle(color: Colors.white.withValues(alpha: 0.5)),
         ),
       );

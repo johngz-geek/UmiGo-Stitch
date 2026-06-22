@@ -11,9 +11,9 @@ class WithdrawalPage extends StatefulWidget {
 
 class _WithdrawalPageState extends State<WithdrawalPage> {
   final _amountController = TextEditingController();
-  String _selectedMethod = 'PayPal';
+  String _selectedMethod = 'paypal';
 
-  final List<String> _methods = const ['PayPal', 'Bank Transfer', 'Crypto'];
+  final List<String> _methods = const ['paypal', 'bankTransfer', 'crypto'];
 
   @override
   void dispose() {
@@ -23,12 +23,51 @@ class _WithdrawalPageState extends State<WithdrawalPage> {
 
   void _onConfirm() {
     final l10n = AppLocalizations.of(context)!;
+    final amountText = _amountController.text.trim();
+    final amount = double.tryParse(amountText);
+
+    if (amountText.isEmpty || amount == null) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(l10n.invalidAmount),
+          backgroundColor: Colors.red,
+        ),
+      );
+      return;
+    }
+
+    if (amount <= 0) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(l10n.amountMustBePositive),
+          backgroundColor: Colors.red,
+        ),
+      );
+      return;
+    }
+
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
         content: Text(l10n.withdrawalSuccess),
         backgroundColor: const Color(0xFF22C55E),
       ),
     );
+
+    _amountController.clear();
+    context.pop();
+  }
+
+  String _methodLabel(String method, AppLocalizations l10n) {
+    switch (method) {
+      case 'paypal':
+        return l10n.paypal;
+      case 'bankTransfer':
+        return l10n.bankTransfer;
+      case 'crypto':
+        return l10n.crypto;
+      default:
+        return method;
+    }
   }
 
   @override
@@ -67,7 +106,7 @@ class _WithdrawalPageState extends State<WithdrawalPage> {
                 children: _methods.map((method) {
                   final isSelected = _selectedMethod == method;
                   return ListTile(
-                    title: Text(method, style: const TextStyle(color: Colors.white)),
+                    title: Text(_methodLabel(method, l10n), style: const TextStyle(color: Colors.white)),
                     leading: Container(
                       width: 24,
                       height: 24,

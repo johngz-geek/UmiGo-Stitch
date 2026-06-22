@@ -16,6 +16,7 @@ class TasksMockRepositoryImpl implements TasksRepository {
       rewardCoins: 100,
       isCompleted: true,
       isClaimed: false,
+      taskType: TaskType.daily,
     ),
     const TaskEntity(
       id: 'task_2',
@@ -26,6 +27,7 @@ class TasksMockRepositoryImpl implements TasksRepository {
       rewardCoins: 50,
       isCompleted: false,
       isClaimed: false,
+      taskType: TaskType.daily,
     ),
     const TaskEntity(
       id: 'task_3',
@@ -36,9 +38,10 @@ class TasksMockRepositoryImpl implements TasksRepository {
       rewardCoins: 150,
       isCompleted: false,
       isClaimed: false,
+      taskType: TaskType.daily,
     ),
     const TaskEntity(
-      id: 'task_4',
+      id: 'weekly_1',
       title: 'Join a Voice Room',
       description: 'Participate in any live voice room for 10 minutes.',
       totalSteps: 10,
@@ -46,9 +49,10 @@ class TasksMockRepositoryImpl implements TasksRepository {
       rewardCoins: 200,
       isCompleted: true,
       isClaimed: true,
+      taskType: TaskType.weekly,
     ),
     const TaskEntity(
-      id: 'task_5',
+      id: 'weekly_2',
       title: 'Send Gifts',
       description: 'Send 5 gifts to other users.',
       totalSteps: 5,
@@ -56,9 +60,10 @@ class TasksMockRepositoryImpl implements TasksRepository {
       rewardCoins: 120,
       isCompleted: false,
       isClaimed: false,
+      taskType: TaskType.weekly,
     ),
     const TaskEntity(
-      id: 'task_6',
+      id: 'weekly_3',
       title: 'Share a Moment',
       description: 'Post your first moment to the community.',
       totalSteps: 1,
@@ -66,6 +71,7 @@ class TasksMockRepositoryImpl implements TasksRepository {
       rewardCoins: 80,
       isCompleted: false,
       isClaimed: false,
+      taskType: TaskType.weekly,
     ),
   ];
 

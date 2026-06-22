@@ -71,20 +71,28 @@ class _WalletPageState extends State<WalletPage> with SingleTickerProviderStateM
               child: CircularProgressIndicator(color: Color(0xFF8B5CF6)),
             );
           }
+          if (state.errorMessage.isNotEmpty) {
+            return Center(
+              child: Text(
+                state.errorMessage,
+                style: const TextStyle(color: Colors.red),
+              ),
+            );
+          }
           final wallet = state.wallet;
           final transactions = state.transactions ?? [];
           return Column(
             children: [
-              _BalanceCard(wallet: wallet),
+              if (wallet != null) _BalanceCard(wallet: wallet),
               Expanded(
                 child: TabBarView(
                   controller: _tabController,
                   children: [
                     _TransactionList(
-                      transactions: transactions.where((t) => !t.title.toLowerCase().contains('diamond')).toList(),
+                      transactions: transactions.where((t) => t.currencyType == CurrencyType.coin).toList(),
                     ),
                     _TransactionList(
-                      transactions: transactions.where((t) => t.title.toLowerCase().contains('diamond')).toList(),
+                      transactions: transactions.where((t) => t.currencyType == CurrencyType.diamond).toList(),
                     ),
                   ],
                 ),
@@ -98,8 +106,8 @@ class _WalletPageState extends State<WalletPage> with SingleTickerProviderStateM
 }
 
 class _BalanceCard extends StatelessWidget {
-  final WalletEntity? wallet;
-  const _BalanceCard({this.wallet});
+  final WalletEntity wallet;
+  const _BalanceCard({required this.wallet});
 
   @override
   Widget build(BuildContext context) {
@@ -121,13 +129,13 @@ class _BalanceCard extends StatelessWidget {
           _BalanceItem(
             icon: Icons.monetization_on,
             label: l10n.coins,
-            value: '${wallet?.coins ?? 0}',
+            value: '${wallet.coins}',
           ),
           Container(width: 1, height: 40, color: Colors.white.withValues(alpha: 0.3)),
           _BalanceItem(
             icon: Icons.diamond,
             label: l10n.diamonds,
-            value: '${wallet?.diamonds ?? 0}',
+            value: '${wallet.diamonds}',
           ),
         ],
       ),
@@ -168,10 +176,11 @@ class _TransactionList extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     if (transactions.isEmpty) {
       return Center(
         child: Text(
-          'No transactions',
+          l10n.noTransactions,
           style: TextStyle(color: Colors.white.withValues(alpha: 0.5)),
         ),
       );

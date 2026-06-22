@@ -118,5 +118,13 @@
   "claim": "Reclamar",
   "claimed": "Reclamado",
   "taskReward": "+{coins} monedas",
-  "@taskReward": {"placeholders": {"coins": {"type": "int"}}}
+  "@taskReward": {"placeholders": {"coins": {"type": "int"}}},
+
+  "noTasks": "No hay tareas disponibles",
+  "noTransactions": "No hay transacciones",
+  "paypal": "PayPal",
+  "bankTransfer": "Transferencia bancaria",
+  "crypto": "Cripto",
+  "invalidAmount": "Por favor ingresa una cantidad válida",
+  "amountMustBePositive": "La cantidad debe ser mayor a cero"
 }

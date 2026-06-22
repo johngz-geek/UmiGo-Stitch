@@ -118,5 +118,13 @@
   "claim": "Resgatar",
   "claimed": "Resgatado",
   "taskReward": "+{coins} moedas",
-  "@taskReward": {"placeholders": {"coins": {"type": "int"}}}
+  "@taskReward": {"placeholders": {"coins": {"type": "int"}}},
+
+  "noTasks": "Nenhuma tarefa disponível",
+  "noTransactions": "Nenhuma transação",
+  "paypal": "PayPal",
+  "bankTransfer": "Transferência bancária",
+  "crypto": "Cripto",
+  "invalidAmount": "Por favor, insira um valor válido",
+  "amountMustBePositive": "O valor deve ser maior que zero"
 }

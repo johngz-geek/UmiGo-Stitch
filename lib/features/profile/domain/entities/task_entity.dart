@@ -1,5 +1,7 @@
 import 'package:equatable/equatable.dart';
 
+enum TaskType { daily, weekly }
+
 class TaskEntity extends Equatable {
   final String id;
   final String title;
@@ -9,6 +11,7 @@ class TaskEntity extends Equatable {
   final int rewardCoins;
   final bool isCompleted;
   final bool isClaimed;
+  final TaskType taskType;
 
   const TaskEntity({
     required this.id,
@@ -19,6 +22,7 @@ class TaskEntity extends Equatable {
     required this.rewardCoins,
     this.isCompleted = false,
     this.isClaimed = false,
+    this.taskType = TaskType.daily,
   });
 
   TaskEntity copyWith({
@@ -30,6 +34,7 @@ class TaskEntity extends Equatable {
     int? rewardCoins,
     bool? isCompleted,
     bool? isClaimed,
+    TaskType? taskType,
   }) {
     return TaskEntity(
       id: id ?? this.id,
@@ -40,6 +45,7 @@ class TaskEntity extends Equatable {
       rewardCoins: rewardCoins ?? this.rewardCoins,
       isCompleted: isCompleted ?? this.isCompleted,
       isClaimed: isClaimed ?? this.isClaimed,
+      taskType: taskType ?? this.taskType,
     );
   }
 
@@ -53,5 +59,6 @@ class TaskEntity extends Equatable {
         rewardCoins,
         isCompleted,
         isClaimed,
+        taskType,
       ];
 }

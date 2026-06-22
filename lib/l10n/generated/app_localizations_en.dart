@@ -278,8 +278,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get online => 'Online';
 
   @override
-  String get placeholderNextModule =>
-      'This section will be implemented in the next module';
+  String get placeholderNextModule => 'This section will be implemented in the next module';
 
   @override
   String get signUp => 'Sign Up';
@@ -352,4 +351,25 @@ class AppLocalizationsEn extends AppLocalizations {
   String taskReward(int coins) {
     return '+$coins coins';
   }
+
+  @override
+  String get noTasks => 'No tasks available';
+
+  @override
+  String get noTransactions => 'No transactions';
+
+  @override
+  String get paypal => 'PayPal';
+
+  @override
+  String get bankTransfer => 'Bank Transfer';
+
+  @override
+  String get crypto => 'Crypto';
+
+  @override
+  String get invalidAmount => 'Please enter a valid amount';
+
+  @override
+  String get amountMustBePositive => 'Amount must be greater than zero';
 }
