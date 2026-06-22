@@ -40,6 +40,7 @@ import 'features/message/presentation/pages/one_on_one_voice_call_page.dart';
 import 'features/message/presentation/pages/private_chat_page.dart';
 import 'features/profile/presentation/bloc/locale_cubit.dart';
 import 'features/profile/presentation/bloc/profile_bloc.dart';
+import 'features/profile/presentation/pages/edit_profile_page.dart';
 import 'features/profile/presentation/pages/profile_main_page.dart';
 import 'features/shell/presentation/bloc/shell_bloc.dart';
 import 'features/shell/presentation/pages/shell_page.dart';
@@ -105,7 +106,10 @@ class App extends StatelessWidget {
           ),
         ],
       ),
-      // Discover sub-routes (outside shell for full-screen experience)
+      GoRoute(
+        path: '/profile/edit',
+        builder: (_, __) => const EditProfilePage(),
+      ),
       GoRoute(
         path: '/discover/map',
         builder: (_, __) => const DiscoverMapFullPage(),
