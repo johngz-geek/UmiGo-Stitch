@@ -92,5 +92,6 @@
 
   "male": "Male",
   "female": "Female",
-  "dangerZone": "Danger Zone"
+  "dangerZone": "Danger Zone",
+  "twoFactorAuth": "2FA"
 }

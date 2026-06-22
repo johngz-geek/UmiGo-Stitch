@@ -233,4 +233,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get dangerZone => 'Danger Zone';
+
+  @override
+  String get twoFactorAuth => '2FA';
 }

@@ -74,5 +74,6 @@
 
   "male": "Masculino",
   "female": "Femenino",
-  "dangerZone": "Zona de peligro"
+  "dangerZone": "Zona de peligro",
+  "twoFactorAuth": "2FA"
 }

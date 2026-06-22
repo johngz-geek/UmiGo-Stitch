@@ -149,3 +149,10 @@ Task 2: complete (commits eac39be..a901eae, review clean)
 
 Task 3: complete (commits a901eae..d68fa9a, review clean after fix)
 - Reviewer found missing `profile_stat_card.dart` + hardcoded "Error" text; fixer resolved both
+
+Task 4: complete (commits d68fa9a..fec599a, review clean after fix)
+- Reviewer found hardcoded gender labels + missing BlocProvider + missing imports; fixer resolved all
+- Removed unused imports after analyze flagged them (0 warnings policy)
+
+Task 5: complete (commits fec599a..55c1f06, review clean after fix)
+- Implementer noted "Danger Zone" hardcoded + theme local state; controller fixed hardcoded string with ARB key

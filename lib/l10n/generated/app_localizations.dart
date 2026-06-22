@@ -543,6 +543,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Danger Zone'**
   String get dangerZone;
+
+  /// No description provided for @twoFactorAuth.
+  ///
+  /// In en, this message translates to:
+  /// **'2FA'**
+  String get twoFactorAuth;
 }
 
 class _AppLocalizationsDelegate
