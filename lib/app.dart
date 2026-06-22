@@ -55,6 +55,9 @@ import 'features/profile/presentation/pages/about_us_page.dart';
 import 'features/profile/presentation/pages/level_hub_page.dart';
 import 'features/profile/presentation/pages/wallet_page.dart';
 import 'features/profile/presentation/pages/withdrawal_page.dart';
+import 'features/profile/presentation/pages/gifts_page.dart';
+import 'features/profile/presentation/pages/medals_page.dart';
+import 'features/profile/presentation/pages/hall_of_fame_page.dart';
 import 'features/profile/presentation/pages/tasks_page.dart';
 import 'features/shell/presentation/bloc/shell_bloc.dart';
 import 'features/shell/presentation/pages/shell_page.dart';
@@ -151,6 +154,9 @@ class App extends StatelessWidget {
           child: const TasksPage(),
         ),
       ),
+      GoRoute(path: '/profile/gifts', builder: (_, __) => const GiftsPage()),
+      GoRoute(path: '/profile/medals', builder: (_, __) => const MedalsPage()),
+      GoRoute(path: '/profile/hall-of-fame', builder: (_, __) => const HallOfFamePage()),
       GoRoute(
         path: '/discover/map',
         builder: (_, __) => const DiscoverMapFullPage(),

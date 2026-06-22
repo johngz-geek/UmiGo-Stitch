@@ -122,6 +122,21 @@
 
   "noTasks": "Nenhuma tarefa disponível",
   "noTransactions": "Nenhuma transação",
+
+  "giftsReceived": "Presentes recebidos",
+  "fromSender": "De {sender}",
+  "@fromSender": {"placeholders": {"sender": {"type": "String"}}},
+  "noGiftsYet": "Nenhum presente ainda",
+
+  "allMedals": "Todas",
+  "unlocked": "Desbloqueadas",
+  "locked": "Bloqueadas",
+  "medalLocked": "Bloqueada",
+
+  "charmRanking": "Classificação de Charme",
+  "battleRanking": "Classificação de Batalha",
+  "rank": "Classificação",
+  "score": "Pontuação",
   "paypal": "PayPal",
   "bankTransfer": "Transferência bancária",
   "crypto": "Cripto",

@@ -278,7 +278,8 @@ class AppLocalizationsEs extends AppLocalizations {
   String get online => 'En línea';
 
   @override
-  String get placeholderNextModule => 'Esta sección se implementará en el próximo módulo';
+  String get placeholderNextModule =>
+      'Esta sección se implementará en el próximo módulo';
 
   @override
   String get signUp => 'Registrarse';
@@ -357,6 +358,41 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get noTransactions => 'No hay transacciones';
+
+  @override
+  String get giftsReceived => 'Regalos recibidos';
+
+  @override
+  String fromSender(String sender) {
+    return 'De $sender';
+  }
+
+  @override
+  String get noGiftsYet => 'Aún no hay regalos';
+
+  @override
+  String get allMedals => 'Todas';
+
+  @override
+  String get unlocked => 'Desbloqueadas';
+
+  @override
+  String get locked => 'Bloqueadas';
+
+  @override
+  String get medalLocked => 'Bloqueada';
+
+  @override
+  String get charmRanking => 'Clasificación de Encanto';
+
+  @override
+  String get battleRanking => 'Clasificación de Batalla';
+
+  @override
+  String get rank => 'Rango';
+
+  @override
+  String get score => 'Puntuación';
 
   @override
   String get paypal => 'PayPal';

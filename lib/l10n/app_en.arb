@@ -140,6 +140,21 @@
 
   "noTasks": "No tasks available",
   "noTransactions": "No transactions",
+
+  "giftsReceived": "Gifts Received",
+  "fromSender": "From {sender}",
+  "@fromSender": {"placeholders": {"sender": {"type": "String"}}},
+  "noGiftsYet": "No gifts yet",
+
+  "allMedals": "All",
+  "unlocked": "Unlocked",
+  "locked": "Locked",
+  "medalLocked": "Locked",
+
+  "charmRanking": "Charm Ranking",
+  "battleRanking": "Battle Ranking",
+  "rank": "Rank",
+  "score": "Score",
   "paypal": "PayPal",
   "bankTransfer": "Bank Transfer",
   "crypto": "Crypto",
