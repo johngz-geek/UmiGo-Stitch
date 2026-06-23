@@ -64,7 +64,7 @@ class VoiceMatchHistoryItem extends StatelessWidget {
             ),
           ),
           Text(
-            _formatDate(record.calledAt),
+            _formatDate(context, record.calledAt),
             style: TextStyle(
               color: Colors.white.withValues(alpha: 0.4),
               fontSize: 11,
@@ -75,17 +75,18 @@ class VoiceMatchHistoryItem extends StatelessWidget {
     );
   }
 
-  String _formatDate(DateTime date) {
+  String _formatDate(BuildContext context, DateTime date) {
+    final l10n = AppLocalizations.of(context)!;
     final now = DateTime.now();
     final diff = now.difference(date);
     if (diff.inDays > 0) {
-      return '${diff.inDays}d';
+      return l10n.daysAgo(diff.inDays);
     } else if (diff.inHours > 0) {
-      return '${diff.inHours}h';
+      return l10n.hoursAgo(diff.inHours);
     } else if (diff.inMinutes > 0) {
-      return '${diff.inMinutes}m';
+      return l10n.minutesAgo(diff.inMinutes);
     } else {
-      return 'now';
+      return l10n.justNow;
     }
   }
 }
