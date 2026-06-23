@@ -59,6 +59,9 @@ import 'features/profile/presentation/pages/gifts_page.dart';
 import 'features/profile/presentation/pages/medals_page.dart';
 import 'features/profile/presentation/pages/hall_of_fame_page.dart';
 import 'features/profile/presentation/pages/tasks_page.dart';
+import 'features/profile/presentation/pages/profile_moments_page.dart';
+import 'features/profile/presentation/pages/visitor_log_page.dart';
+import 'features/profile/presentation/pages/voice_match_history_page.dart';
 import 'features/shell/presentation/bloc/shell_bloc.dart';
 import 'features/shell/presentation/pages/shell_page.dart';
 import 'features/shell/presentation/widgets/tab_placeholder.dart';
@@ -157,6 +160,9 @@ class App extends StatelessWidget {
       GoRoute(path: '/profile/gifts', builder: (_, __) => const GiftsPage()),
       GoRoute(path: '/profile/medals', builder: (_, __) => const MedalsPage()),
       GoRoute(path: '/profile/hall-of-fame', builder: (_, __) => const HallOfFamePage()),
+      GoRoute(path: '/profile/moments', builder: (_, __) => const ProfileMomentsPage()),
+      GoRoute(path: '/profile/visitors', builder: (_, __) => const VisitorLogPage()),
+      GoRoute(path: '/profile/voice-history', builder: (_, __) => const VoiceMatchHistoryPage()),
       GoRoute(
         path: '/discover/map',
         builder: (_, __) => const DiscoverMapFullPage(),

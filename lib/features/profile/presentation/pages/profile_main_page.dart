@@ -53,7 +53,7 @@ class _ProfileMainPageState extends State<ProfileMainPage> {
                           children: [
                             IconButton(
                               icon: const Icon(Icons.visibility, color: Colors.white70, size: 20),
-                              onPressed: () {},
+                              onPressed: () => context.push('/profile/visitors'),
                             ),
                             IconButton(
                               icon: const Icon(Icons.qr_code_2, color: Colors.white70, size: 20),
@@ -192,14 +192,14 @@ class _ActionGrid extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final items = [
-      (icon: Icons.account_balance_wallet, label: l10n.wallet, color: const Color(0xFF8B5CF6)),
-      (icon: Icons.military_tech, label: l10n.level, color: const Color(0xFFF97316)),
-      (icon: Icons.check_circle, label: l10n.tasks, color: const Color(0xFF22C55E)),
-      (icon: Icons.storefront, label: l10n.store, color: const Color(0xFF3B82F6)),
-      (icon: Icons.card_giftcard, label: l10n.gifts, color: const Color(0xFFEC4899)),
-      (icon: Icons.emoji_events, label: l10n.medals, color: const Color(0xFFF59E0B)),
-      (icon: Icons.bolt, label: l10n.moments, color: const Color(0xFF06B6D4)),
-      (icon: Icons.star, label: l10n.hallOfFame, color: const Color(0xFFA855F7)),
+      (icon: Icons.account_balance_wallet, label: l10n.wallet, color: const Color(0xFF8B5CF6), route: '/profile/wallet'),
+      (icon: Icons.military_tech, label: l10n.level, color: const Color(0xFFF97316), route: '/profile/level'),
+      (icon: Icons.check_circle, label: l10n.tasks, color: const Color(0xFF22C55E), route: '/profile/tasks'),
+      (icon: Icons.storefront, label: l10n.store, color: const Color(0xFF3B82F6), route: ''),
+      (icon: Icons.card_giftcard, label: l10n.gifts, color: const Color(0xFFEC4899), route: '/profile/gifts'),
+      (icon: Icons.emoji_events, label: l10n.medals, color: const Color(0xFFF59E0B), route: '/profile/medals'),
+      (icon: Icons.bolt, label: l10n.moments, color: const Color(0xFF06B6D4), route: '/profile/moments'),
+      (icon: Icons.star, label: l10n.hallOfFame, color: const Color(0xFFA855F7), route: '/profile/hall-of-fame'),
     ];
     return GridView.count(
       crossAxisCount: 4,
@@ -208,21 +208,24 @@ class _ActionGrid extends StatelessWidget {
       mainAxisSpacing: 16,
       crossAxisSpacing: 12,
       children: items.map((item) {
-        return Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Container(
-              width: 52,
-              height: 52,
-              decoration: BoxDecoration(
-                color: item.color.withValues(alpha: 0.15),
-                borderRadius: BorderRadius.circular(16),
+        return GestureDetector(
+          onTap: item.route.isNotEmpty ? () => context.push(item.route) : null,
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Container(
+                width: 52,
+                height: 52,
+                decoration: BoxDecoration(
+                  color: item.color.withValues(alpha: 0.15),
+                  borderRadius: BorderRadius.circular(16),
+                ),
+                child: Icon(item.icon, color: item.color, size: 24),
               ),
-              child: Icon(item.icon, color: item.color, size: 24),
-            ),
-            const SizedBox(height: 6),
-            Text(item.label, style: TextStyle(color: Colors.white.withValues(alpha: 0.7), fontSize: 11)),
-          ],
+              const SizedBox(height: 6),
+              Text(item.label, style: TextStyle(color: Colors.white.withValues(alpha: 0.7), fontSize: 11)),
+            ],
+          ),
         );
       }).toList(),
     );

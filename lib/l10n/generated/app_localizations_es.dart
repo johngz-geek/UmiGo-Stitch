@@ -377,6 +377,48 @@ class AppLocalizationsEs extends AppLocalizations {
   String get noMedalsYet => 'Aún no hay medallas';
 
   @override
+  String get noMomentsYet => 'Aún no hay momentos';
+
+  @override
+  String get myMoments => 'Mis momentos';
+
+  @override
+  String likesCount(int count) {
+    return '$count me gusta';
+  }
+
+  @override
+  String commentsCount(int count) {
+    return '$count comentarios';
+  }
+
+  @override
+  String get visitorLog => 'Registro de visitantes';
+
+  @override
+  String get voiceMatchHistory => 'Historial de Voice Match';
+
+  @override
+  String get newVisitor => 'Nuevo';
+
+  @override
+  String durationMinutes(int min) {
+    return '$min min';
+  }
+
+  @override
+  String get incoming => 'Entrante';
+
+  @override
+  String get outgoing => 'Saliente';
+
+  @override
+  String get noVisitorsYet => 'Aún no hay visitantes';
+
+  @override
+  String get noHistoryYet => 'Aún no hay historial';
+
+  @override
   String get justNow => 'Justo ahora';
 
   @override

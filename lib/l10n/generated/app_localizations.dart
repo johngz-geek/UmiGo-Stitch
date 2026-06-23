@@ -802,6 +802,78 @@ abstract class AppLocalizations {
   /// **'No medals yet'**
   String get noMedalsYet;
 
+  /// No description provided for @noMomentsYet.
+  ///
+  /// In en, this message translates to:
+  /// **'No moments yet'**
+  String get noMomentsYet;
+
+  /// No description provided for @myMoments.
+  ///
+  /// In en, this message translates to:
+  /// **'My Moments'**
+  String get myMoments;
+
+  /// No description provided for @likesCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} likes'**
+  String likesCount(int count);
+
+  /// No description provided for @commentsCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} comments'**
+  String commentsCount(int count);
+
+  /// No description provided for @visitorLog.
+  ///
+  /// In en, this message translates to:
+  /// **'Visitor Log'**
+  String get visitorLog;
+
+  /// No description provided for @voiceMatchHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'Voice Match History'**
+  String get voiceMatchHistory;
+
+  /// No description provided for @newVisitor.
+  ///
+  /// In en, this message translates to:
+  /// **'New'**
+  String get newVisitor;
+
+  /// No description provided for @durationMinutes.
+  ///
+  /// In en, this message translates to:
+  /// **'{min} min'**
+  String durationMinutes(int min);
+
+  /// No description provided for @incoming.
+  ///
+  /// In en, this message translates to:
+  /// **'Incoming'**
+  String get incoming;
+
+  /// No description provided for @outgoing.
+  ///
+  /// In en, this message translates to:
+  /// **'Outgoing'**
+  String get outgoing;
+
+  /// No description provided for @noVisitorsYet.
+  ///
+  /// In en, this message translates to:
+  /// **'No visitors yet'**
+  String get noVisitorsYet;
+
+  /// No description provided for @noHistoryYet.
+  ///
+  /// In en, this message translates to:
+  /// **'No history yet'**
+  String get noHistoryYet;
+
   /// No description provided for @justNow.
   ///
   /// In en, this message translates to:
